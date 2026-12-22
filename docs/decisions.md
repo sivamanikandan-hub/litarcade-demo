@@ -1,0 +1,13 @@
+# Decisions
+
+Newest first. Each entry: date, decision, why, who decided.
+
+- **2026-12-22** Hosted on GitHub Pages from a GitHub Actions workflow: free for a public repository, no account or keys to manage, and every merge to `main` updates the demo. Proposed by Claude.
+- **2026-12-22** Face-Off and duel opponents are bots, labelled "Bot" in the lobby, the live lane, between rounds, on the podium and on duel cards, with a note on the Face-Off and 1 vs 1 screens. Jan asked for bots for duels; a real Face-Off is real players only. Decided by Jan; labelling Proposed by Claude.
+- **2026-12-22** No "restore your progress" at the start: first visit is sign-in pause, display name, then Home. Decided by Jan.
+- **2026-12-22** No tribe features (tribe boards, tribe rank, tribe rooms, tribe chat, tribe members), because there are no tribe calls. Decided by Jan.
+- **2026-12-22** The demo is its own public repository, built from the design-review build: the app's requests are answered in the browser (`apps/web/src/demo/`) with sample data. Decided by Jan.
+- **2026-12-22** Game screens serve daily games, Face-Off rounds, guests and season games through one switch (`games/shared/playSource.tsx`), so a rule or layout fix lands everywhere. Proposed by Claude.
+- **2026-12-22** Badge names and goals come from a proposed launch list of 28 (`shared/badges/badgeCatalog.ts`), still awaiting Jan. Proposed by Claude.
+- **2026-12-15** A streak day counts after any 3 games are played that IST day, finished or not. The streak shows next to every player name. Decided by Jan.
+- **2026-12-15** Store prices and streak unlocks in `shared/looks/lookCatalog.ts` are Proposed, awaiting Jan. Streak unlocks use the best streak, so a broken streak never takes a look away. Proposed by Claude.

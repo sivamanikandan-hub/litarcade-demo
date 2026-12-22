@@ -1,0 +1,110 @@
+/*
+ * Design tokens: the ONLY place colours, fonts, radii, shadows and motion are defined
+ * (standards 6.4). Feature code uses these through Tailwind classes such as
+ * bg-sage, text-ink, rounded-card, shadow-card. Never write a colour or size by hand
+ * in feature code; add a token here instead.
+ *
+ * Source: the locked UI canvas (Face-Off theme), 10 Dec 2026.
+ */
+@theme {
+  /* Brand */
+  --color-sage: #f1f4f0; /* page background */
+  --color-ink: #111111; /* text, primary buttons, active tab */
+  --color-amber: #fdae19; /* accent */
+  --color-mint: #aee6c3; /* hero */
+  --color-kyn-red: #e5302b; /* KYN tag only */
+  --color-card: #ffffff;
+  --color-muted: #4b5563; /* inactive tabs, secondary text */
+
+  /* Supporting colours from the prototype (22 Dec 2026). */
+  --color-soft: #6b6f68; /* quiet labels */
+  --color-line: #dcded5; /* thin borders, empty bars */
+  --color-mint-light: #c3efd2; /* hero gradient start */
+  --color-mint-pale: #dcf2e3; /* "you" rows, success chips */
+  --color-forest: #1f3d2b; /* text on mint */
+  --color-green-deep: #1b7f45; /* up arrows, online dots */
+  --color-lilac: #dfd8ff; /* hero glow */
+  --color-lilac-pale: #ece4fb;
+  --color-cream: #fff3cf; /* gold chips, "you" highlight */
+  --color-gold-deep: #c47f00; /* coin rim */
+  --color-gold-light: #ffd25e; /* podium sunburst rays */
+  --color-down: #b42318; /* down arrows, warnings */
+  --color-event-blue: #3f7cc0; /* KYN event cards */
+  --color-event-navy: #24507f;
+  --color-event-brown: #6e3f20;
+  --color-event-tan: #b0703f;
+
+  /* One colour per game (canvas board 13) */
+  --color-game-kyndicto: #58c47f;
+  --color-game-stackd: #f58e62;
+  --color-game-one-by-one: #b8a9ff;
+  --color-game-dictokyn: #fdae19;
+  --color-game-vowel-hunt: #cfe86f;
+  --color-game-tile-match: #d9c8f7;
+  --color-game-sudoku: #7fd8c0;
+  --color-game-acrossdown: #f5a7bc;
+
+  /* Word-game letter results. Never colour alone: tiles also get a text label for screen readers. */
+  --color-letter-correct: #58c47f;
+  --color-letter-present: #fdae19;
+  --color-letter-absent: #6b7280;
+  --color-key: #e3e7e1;
+
+  --font-sans: "Poppins", system-ui, sans-serif;
+
+  /* Type sizes from the prototype, beyond Tailwind's own (text-xs = 12px, text-sm = 14px). */
+  --text-tiny: 10px;
+  --text-mini: 11px;
+  --text-label: 12.5px;
+  --text-chip: 13px;
+  --text-lead: 15px;
+  --text-title: 17px;
+  --text-heading: 22px;
+  --text-hero: 26px;
+  --text-big: 40px;
+
+  /* Motion (levels from Jan, 9 Dec 2026). */
+  --animate-fade-in: fade-in 220ms ease-out;
+  --animate-rise: rise 380ms cubic-bezier(0.2, 0.9, 0.25, 1.08);
+  --animate-spin-slow: spin 40s linear infinite;
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  --radius-card: 20px;
+  --radius-tab-bar: 22px;
+  --radius-tab: 16px;
+  --radius-button: 16px;
+  --radius-tag: 9px;
+  --radius-hero: 24px;
+  --radius-sheet: 28px;
+
+  --container-app: 480px; /* content column on wide screens */
+  --container-tab-bar: 456px; /* app column minus the bar's 12px side gaps */
+
+  --shadow-card: 0 8px 24px rgb(40 62 46 / 0.1);
+  --shadow-tab-bar: 0 14px 34px rgb(40 62 46 / 0.14);
+  --shadow-icon-button: 0 2px 10px rgb(40 62 46 / 0.1);
+}
+
+:root {
+  /* Motion levels (Jan, 9 Dec): 1 Quiet for tabs and toasts, 2 Move for one spring.
+     Level 3 Celebrate is for result screens only. */
+  --motion-quiet: 220ms;
+  --motion-move: 380ms;
+
+  /* Space kept free above the floating tab bar so content never hides under it. */
+  --tab-bar-clearance: 90px;
+
+  /* Phone notch and home-indicator areas (0 in a normal browser). */
+  --safe-top: env(safe-area-inset-top);
+  --safe-bottom: env(safe-area-inset-bottom);
+}

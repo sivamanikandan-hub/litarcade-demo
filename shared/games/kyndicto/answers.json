@@ -1,0 +1,1852 @@
+[
+ {
+  "word": "CRANE",
+  "partOfSpeech": "noun",
+  "definition": "a tall machine with a long arm used to lift and move heavy objects."
+ },
+ {
+  "word": "SLATE",
+  "partOfSpeech": "noun",
+  "definition": "a fine-grained grey rock that splits easily into smooth flat layers, often used for roofing."
+ },
+ {
+  "word": "TRACE",
+  "partOfSpeech": "verb",
+  "definition": "to find or discover someone or something by following a trail of evidence."
+ },
+ {
+  "word": "BLADE",
+  "partOfSpeech": "noun",
+  "definition": "the flat cutting edge of a knife, sword, or similar tool."
+ },
+ {
+  "word": "GRIND",
+  "partOfSpeech": "verb",
+  "definition": "to crush or reduce a substance to small particles or powder by friction."
+ },
+ {
+  "word": "PLUME",
+  "partOfSpeech": "noun",
+  "definition": "a column of smoke, dust, or gas that rises and spreads through the air."
+ },
+ {
+  "word": "BRINE",
+  "partOfSpeech": "noun",
+  "definition": "water heavily saturated with salt, used for pickling or preserving food."
+ },
+ {
+  "word": "STOMP",
+  "partOfSpeech": "verb",
+  "definition": "to tread heavily and noisily on the ground, typically out of anger."
+ },
+ {
+  "word": "CRAFT",
+  "partOfSpeech": "noun",
+  "definition": "an activity that involves skill in making things by hand."
+ },
+ {
+  "word": "BLAZE",
+  "partOfSpeech": "noun",
+  "definition": "a large, fiercely burning fire."
+ },
+ {
+  "word": "CRUST",
+  "partOfSpeech": "noun",
+  "definition": "the hard outer layer of a loaf of bread or a pie."
+ },
+ {
+  "word": "DRIFT",
+  "partOfSpeech": "verb",
+  "definition": "to be carried slowly along by a current of air or water."
+ },
+ {
+  "word": "FLINT",
+  "partOfSpeech": "noun",
+  "definition": "a hard grey rock that produces sparks when struck against steel."
+ },
+ {
+  "word": "GLYPH",
+  "partOfSpeech": "noun",
+  "definition": "a symbolic figure or character, especially one carved, engraved, or painted."
+ },
+ {
+  "word": "HASTE",
+  "partOfSpeech": "noun",
+  "definition": "excessive speed or urgency in doing something."
+ },
+ {
+  "word": "KNELT",
+  "partOfSpeech": "verb",
+  "definition": "past tense of kneel, meaning to go down on one or both knees."
+ },
+ {
+  "word": "LATCH",
+  "partOfSpeech": "noun",
+  "definition": "a small fastening device for a door or gate, typically a bar that drops into a notch."
+ },
+ {
+  "word": "MIRTH",
+  "partOfSpeech": "noun",
+  "definition": "amusement or enjoyment, especially as expressed through laughter."
+ },
+ {
+  "word": "NERVE",
+  "partOfSpeech": "noun",
+  "definition": "a thin fibre that carries signals between the brain or spinal cord and the rest of the body."
+ },
+ {
+  "word": "OPTIC",
+  "partOfSpeech": "adjective",
+  "definition": "relating to the eye or to vision."
+ },
+ {
+  "word": "PATIO",
+  "partOfSpeech": "noun",
+  "definition": "a paved outdoor area next to a house, used for sitting or dining."
+ },
+ {
+  "word": "QUIRK",
+  "partOfSpeech": "noun",
+  "definition": "a peculiar habit or trait that makes a person or thing distinctive."
+ },
+ {
+  "word": "ROGUE",
+  "partOfSpeech": "noun",
+  "definition": "a dishonest or unprincipled person."
+ },
+ {
+  "word": "SWORN",
+  "partOfSpeech": "adjective",
+  "definition": "made or given under oath, or bound by a solemn promise."
+ },
+ {
+  "word": "THYME",
+  "partOfSpeech": "noun",
+  "definition": "a fragrant herb with small leaves, used to season food."
+ },
+ {
+  "word": "ULTRA",
+  "partOfSpeech": "adjective",
+  "definition": "going far beyond what is usual or normal; extreme."
+ },
+ {
+  "word": "VIVID",
+  "partOfSpeech": "adjective",
+  "definition": "producing powerful, clear images in the mind, or brilliant and intense in color."
+ },
+ {
+  "word": "WRIST",
+  "partOfSpeech": "noun",
+  "definition": "the joint connecting the hand to the forearm."
+ },
+ {
+  "word": "YACHT",
+  "partOfSpeech": "noun",
+  "definition": "a medium-sized sailing or motor boat used for racing or pleasure cruising."
+ },
+ {
+  "word": "ZEBRA",
+  "partOfSpeech": "noun",
+  "definition": "an African wild horse with black-and-white striped fur."
+ },
+ {
+  "word": "BRISK",
+  "partOfSpeech": "adjective",
+  "definition": "quick and energetic in movement or manner."
+ },
+ {
+  "word": "CHUNK",
+  "partOfSpeech": "noun",
+  "definition": "a thick, solid piece of something."
+ },
+ {
+  "word": "DWELT",
+  "partOfSpeech": "verb",
+  "definition": "past tense of dwell, meaning lived in or at a particular place."
+ },
+ {
+  "word": "FROST",
+  "partOfSpeech": "noun",
+  "definition": "a thin layer of ice crystals that forms on surfaces when the temperature drops below freezing."
+ },
+ {
+  "word": "GLEAM",
+  "partOfSpeech": "verb",
+  "definition": "to shine brightly, especially with reflected light."
+ },
+ {
+  "word": "HAVEN",
+  "partOfSpeech": "noun",
+  "definition": "a place of safety or refuge."
+ },
+ {
+  "word": "IVORY",
+  "partOfSpeech": "noun",
+  "definition": "the hard creamy-white substance that forms the tusks of an elephant."
+ },
+ {
+  "word": "JOUST",
+  "partOfSpeech": "verb",
+  "definition": "to fight on horseback with a lance, as knights did in medieval tournaments."
+ },
+ {
+  "word": "KNACK",
+  "partOfSpeech": "noun",
+  "definition": "a natural or acquired skill for doing something with apparent ease."
+ },
+ {
+  "word": "LYNCH",
+  "partOfSpeech": "verb",
+  "definition": "to kill someone, typically by hanging, without a legal trial, usually by a mob."
+ },
+ {
+  "word": "MOCHA",
+  "partOfSpeech": "noun",
+  "definition": "a drink or flavoring made from a mixture of coffee and chocolate."
+ },
+ {
+  "word": "NASAL",
+  "partOfSpeech": "adjective",
+  "definition": "relating to the nose."
+ },
+ {
+  "word": "ONSET",
+  "partOfSpeech": "noun",
+  "definition": "the beginning of something, especially something unpleasant."
+ },
+ {
+  "word": "PLUCK",
+  "partOfSpeech": "verb",
+  "definition": "to pull or pick something, such as a flower, fruit, or feather, from where it is attached."
+ },
+ {
+  "word": "QUILT",
+  "partOfSpeech": "noun",
+  "definition": "a warm bed covering made of padding stitched between two layers of fabric."
+ },
+ {
+  "word": "REIGN",
+  "partOfSpeech": "noun",
+  "definition": "the period during which a king, queen, or other monarch rules."
+ },
+ {
+  "word": "SHAWL",
+  "partOfSpeech": "noun",
+  "definition": "a piece of fabric worn over the shoulders or head, or wrapped around a baby."
+ },
+ {
+  "word": "TALON",
+  "partOfSpeech": "noun",
+  "definition": "a sharp, curved claw, especially of a bird of prey."
+ },
+ {
+  "word": "USHER",
+  "partOfSpeech": "noun",
+  "definition": "a person who shows people to their seats in a theater, at a wedding, or at another event."
+ },
+ {
+  "word": "VALVE",
+  "partOfSpeech": "noun",
+  "definition": "a device that controls the flow of a liquid or gas through a pipe or opening."
+ },
+ {
+  "word": "WHEAT",
+  "partOfSpeech": "noun",
+  "definition": "a cereal grass widely grown for its grain, which is ground into flour."
+ },
+ {
+  "word": "XENON",
+  "partOfSpeech": "noun",
+  "definition": "a colorless, odorless chemical element that is a noble gas, used in certain lamps and lighting."
+ },
+ {
+  "word": "YIELD",
+  "partOfSpeech": "verb",
+  "definition": "to produce or provide a result, profit, or crop."
+ },
+ {
+  "word": "ZONES",
+  "partOfSpeech": "noun",
+  "definition": "plural of zone; areas or regions distinguished from surrounding areas by a particular feature."
+ },
+ {
+  "word": "AMBER",
+  "partOfSpeech": "noun",
+  "definition": "a hard, translucent yellowish-brown fossilized resin, often used in jewelry."
+ },
+ {
+  "word": "BENCH",
+  "partOfSpeech": "noun",
+  "definition": "a long seat for several people, typically made of wood or stone."
+ },
+ {
+  "word": "CLASP",
+  "partOfSpeech": "noun",
+  "definition": "a device with interlocking parts used to fasten or hold something closed."
+ },
+ {
+  "word": "DOUGH",
+  "partOfSpeech": "noun",
+  "definition": "a thick, soft mixture of flour and liquid that is baked to make bread or pastry."
+ },
+ {
+  "word": "EMBER",
+  "partOfSpeech": "noun",
+  "definition": "a small glowing piece of coal or wood remaining in a dying fire."
+ },
+ {
+  "word": "FORGE",
+  "partOfSpeech": "verb",
+  "definition": "to shape metal into an object by heating it and hammering it."
+ },
+ {
+  "word": "GAVEL",
+  "partOfSpeech": "noun",
+  "definition": "a small mallet used by a judge or auctioneer to call for attention or order."
+ },
+ {
+  "word": "HITCH",
+  "partOfSpeech": "noun",
+  "definition": "a temporary difficulty or problem that causes a brief delay."
+ },
+ {
+  "word": "INGOT",
+  "partOfSpeech": "noun",
+  "definition": "a block of metal, typically gold, silver, or steel, cast into a convenient shape for storage."
+ },
+ {
+  "word": "JEWEL",
+  "partOfSpeech": "noun",
+  "definition": "a precious stone, especially one that has been cut and polished."
+ },
+ {
+  "word": "KINKY",
+  "partOfSpeech": "adjective",
+  "definition": "tightly curled or twisted, as in hair or wire."
+ },
+ {
+  "word": "LEMON",
+  "partOfSpeech": "noun",
+  "definition": "a yellow, oval citrus fruit with sour, acidic juice."
+ },
+ {
+  "word": "MARSH",
+  "partOfSpeech": "noun",
+  "definition": "an area of low-lying land that is regularly flooded or waterlogged."
+ },
+ {
+  "word": "NUDGE",
+  "partOfSpeech": "verb",
+  "definition": "to prod someone gently, typically with the elbow, to attract their attention."
+ },
+ {
+  "word": "OXIDE",
+  "partOfSpeech": "noun",
+  "definition": "a chemical compound formed by the combination of oxygen with another element."
+ },
+ {
+  "word": "PERCH",
+  "partOfSpeech": "verb",
+  "definition": "to sit or rest on the edge or top of something, especially something narrow."
+ },
+ {
+  "word": "QUALM",
+  "partOfSpeech": "noun",
+  "definition": "a feeling of doubt or unease about whether an action is right."
+ },
+ {
+  "word": "ROAST",
+  "partOfSpeech": "verb",
+  "definition": "to cook food by prolonged exposure to dry heat in an oven or over a fire."
+ },
+ {
+  "word": "SPRIG",
+  "partOfSpeech": "noun",
+  "definition": "a small stem bearing leaves or flowers, cut from a larger plant."
+ },
+ {
+  "word": "TRUNK",
+  "partOfSpeech": "noun",
+  "definition": "the thick main stem of a tree, as distinct from its branches and roots."
+ },
+ {
+  "word": "UNZIP",
+  "partOfSpeech": "verb",
+  "definition": "to open something by undoing its zip fastener."
+ },
+ {
+  "word": "VIGOR",
+  "partOfSpeech": "noun",
+  "definition": "physical strength and good health, or energy and enthusiasm in action."
+ },
+ {
+  "word": "WALTZ",
+  "partOfSpeech": "noun",
+  "definition": "a ballroom dance in triple time performed by a couple."
+ },
+ {
+  "word": "EXPAT",
+  "partOfSpeech": "noun",
+  "definition": "a person who lives outside their native country."
+ },
+ {
+  "word": "YOUTH",
+  "partOfSpeech": "noun",
+  "definition": "the period of life between childhood and adulthood."
+ },
+ {
+  "word": "ZONAL",
+  "partOfSpeech": "adjective",
+  "definition": "relating to, or divided into, zones."
+ },
+ {
+  "word": "ACORN",
+  "partOfSpeech": "noun",
+  "definition": "the nut of the oak tree, set in a rough cup-shaped base."
+ },
+ {
+  "word": "BLUNT",
+  "partOfSpeech": "adjective",
+  "definition": "having a thick or rounded edge or point rather than a sharp one."
+ },
+ {
+  "word": "CEDAR",
+  "partOfSpeech": "noun",
+  "definition": "a large coniferous tree with hard, fragrant, durable wood."
+ },
+ {
+  "word": "DRAWL",
+  "partOfSpeech": "verb",
+  "definition": "to speak slowly with elongated vowel sounds."
+ },
+ {
+  "word": "ELBOW",
+  "partOfSpeech": "noun",
+  "definition": "the joint between the upper arm and the forearm."
+ },
+ {
+  "word": "FLASK",
+  "partOfSpeech": "noun",
+  "definition": "a small container used for carrying liquids, such as spirits or a hot or cold drink."
+ },
+ {
+  "word": "GHOST",
+  "partOfSpeech": "noun",
+  "definition": "the apparition of a dead person that is believed to appear or haunt the living."
+ },
+ {
+  "word": "HUMID",
+  "partOfSpeech": "adjective",
+  "definition": "marked by a high level of water vapor in the air."
+ },
+ {
+  "word": "INNER",
+  "partOfSpeech": "adjective",
+  "definition": "situated inside, or nearer to the center, of something."
+ },
+ {
+  "word": "JELLY",
+  "partOfSpeech": "noun",
+  "definition": "a soft, semi-solid food made with gelatin, often sweetened and fruit-flavored."
+ },
+ {
+  "word": "KARMA",
+  "partOfSpeech": "noun",
+  "definition": "the idea that a person's actions determine their future fortune, for good or bad."
+ },
+ {
+  "word": "LUNAR",
+  "partOfSpeech": "adjective",
+  "definition": "relating to the moon."
+ },
+ {
+  "word": "MINOR",
+  "partOfSpeech": "adjective",
+  "definition": "lesser in size, importance, or seriousness."
+ },
+ {
+  "word": "NOBLE",
+  "partOfSpeech": "adjective",
+  "definition": "having fine personal qualities or high moral principles."
+ },
+ {
+  "word": "OLIVE",
+  "partOfSpeech": "noun",
+  "definition": "a small oval fruit with a bitter taste, often pressed for oil or eaten as food."
+ },
+ {
+  "word": "PANEL",
+  "partOfSpeech": "noun",
+  "definition": "a small group of people chosen to discuss, investigate, or judge something."
+ },
+ {
+  "word": "QUOTA",
+  "partOfSpeech": "noun",
+  "definition": "a fixed share or amount that is officially allowed or required."
+ },
+ {
+  "word": "RAPID",
+  "partOfSpeech": "adjective",
+  "definition": "happening or moving very quickly."
+ },
+ {
+  "word": "SCANT",
+  "partOfSpeech": "adjective",
+  "definition": "barely sufficient in amount or quantity."
+ },
+ {
+  "word": "TIGER",
+  "partOfSpeech": "noun",
+  "definition": "a large wild cat with orange fur and black stripes, found mainly in Asia."
+ },
+ {
+  "word": "ADAPT",
+  "partOfSpeech": "verb",
+  "definition": "to change something so that it suits a new use or situation."
+ },
+ {
+  "word": "ADMIT",
+  "partOfSpeech": "verb",
+  "definition": "to confess that something is true, often reluctantly."
+ },
+ {
+  "word": "ADOPT",
+  "partOfSpeech": "verb",
+  "definition": "to legally take another person's child and raise it as one's own."
+ },
+ {
+  "word": "AFTER",
+  "partOfSpeech": "preposition",
+  "definition": "following in time or place; later than."
+ },
+ {
+  "word": "AGENT",
+  "partOfSpeech": "noun",
+  "definition": "a person who acts on behalf of another person, business, or organization."
+ },
+ {
+  "word": "AGREE",
+  "partOfSpeech": "verb",
+  "definition": "to have the same opinion as someone else."
+ },
+ {
+  "word": "ALIKE",
+  "partOfSpeech": "adjective",
+  "definition": "similar or resembling one another."
+ },
+ {
+  "word": "ALIVE",
+  "partOfSpeech": "adjective",
+  "definition": "living, not dead."
+ },
+ {
+  "word": "ALLOW",
+  "partOfSpeech": "verb",
+  "definition": "to give permission for something to happen."
+ },
+ {
+  "word": "ALONE",
+  "partOfSpeech": "adjective",
+  "definition": "without other people present."
+ },
+ {
+  "word": "ALONG",
+  "partOfSpeech": "preposition",
+  "definition": "moving in a constant direction on a path or line."
+ },
+ {
+  "word": "ALTER",
+  "partOfSpeech": "verb",
+  "definition": "to change something, typically in a small way."
+ },
+ {
+  "word": "ANGER",
+  "partOfSpeech": "noun",
+  "definition": "a strong feeling of displeasure or hostility."
+ },
+ {
+  "word": "ANGLE",
+  "partOfSpeech": "noun",
+  "definition": "the space between two lines or surfaces that meet at a point, measured in degrees."
+ },
+ {
+  "word": "APART",
+  "partOfSpeech": "adverb",
+  "definition": "separated by a distance or gap."
+ },
+ {
+  "word": "APPLE",
+  "partOfSpeech": "noun",
+  "definition": "a round fruit with crisp flesh and red, green, or yellow skin."
+ },
+ {
+  "word": "APPLY",
+  "partOfSpeech": "verb",
+  "definition": "to make a formal request for something, such as a job or place."
+ },
+ {
+  "word": "ARENA",
+  "partOfSpeech": "noun",
+  "definition": "a venue with a central space surrounded by seating, used for sports or events."
+ },
+ {
+  "word": "ARGUE",
+  "partOfSpeech": "verb",
+  "definition": "to exchange differing opinions, often in a heated way."
+ },
+ {
+  "word": "ARISE",
+  "partOfSpeech": "verb",
+  "definition": "to begin to occur or come into being."
+ },
+ {
+  "word": "ARRAY",
+  "partOfSpeech": "noun",
+  "definition": "an impressive display or range of things."
+ },
+ {
+  "word": "ARROW",
+  "partOfSpeech": "noun",
+  "definition": "a thin pointed stick that is shot from a bow."
+ },
+ {
+  "word": "ASIDE",
+  "partOfSpeech": "adverb",
+  "definition": "to one side; out of the way."
+ },
+ {
+  "word": "ASSET",
+  "partOfSpeech": "noun",
+  "definition": "a useful or valuable person, thing, or quality."
+ },
+ {
+  "word": "AUDIO",
+  "partOfSpeech": "adjective",
+  "definition": "relating to sound, especially recorded or broadcast sound."
+ },
+ {
+  "word": "AVOID",
+  "partOfSpeech": "verb",
+  "definition": "to keep away from or prevent something from happening."
+ },
+ {
+  "word": "AWARE",
+  "partOfSpeech": "adjective",
+  "definition": "having knowledge or understanding of a particular situation or fact."
+ },
+ {
+  "word": "BADGE",
+  "partOfSpeech": "noun",
+  "definition": "a small emblem or symbol worn to show identity, rank, or membership."
+ },
+ {
+  "word": "BAKER",
+  "partOfSpeech": "noun",
+  "definition": "a person who makes and sells bread and cakes."
+ },
+ {
+  "word": "BASIC",
+  "partOfSpeech": "adjective",
+  "definition": "forming the essential foundation of something; simple and straightforward."
+ },
+ {
+  "word": "BASIS",
+  "partOfSpeech": "noun",
+  "definition": "the underlying principle or starting point on which something rests."
+ },
+ {
+  "word": "BATCH",
+  "partOfSpeech": "noun",
+  "definition": "a group of things produced or handled together at one time."
+ },
+ {
+  "word": "BEACH",
+  "partOfSpeech": "noun",
+  "definition": "a sandy or pebbly shore beside the sea."
+ },
+ {
+  "word": "BEARD",
+  "partOfSpeech": "noun",
+  "definition": "hair that grows on a man's chin and cheeks."
+ },
+ {
+  "word": "BEAST",
+  "partOfSpeech": "noun",
+  "definition": "a large or dangerous wild animal."
+ },
+ {
+  "word": "BEGAN",
+  "partOfSpeech": "verb",
+  "definition": "past tense of begin; started to do something."
+ },
+ {
+  "word": "BEGIN",
+  "partOfSpeech": "verb",
+  "definition": "to start doing or carrying out something."
+ },
+ {
+  "word": "BEING",
+  "partOfSpeech": "noun",
+  "definition": "a living creature, especially a person."
+ },
+ {
+  "word": "BELOW",
+  "partOfSpeech": "adverb",
+  "definition": "at a lower level or position than something else."
+ },
+ {
+  "word": "BIRTH",
+  "partOfSpeech": "noun",
+  "definition": "the process of being born."
+ },
+ {
+  "word": "BLACK",
+  "partOfSpeech": "adjective",
+  "definition": "of the very darkest color, like coal or ebony."
+ },
+ {
+  "word": "BLAME",
+  "partOfSpeech": "verb",
+  "definition": "to hold someone responsible for a fault or wrong."
+ },
+ {
+  "word": "BLANK",
+  "partOfSpeech": "adjective",
+  "definition": "having no writing, marks, or information on it."
+ },
+ {
+  "word": "BLAST",
+  "partOfSpeech": "noun",
+  "definition": "a sudden strong gust of air or an explosion."
+ },
+ {
+  "word": "BLIND",
+  "partOfSpeech": "adjective",
+  "definition": "unable to see."
+ },
+ {
+  "word": "BLOCK",
+  "partOfSpeech": "noun",
+  "definition": "a large solid piece of a hard material, such as stone or wood, with flat surfaces."
+ },
+ {
+  "word": "BLOOD",
+  "partOfSpeech": "noun",
+  "definition": "the red liquid that circulates through the body carrying oxygen and nutrients."
+ },
+ {
+  "word": "BLOWN",
+  "partOfSpeech": "verb",
+  "definition": "past participle of blow; moved or carried by a current of air."
+ },
+ {
+  "word": "BOARD",
+  "partOfSpeech": "noun",
+  "definition": "a long, flat piece of wood or other stiff material used for a particular purpose."
+ },
+ {
+  "word": "BOAST",
+  "partOfSpeech": "verb",
+  "definition": "to speak with excessive pride about one's own achievements or possessions."
+ },
+ {
+  "word": "BONUS",
+  "partOfSpeech": "noun",
+  "definition": "an extra payment or benefit given beyond what is usual or expected."
+ },
+ {
+  "word": "BOUND",
+  "partOfSpeech": "adjective",
+  "definition": "certain or likely to do or happen."
+ },
+ {
+  "word": "BRAIN",
+  "partOfSpeech": "noun",
+  "definition": "the organ inside the skull that controls thought, memory, and feeling."
+ },
+ {
+  "word": "BRAND",
+  "partOfSpeech": "noun",
+  "definition": "a type of product made by a particular company, identified by a distinctive name or design."
+ },
+ {
+  "word": "BRAVE",
+  "partOfSpeech": "adjective",
+  "definition": "ready to face danger or pain without showing fear."
+ },
+ {
+  "word": "BREAD",
+  "partOfSpeech": "noun",
+  "definition": "a food made from flour, water, and yeast, mixed and baked."
+ },
+ {
+  "word": "BREAK",
+  "partOfSpeech": "verb",
+  "definition": "to separate something into pieces as a result of force."
+ },
+ {
+  "word": "BREED",
+  "partOfSpeech": "noun",
+  "definition": "a particular type of animal within a species, developed through selective mating."
+ },
+ {
+  "word": "BRICK",
+  "partOfSpeech": "noun",
+  "definition": "a small rectangular block of baked clay used for building."
+ },
+ {
+  "word": "BRIDE",
+  "partOfSpeech": "noun",
+  "definition": "a woman on her wedding day or about to be married."
+ },
+ {
+  "word": "BRIEF",
+  "partOfSpeech": "adjective",
+  "definition": "lasting only a short time."
+ },
+ {
+  "word": "BRING",
+  "partOfSpeech": "verb",
+  "definition": "to carry or take someone or something to a place."
+ },
+ {
+  "word": "BROAD",
+  "partOfSpeech": "adjective",
+  "definition": "wide from side to side."
+ },
+ {
+  "word": "BROKE",
+  "partOfSpeech": "verb",
+  "definition": "past tense of break; separated something into pieces by force."
+ },
+ {
+  "word": "BROWN",
+  "partOfSpeech": "adjective",
+  "definition": "of a color like that of coffee or dark wood."
+ },
+ {
+  "word": "BRUSH",
+  "partOfSpeech": "noun",
+  "definition": "a tool with bristles used for cleaning, painting, or grooming hair."
+ },
+ {
+  "word": "BUILD",
+  "partOfSpeech": "verb",
+  "definition": "to construct something by putting parts or materials together."
+ },
+ {
+  "word": "BUILT",
+  "partOfSpeech": "verb",
+  "definition": "past tense of build; constructed something."
+ },
+ {
+  "word": "BURST",
+  "partOfSpeech": "verb",
+  "definition": "to break open or apart suddenly and violently."
+ },
+ {
+  "word": "BUYER",
+  "partOfSpeech": "noun",
+  "definition": "a person who purchases something."
+ },
+ {
+  "word": "CABIN",
+  "partOfSpeech": "noun",
+  "definition": "a small, simple shelter or house, typically made of wood."
+ },
+ {
+  "word": "CABLE",
+  "partOfSpeech": "noun",
+  "definition": "a thick bundle of wires used to carry electricity or transmit signals."
+ },
+ {
+  "word": "CANAL",
+  "partOfSpeech": "noun",
+  "definition": "an artificial waterway built for boats or irrigation."
+ },
+ {
+  "word": "CANDY",
+  "partOfSpeech": "noun",
+  "definition": "a sweet treat made mostly of sugar."
+ },
+ {
+  "word": "CARGO",
+  "partOfSpeech": "noun",
+  "definition": "goods carried by a ship, aircraft, or other vehicle."
+ },
+ {
+  "word": "CARRY",
+  "partOfSpeech": "verb",
+  "definition": "to hold something while moving it from one place to another."
+ },
+ {
+  "word": "CATCH",
+  "partOfSpeech": "verb",
+  "definition": "to seize and hold something that has been thrown, dropped, or is moving."
+ },
+ {
+  "word": "CAUSE",
+  "partOfSpeech": "noun",
+  "definition": "a person, thing, or event that makes something happen."
+ },
+ {
+  "word": "CHAIR",
+  "partOfSpeech": "noun",
+  "definition": "a seat with a back and four legs, made for one person."
+ },
+ {
+  "word": "CHART",
+  "partOfSpeech": "noun",
+  "definition": "a diagram or graph that shows information in an organized way."
+ },
+ {
+  "word": "CHASE",
+  "partOfSpeech": "verb",
+  "definition": "to run after someone or something in order to catch them."
+ },
+ {
+  "word": "CHEAP",
+  "partOfSpeech": "adjective",
+  "definition": "costing little money."
+ },
+ {
+  "word": "CHEAT",
+  "partOfSpeech": "verb",
+  "definition": "to act dishonestly in order to gain an advantage."
+ },
+ {
+  "word": "CHECK",
+  "partOfSpeech": "verb",
+  "definition": "to examine something to make sure it is correct, safe, or in good condition."
+ },
+ {
+  "word": "CHEEK",
+  "partOfSpeech": "noun",
+  "definition": "the side of the face below the eye."
+ },
+ {
+  "word": "CHEER",
+  "partOfSpeech": "verb",
+  "definition": "to shout with approval or encouragement."
+ },
+ {
+  "word": "CHEFS",
+  "partOfSpeech": "noun",
+  "definition": "professional cooks, especially the head cooks in a restaurant."
+ },
+ {
+  "word": "CHESS",
+  "partOfSpeech": "noun",
+  "definition": "a board game for two players, each starting with sixteen pieces, played on a checkered board of 64 squares."
+ },
+ {
+  "word": "CHEST",
+  "partOfSpeech": "noun",
+  "definition": "the front part of the body between the neck and the stomach, containing the heart and lungs."
+ },
+ {
+  "word": "CHICK",
+  "partOfSpeech": "noun",
+  "definition": "a young bird, especially a baby chicken."
+ },
+ {
+  "word": "CHIEF",
+  "partOfSpeech": "noun",
+  "definition": "the leader or head of a group, organization, or tribe."
+ },
+ {
+  "word": "CHILD",
+  "partOfSpeech": "noun",
+  "definition": "a young human being below the age of full physical development."
+ },
+ {
+  "word": "CHILL",
+  "partOfSpeech": "verb",
+  "definition": "to make something cool or cold, especially food or drink."
+ },
+ {
+  "word": "CHOIR",
+  "partOfSpeech": "noun",
+  "definition": "an organized group of singers, especially one that performs in a church or school."
+ },
+ {
+  "word": "CHOSE",
+  "partOfSpeech": "verb",
+  "definition": "picked one option over another after consideration."
+ },
+ {
+  "word": "CIVIC",
+  "partOfSpeech": "adjective",
+  "definition": "relating to a city or town, or to the people who live in it as citizens."
+ },
+ {
+  "word": "CIVIL",
+  "partOfSpeech": "adjective",
+  "definition": "relating to ordinary citizens and their affairs, as distinct from military or religious matters."
+ },
+ {
+  "word": "CLAIM",
+  "partOfSpeech": "verb",
+  "definition": "to state that something is true without offering proof."
+ },
+ {
+  "word": "CLASH",
+  "partOfSpeech": "verb",
+  "definition": "to come into violent conflict or strong disagreement."
+ },
+ {
+  "word": "CLASS",
+  "partOfSpeech": "noun",
+  "definition": "a group of students taught together, or a set of people or things sharing similar qualities."
+ },
+ {
+  "word": "CLEAN",
+  "partOfSpeech": "adjective",
+  "definition": "free from dirt, marks, or other unwanted substances."
+ },
+ {
+  "word": "CLEAR",
+  "partOfSpeech": "adjective",
+  "definition": "easy to see, hear, or understand, or free from clouds or obstruction."
+ },
+ {
+  "word": "CLERK",
+  "partOfSpeech": "noun",
+  "definition": "a person who works in an office, bank, or shop keeping records or serving customers."
+ },
+ {
+  "word": "CLICK",
+  "partOfSpeech": "verb",
+  "definition": "to make a short, sharp sound, or to press a button on a computer mouse to select something."
+ },
+ {
+  "word": "CLIFF",
+  "partOfSpeech": "noun",
+  "definition": "a steep, high rock face, especially one on a coast."
+ },
+ {
+  "word": "CLIMB",
+  "partOfSpeech": "verb",
+  "definition": "to move toward the top of something, often using the hands and feet."
+ },
+ {
+  "word": "CLING",
+  "partOfSpeech": "verb",
+  "definition": "to hold on tightly to someone or something."
+ },
+ {
+  "word": "CLOCK",
+  "partOfSpeech": "noun",
+  "definition": "a device that shows or measures the time."
+ },
+ {
+  "word": "CLOSE",
+  "partOfSpeech": "verb",
+  "definition": "to shut something, such as a door or container, so that it is no longer open."
+ },
+ {
+  "word": "CLOTH",
+  "partOfSpeech": "noun",
+  "definition": "woven or felted fabric made from threads, used to make clothes or other items."
+ },
+ {
+  "word": "CLOUD",
+  "partOfSpeech": "noun",
+  "definition": "a visible mass of tiny water droplets or ice crystals floating in the sky."
+ },
+ {
+  "word": "COACH",
+  "partOfSpeech": "noun",
+  "definition": "a person who trains and instructs an athlete, performer, or sports team."
+ },
+ {
+  "word": "COAST",
+  "partOfSpeech": "noun",
+  "definition": "the land next to or close to the sea."
+ },
+ {
+  "word": "COULD",
+  "partOfSpeech": "verb",
+  "definition": "used to indicate that someone was able to do something in the past, or to express possibility."
+ },
+ {
+  "word": "COUNT",
+  "partOfSpeech": "verb",
+  "definition": "to find the total number of a group of things by adding them one by one."
+ },
+ {
+  "word": "COURT",
+  "partOfSpeech": "noun",
+  "definition": "a place where legal cases are heard and decided by a judge."
+ },
+ {
+  "word": "COVER",
+  "partOfSpeech": "verb",
+  "definition": "to place something over or in front of another thing to protect, hide, or close it."
+ },
+ {
+  "word": "CRACK",
+  "partOfSpeech": "noun",
+  "definition": "a line on the surface of something where it has split without breaking fully apart."
+ },
+ {
+  "word": "CRASH",
+  "partOfSpeech": "verb",
+  "definition": "to collide violently with something, especially while driving."
+ },
+ {
+  "word": "CRAZY",
+  "partOfSpeech": "adjective",
+  "definition": "wildly irrational or foolish, or, informally, extremely enthusiastic about something."
+ },
+ {
+  "word": "CREAM",
+  "partOfSpeech": "noun",
+  "definition": "the thick, pale fatty part of milk that rises to the top."
+ },
+ {
+  "word": "CREEK",
+  "partOfSpeech": "noun",
+  "definition": "a small stream or narrow waterway."
+ },
+ {
+  "word": "CREPT",
+  "partOfSpeech": "verb",
+  "definition": "moved slowly, quietly, and carefully so as not to be noticed."
+ },
+ {
+  "word": "CRIME",
+  "partOfSpeech": "noun",
+  "definition": "an act that breaks the law and is punishable by the government."
+ },
+ {
+  "word": "CROSS",
+  "partOfSpeech": "verb",
+  "definition": "to go or extend from one side of something to the other."
+ },
+ {
+  "word": "CROWD",
+  "partOfSpeech": "noun",
+  "definition": "a large number of people gathered closely together."
+ },
+ {
+  "word": "CROWN",
+  "partOfSpeech": "noun",
+  "definition": "an ornamental headpiece worn by a monarch as a symbol of authority."
+ },
+ {
+  "word": "CRUDE",
+  "partOfSpeech": "adjective",
+  "definition": "in its natural, raw state and not yet processed or refined."
+ },
+ {
+  "word": "CRUEL",
+  "partOfSpeech": "adjective",
+  "definition": "deliberately causing pain or suffering to others without concern for their feelings."
+ },
+ {
+  "word": "CURVE",
+  "partOfSpeech": "noun",
+  "definition": "a line that bends smoothly and continuously without any straight or angular parts."
+ },
+ {
+  "word": "CYCLE",
+  "partOfSpeech": "noun",
+  "definition": "a series of events that repeat in the same order over and over."
+ },
+ {
+  "word": "DAIRY",
+  "partOfSpeech": "noun",
+  "definition": "milk and foods made from it, such as cheese, butter, and yogurt."
+ },
+ {
+  "word": "DAISY",
+  "partOfSpeech": "noun",
+  "definition": "a small flower with white petals surrounding a yellow center."
+ },
+ {
+  "word": "DANCE",
+  "partOfSpeech": "verb",
+  "definition": "to move the body rhythmically, usually in time to music."
+ },
+ {
+  "word": "DEALT",
+  "partOfSpeech": "verb",
+  "definition": "handled or managed something, or distributed playing cards to players."
+ },
+ {
+  "word": "DEATH",
+  "partOfSpeech": "noun",
+  "definition": "the permanent ending of life in a person, animal, or plant."
+ },
+ {
+  "word": "DEBUT",
+  "partOfSpeech": "noun",
+  "definition": "a person's first public appearance or performance."
+ },
+ {
+  "word": "DECAY",
+  "partOfSpeech": "verb",
+  "definition": "to rot or break down gradually through a natural process."
+ },
+ {
+  "word": "DELAY",
+  "partOfSpeech": "verb",
+  "definition": "to make something happen later than originally planned or expected."
+ },
+ {
+  "word": "DELTA",
+  "partOfSpeech": "noun",
+  "definition": "a triangular area of land built up from mud and sand where a river splits before meeting the sea."
+ },
+ {
+  "word": "DEPTH",
+  "partOfSpeech": "noun",
+  "definition": "the distance from the top or surface of something down to its bottom."
+ },
+ {
+  "word": "DERBY",
+  "partOfSpeech": "noun",
+  "definition": "an important horse race, or a sports match between two rival local teams."
+ },
+ {
+  "word": "DEVIL",
+  "partOfSpeech": "noun",
+  "definition": "the supreme spirit of evil, traditionally pictured with horns and a tail."
+ },
+ {
+  "word": "DIARY",
+  "partOfSpeech": "noun",
+  "definition": "a book in which someone regularly records their daily experiences and thoughts."
+ },
+ {
+  "word": "DIRTY",
+  "partOfSpeech": "adjective",
+  "definition": "covered or marked with dirt or an unwanted substance."
+ },
+ {
+  "word": "DITCH",
+  "partOfSpeech": "noun",
+  "definition": "a long, narrow channel dug into the ground, typically to carry water away."
+ },
+ {
+  "word": "DIZZY",
+  "partOfSpeech": "adjective",
+  "definition": "having a whirling sensation and feeling unable to keep one's balance."
+ },
+ {
+  "word": "DOING",
+  "partOfSpeech": "verb",
+  "definition": "performing or carrying out an action or activity."
+ },
+ {
+  "word": "DOUBT",
+  "partOfSpeech": "noun",
+  "definition": "a feeling of uncertainty about whether something is true, right, or will happen."
+ },
+ {
+  "word": "DOZEN",
+  "partOfSpeech": "noun",
+  "definition": "a group or set of twelve."
+ },
+ {
+  "word": "DRAFT",
+  "partOfSpeech": "noun",
+  "definition": "an early, unfinished version of a piece of writing or a plan."
+ },
+ {
+  "word": "DRAIN",
+  "partOfSpeech": "verb",
+  "definition": "to cause liquid to flow away gradually from a place or object."
+ },
+ {
+  "word": "DRAMA",
+  "partOfSpeech": "noun",
+  "definition": "a play for theater, television, or radio that deals with serious or emotional situations."
+ },
+ {
+  "word": "DRAWN",
+  "partOfSpeech": "verb",
+  "definition": "pulled or moved in a particular direction, or produced a picture using a pencil or pen."
+ },
+ {
+  "word": "DREAD",
+  "partOfSpeech": "verb",
+  "definition": "to anticipate something with great fear or worry."
+ },
+ {
+  "word": "DREAM",
+  "partOfSpeech": "noun",
+  "definition": "a series of images, thoughts, and feelings that occur in the mind during sleep."
+ },
+ {
+  "word": "DRESS",
+  "partOfSpeech": "noun",
+  "definition": "a one-piece garment for a woman or girl that covers the body and extends down over the legs."
+ },
+ {
+  "word": "DRIED",
+  "partOfSpeech": "verb",
+  "definition": "had moisture removed, often through heat or exposure to air."
+ },
+ {
+  "word": "DRINK",
+  "partOfSpeech": "verb",
+  "definition": "to take liquid into the mouth and swallow it."
+ },
+ {
+  "word": "DRIVE",
+  "partOfSpeech": "verb",
+  "definition": "to operate and steer a vehicle, controlling its movement."
+ },
+ {
+  "word": "DROVE",
+  "partOfSpeech": "verb",
+  "definition": "operated and steered a vehicle to travel somewhere."
+ },
+ {
+  "word": "DROWN",
+  "partOfSpeech": "verb",
+  "definition": "to die or cause to die from being unable to breathe underwater."
+ },
+ {
+  "word": "DRUNK",
+  "partOfSpeech": "adjective",
+  "definition": "affected by alcohol to the point of losing normal physical and mental control."
+ },
+ {
+  "word": "DUSTY",
+  "partOfSpeech": "adjective",
+  "definition": "covered with or full of fine particles of dry dirt."
+ },
+ {
+  "word": "DYING",
+  "partOfSpeech": "verb",
+  "definition": "approaching the end of life, or ceasing to exist or function."
+ },
+ {
+  "word": "EAGER",
+  "partOfSpeech": "adjective",
+  "definition": "showing keen interest or strong enthusiasm to do or have something."
+ },
+ {
+  "word": "EAGLE",
+  "partOfSpeech": "noun",
+  "definition": "a large bird of prey with a hooked beak, broad wings, and keen eyesight."
+ },
+ {
+  "word": "EARLY",
+  "partOfSpeech": "adverb",
+  "definition": "before the usual or expected time."
+ },
+ {
+  "word": "EARTH",
+  "partOfSpeech": "noun",
+  "definition": "the planet on which we live, the third from the sun."
+ },
+ {
+  "word": "EIGHT",
+  "partOfSpeech": "noun",
+  "definition": "the number equal to one more than seven; 8."
+ },
+ {
+  "word": "ELDER",
+  "partOfSpeech": "noun",
+  "definition": "a person who is older, especially one with respected authority or experience within a family or community."
+ },
+ {
+  "word": "ELECT",
+  "partOfSpeech": "verb",
+  "definition": "to choose someone for a position of office by voting."
+ },
+ {
+  "word": "ELITE",
+  "partOfSpeech": "noun",
+  "definition": "a select group of people considered the best or most powerful within a society."
+ },
+ {
+  "word": "EMPTY",
+  "partOfSpeech": "adjective",
+  "definition": "containing nothing at all; not filled or occupied."
+ },
+ {
+  "word": "ENEMY",
+  "partOfSpeech": "noun",
+  "definition": "a person or group that is actively hostile to another."
+ },
+ {
+  "word": "ENJOY",
+  "partOfSpeech": "verb",
+  "definition": "to take pleasure or satisfaction in an activity or experience."
+ },
+ {
+  "word": "ENTER",
+  "partOfSpeech": "verb",
+  "definition": "to come or go into a place."
+ },
+ {
+  "word": "ENTRY",
+  "partOfSpeech": "noun",
+  "definition": "the act of coming or going into a place, or an item added to a list, record, or competition."
+ },
+ {
+  "word": "EQUAL",
+  "partOfSpeech": "adjective",
+  "definition": "the same as another in amount, size, degree, or value."
+ },
+ {
+  "word": "ERROR",
+  "partOfSpeech": "noun",
+  "definition": "a mistake, especially one that causes problems or inaccurate results."
+ },
+ {
+  "word": "ESSAY",
+  "partOfSpeech": "noun",
+  "definition": "a short piece of writing on a particular topic, often written for school or publication."
+ },
+ {
+  "word": "EVENT",
+  "partOfSpeech": "noun",
+  "definition": "a thing that happens, especially one that is organized or significant."
+ },
+ {
+  "word": "EVERY",
+  "partOfSpeech": "adjective",
+  "definition": "used to refer to all the members of a group without exception."
+ },
+ {
+  "word": "EXACT",
+  "partOfSpeech": "adjective",
+  "definition": "precise and accurate in every detail."
+ },
+ {
+  "word": "EXTRA",
+  "partOfSpeech": "adjective",
+  "definition": "more than what is usual, expected, or necessary."
+ },
+ {
+  "word": "FAINT",
+  "partOfSpeech": "adjective",
+  "definition": "barely visible, audible, or perceptible."
+ },
+ {
+  "word": "FAITH",
+  "partOfSpeech": "noun",
+  "definition": "strong trust or confidence in someone or something, especially without proof."
+ },
+ {
+  "word": "FALSE",
+  "partOfSpeech": "adjective",
+  "definition": "not true or accurate."
+ },
+ {
+  "word": "FANCY",
+  "partOfSpeech": "adjective",
+  "definition": "elaborate, decorative, or expensive in a way meant to impress."
+ },
+ {
+  "word": "FATAL",
+  "partOfSpeech": "adjective",
+  "definition": "causing or capable of causing death."
+ },
+ {
+  "word": "FAULT",
+  "partOfSpeech": "noun",
+  "definition": "a mistake, flaw, or defect in someone or something."
+ },
+ {
+  "word": "FAVOR",
+  "partOfSpeech": "noun",
+  "definition": "a kind or helpful act done for someone without expecting anything in return."
+ },
+ {
+  "word": "FEAST",
+  "partOfSpeech": "noun",
+  "definition": "a large, elaborate meal, often held to celebrate something."
+ },
+ {
+  "word": "FENCE",
+  "partOfSpeech": "noun",
+  "definition": "a barrier made of posts and wire or boards, used to enclose or protect an area."
+ },
+ {
+  "word": "FEWER",
+  "partOfSpeech": "adjective",
+  "definition": "not as many; a smaller number of people or things."
+ },
+ {
+  "word": "FIELD",
+  "partOfSpeech": "noun",
+  "definition": "an area of open land, often used for growing crops or grazing animals."
+ },
+ {
+  "word": "FIFTY",
+  "partOfSpeech": "noun",
+  "definition": "the number equal to five times ten."
+ },
+ {
+  "word": "FIGHT",
+  "partOfSpeech": "verb",
+  "definition": "to use physical force or strong words to try to defeat or oppose someone."
+ },
+ {
+  "word": "FINAL",
+  "partOfSpeech": "adjective",
+  "definition": "last in a series, order, or process."
+ },
+ {
+  "word": "FIRST",
+  "partOfSpeech": "adjective",
+  "definition": "coming before all others in time, order, or importance."
+ },
+ {
+  "word": "FIVES",
+  "partOfSpeech": "noun",
+  "definition": "plural of five; more than one number five, or a group of five things."
+ },
+ {
+  "word": "FLAIR",
+  "partOfSpeech": "noun",
+  "definition": "a natural talent or instinctive ability to do something well."
+ },
+ {
+  "word": "FLAME",
+  "partOfSpeech": "noun",
+  "definition": "the hot, glowing part of a fire that gives off light."
+ },
+ {
+  "word": "FLASH",
+  "partOfSpeech": "noun",
+  "definition": "a sudden, brief burst of bright light."
+ },
+ {
+  "word": "FLEET",
+  "partOfSpeech": "noun",
+  "definition": "a group of ships, vehicles, or aircraft operating together under one owner or command."
+ },
+ {
+  "word": "FLESH",
+  "partOfSpeech": "noun",
+  "definition": "the soft substance of a body, consisting of muscle and fat, between the skin and bones."
+ },
+ {
+  "word": "FLOAT",
+  "partOfSpeech": "verb",
+  "definition": "to rest or move on the surface of a liquid without sinking."
+ },
+ {
+  "word": "FLOOD",
+  "partOfSpeech": "noun",
+  "definition": "an overflow of a large amount of water onto normally dry land."
+ },
+ {
+  "word": "FLOOR",
+  "partOfSpeech": "noun",
+  "definition": "the lower surface of a room, on which people walk."
+ },
+ {
+  "word": "FLOUR",
+  "partOfSpeech": "noun",
+  "definition": "a fine powder made from ground grain, typically wheat, used to make bread and other baked foods."
+ },
+ {
+  "word": "FLOWN",
+  "partOfSpeech": "verb",
+  "definition": "past participle of fly; having traveled through the air, especially in an aircraft."
+ },
+ {
+  "word": "FLUID",
+  "partOfSpeech": "noun",
+  "definition": "a substance that flows freely, such as a liquid or gas."
+ },
+ {
+  "word": "FLUSH",
+  "partOfSpeech": "verb",
+  "definition": "to clean a toilet by pressing a handle that sends water through it."
+ },
+ {
+  "word": "FOCUS",
+  "partOfSpeech": "noun",
+  "definition": "the center of interest, attention, or activity."
+ },
+ {
+  "word": "FORCE",
+  "partOfSpeech": "noun",
+  "definition": "physical strength or power used to move or affect something."
+ },
+ {
+  "word": "FORTH",
+  "partOfSpeech": "adverb",
+  "definition": "forward in time, place, or order; onward."
+ },
+ {
+  "word": "FORTY",
+  "partOfSpeech": "noun",
+  "definition": "the number equal to four times ten."
+ },
+ {
+  "word": "FORUM",
+  "partOfSpeech": "noun",
+  "definition": "a place or event where people can openly discuss ideas or issues."
+ },
+ {
+  "word": "FOUND",
+  "partOfSpeech": "verb",
+  "definition": "past tense of find; discovered or located something."
+ },
+ {
+  "word": "FRAME",
+  "partOfSpeech": "noun",
+  "definition": "a rigid structure that surrounds or supports something, such as a picture, door, or window."
+ },
+ {
+  "word": "FRANK",
+  "partOfSpeech": "adjective",
+  "definition": "open and honest in expressing one's thoughts and feelings."
+ },
+ {
+  "word": "FRESH",
+  "partOfSpeech": "adjective",
+  "definition": "recently made, obtained, or picked; not stale, old, or preserved."
+ },
+ {
+  "word": "FRONT",
+  "partOfSpeech": "noun",
+  "definition": "the side or part of something that faces forward or is most visible."
+ },
+ {
+  "word": "FRUIT",
+  "partOfSpeech": "noun",
+  "definition": "the sweet, fleshy part of a plant that contains seeds and is eaten as food."
+ },
+ {
+  "word": "FULLY",
+  "partOfSpeech": "adverb",
+  "definition": "completely or entirely."
+ },
+ {
+  "word": "FUNNY",
+  "partOfSpeech": "adjective",
+  "definition": "causing laughter or amusement."
+ },
+ {
+  "word": "GIANT",
+  "partOfSpeech": "noun",
+  "definition": "a very large person, creature, or thing, especially an imaginary being of huge size."
+ },
+ {
+  "word": "GIVEN",
+  "partOfSpeech": "adjective",
+  "definition": "specified, stated, or particular."
+ },
+ {
+  "word": "GLARE",
+  "partOfSpeech": "verb",
+  "definition": "to look at someone or something in an angry or fierce way."
+ },
+ {
+  "word": "GLASS",
+  "partOfSpeech": "noun",
+  "definition": "a hard, transparent material used to make windows, bottles, and drinking vessels."
+ },
+ {
+  "word": "GLOBE",
+  "partOfSpeech": "noun",
+  "definition": "a spherical model of the earth, or the earth itself."
+ },
+ {
+  "word": "GLORY",
+  "partOfSpeech": "noun",
+  "definition": "great honor, praise, or distinction, often won through achievement."
+ },
+ {
+  "word": "GLOSS",
+  "partOfSpeech": "noun",
+  "definition": "a smooth, shiny surface or finish."
+ },
+ {
+  "word": "GLOVE",
+  "partOfSpeech": "noun",
+  "definition": "a covering for the hand that has separate sections for each finger and the thumb."
+ },
+ {
+  "word": "GRADE",
+  "partOfSpeech": "noun",
+  "definition": "a level indicating the quality, rank, or value of something or someone."
+ },
+ {
+  "word": "GRAIN",
+  "partOfSpeech": "noun",
+  "definition": "a small, hard seed harvested from a cereal plant, such as wheat or rice."
+ },
+ {
+  "word": "GRAND",
+  "partOfSpeech": "adjective",
+  "definition": "large, impressive, and magnificent in size or style."
+ },
+ {
+  "word": "GRANT",
+  "partOfSpeech": "verb",
+  "definition": "to agree to give or allow someone what they have requested."
+ },
+ {
+  "word": "GRAPE",
+  "partOfSpeech": "noun",
+  "definition": "a small, round, juicy fruit that grows in clusters on a vine."
+ },
+ {
+  "word": "GRAPH",
+  "partOfSpeech": "noun",
+  "definition": "a diagram showing the relationship between two or more sets of numbers or values."
+ },
+ {
+  "word": "GRASP",
+  "partOfSpeech": "verb",
+  "definition": "to take hold of something firmly."
+ },
+ {
+  "word": "GRASS",
+  "partOfSpeech": "noun",
+  "definition": "a common green plant with narrow leaves that covers lawns, meadows, and fields."
+ },
+ {
+  "word": "GRAVE",
+  "partOfSpeech": "noun",
+  "definition": "a place in the ground where a dead body is buried."
+ },
+ {
+  "word": "GREAT",
+  "partOfSpeech": "adjective",
+  "definition": "very good, impressive, or important."
+ },
+ {
+  "word": "GREEK",
+  "partOfSpeech": "adjective",
+  "definition": "relating to Greece, its people, language, or culture."
+ },
+ {
+  "word": "GREEN",
+  "partOfSpeech": "adjective",
+  "definition": "of the color of grass or leaves, between blue and yellow on the spectrum."
+ },
+ {
+  "word": "GREET",
+  "partOfSpeech": "verb",
+  "definition": "to say hello to someone or welcome them when meeting."
+ },
+ {
+  "word": "GROUP",
+  "partOfSpeech": "noun",
+  "definition": "a number of people or things gathered or classified together."
+ },
+ {
+  "word": "GROWN",
+  "partOfSpeech": "adjective",
+  "definition": "having reached full physical development; adult."
+ },
+ {
+  "word": "GUARD",
+  "partOfSpeech": "noun",
+  "definition": "a person or group whose job is to protect or watch over a place or people."
+ },
+ {
+  "word": "GUESS",
+  "partOfSpeech": "verb",
+  "definition": "to give an estimate or answer without being certain it is correct."
+ },
+ {
+  "word": "GUEST",
+  "partOfSpeech": "noun",
+  "definition": "a person who is invited to visit someone's home or attend an event."
+ },
+ {
+  "word": "GUIDE",
+  "partOfSpeech": "noun",
+  "definition": "a person who shows others the way or provides information, especially on a journey."
+ },
+ {
+  "word": "HABIT",
+  "partOfSpeech": "noun",
+  "definition": "a regular action or behavior that a person does often, usually without thinking."
+ },
+ {
+  "word": "HAIRY",
+  "partOfSpeech": "adjective",
+  "definition": "covered with a lot of hair."
+ },
+ {
+  "word": "HAPPY",
+  "partOfSpeech": "adjective",
+  "definition": "feeling or showing pleasure, contentment, or joy."
+ },
+ {
+  "word": "HARSH",
+  "partOfSpeech": "adjective",
+  "definition": "cruel, severe, or unpleasantly rough, especially in treatment or tone."
+ },
+ {
+  "word": "HEARD",
+  "partOfSpeech": "verb",
+  "definition": "past tense of hear; perceived a sound with the ears."
+ },
+ {
+  "word": "HEART",
+  "partOfSpeech": "noun",
+  "definition": "the muscular organ in the chest that pumps blood through the body."
+ },
+ {
+  "word": "HEAVY",
+  "partOfSpeech": "adjective",
+  "definition": "having great weight; difficult to lift, carry, or move."
+ },
+ {
+  "word": "HEDGE",
+  "partOfSpeech": "noun",
+  "definition": "a row of closely planted shrubs or small trees forming a barrier or boundary."
+ },
+ {
+  "word": "HELLO",
+  "partOfSpeech": "exclamation",
+  "definition": "a common greeting used when meeting someone or answering the phone."
+ },
+ {
+  "word": "HENCE",
+  "partOfSpeech": "adverb",
+  "definition": "for this reason; as a result."
+ },
+ {
+  "word": "HOBBY",
+  "partOfSpeech": "noun",
+  "definition": "an activity that a person does regularly for pleasure in their free time."
+ },
+ {
+  "word": "HORSE",
+  "partOfSpeech": "noun",
+  "definition": "a large, four-legged domesticated animal with a mane and tail, used for riding and pulling loads."
+ },
+ {
+  "word": "HOUSE",
+  "partOfSpeech": "noun",
+  "definition": "a building where a person or family lives."
+ },
+ {
+  "word": "HUMAN",
+  "partOfSpeech": "adjective",
+  "definition": "relating to or characteristic of people, as distinguished from animals or machines."
+ },
+ {
+  "word": "HUMOR",
+  "partOfSpeech": "noun",
+  "definition": "the quality of being funny or amusing."
+ },
+ {
+  "word": "HURRY",
+  "partOfSpeech": "verb",
+  "definition": "to move or act with great speed, or to make someone do so."
+ },
+ {
+  "word": "IDEAL",
+  "partOfSpeech": "adjective",
+  "definition": "most suitable or perfect for a particular purpose."
+ }
+]

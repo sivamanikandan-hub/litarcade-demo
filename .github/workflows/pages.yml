@@ -1,0 +1,52 @@
+name: Deploy demo to GitHub Pages
+
+# Publishes the demo to GitHub Pages on every change to main (and by hand from the Actions tab).
+# One-time setup: Settings -> Pages -> Source: GitHub Actions (see docs/demo.md).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write # publish to GitHub Pages
+  id-token: write # proves to Pages that this workflow is the one publishing
+
+# One deploy at a time; a newer push replaces a queued one.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build the demo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+        env:
+          # Pages serves the site from /<repository name>/. Change this if the repository is renamed.
+          DEMO_BASE_PATH: /litarcade-demo/
+      # Pages has no "send every address to index.html" setting, so a deep link would 404.
+      # Its 404 page is the app itself, which then shows the right screen.
+      - run: cp dist/web/index.html dist/web/404.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/web
+
+  deploy:
+    name: Publish to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,30 @@
+@import "tailwindcss";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "@fontsource/poppins/800.css";
+@import "./tokens.css";
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    /* Faint arcade-doodle pattern from the canvas. */
+    background: var(--color-sage) url("./doodle.svg") 0 0 / 220px 220px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :root {
+      --motion-quiet: 0ms;
+      --motion-move: 0ms;
+    }
+  }
+}

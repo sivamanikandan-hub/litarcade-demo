@@ -8,6 +8,7 @@
 - Rank rows show how many places each player moved today (green up, red down), worked out from the games you played.
 - Badges as stickers in a grid, milestone progress bars, tagline chooser with each badge's goal.
 - Guest welcome, guest Home, invite link and "You're in" as in the design; season page with its winter header.
+- Lit Coin store as in the design: Poses, Avatars and Backgrounds tabs on sunburst cards, balance in the top bar. Friend profile with their avatar on a scene.
 - Sound and buzz from the design: taps, tabs, switches, keyboard keys, wrong moves, countdown beeps and "go", and a cheer with confetti. The Sound switch in Settings turns sound off.
 - First version of the public demo, built from the design-review build: all 8 daily games, streak road, Lit Coins and store, looks, badges, Rank, Chat, Face-Off rooms and 1 vs 1 duels, seasons and contests, all answered in the browser with sample data.
 - Removed "restore your progress" (and claim with a code) from the first visit: display name goes straight to Home.

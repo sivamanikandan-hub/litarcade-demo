@@ -1,6 +1,7 @@
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
-import { Button, ButtonLink, FlameIcon, IconButton, LoadingLine, PlayerAvatar, SubScreen, TrophyIcon } from "../../design-system";
+import { Link, useNavigate, useParams } from "react-router";
+import { Button, FlameIcon, IconButton, LoadingLine, LookBackground, SubScreen, SwordsIcon, TrophyIcon } from "../../design-system";
+import { assetUrl } from "../../lib/assetUrl";
 import { monthYear, ordinal } from "../../lib/dates";
 import { useLoad } from "../../lib/useLoad";
 import { friendsApi, type FriendAction, type PlayerProfile } from "./friendsApi";
@@ -31,13 +32,16 @@ function Profile({ p }: { p: PlayerProfile }) {
   const [allBadges, setAllBadges] = useState(false);
   return (
     <>
-      <section className="flex flex-col items-center gap-1 rounded-hero bg-mint-light px-4 py-4 shadow-card">
-        <PlayerAvatar avatarId={p.avatarId} backgroundId="meadow" label={`${p.name}'s avatar`} />
-        <b className="text-heading">{p.name}</b>
-        {p.tagline !== null && <span className="rounded-full bg-cream px-2 py-0.5 text-mini font-bold ring-1 ring-ink">{p.tagline}</span>}
-        <span className="text-xs">
-          Playing since {monthYear(p.playingSince)}
-        </span>
+      <section className="relative flex flex-col items-center overflow-hidden rounded-hero shadow-card">
+        <div role="img" aria-label={`${p.name}'s avatar`} className="relative flex h-52 w-full items-end justify-center">
+          <LookBackground id="ocean" />
+          <img src={assetUrl(`looks/avatars/${p.avatarId}.webp`)} alt="" className="relative size-44 object-cover object-bottom" />
+        </div>
+        <div className="flex w-full flex-col items-center gap-1 bg-card px-4 py-3">
+          <b className="text-heading">{p.name}</b>
+          {p.tagline !== null && <span className="rounded-full bg-cream px-2 py-0.5 text-mini font-bold ring-1 ring-ink">{p.tagline}</span>}
+          <span className="s">Playing since {monthYear(p.playingSince)}</span>
+        </div>
       </section>
       <div className="grid grid-cols-3 gap-1.5 text-center text-xs">
         <span className="flex flex-col items-center rounded-tab bg-card py-2 shadow-icon-button">
@@ -56,7 +60,9 @@ function Profile({ p }: { p: PlayerProfile }) {
       </div>
       {p.duelRecord !== null && (
         <p className="m-0 flex justify-between rounded-card bg-card px-3 py-2.5 text-sm shadow-card">
-          You vs {p.name}{" "}
+          <span className="flex items-center gap-2">
+            <SwordsIcon /> You vs {p.name}
+          </span>
           <b>
             {p.duelRecord[0]} – {p.duelRecord[1]}
           </b>
@@ -80,7 +86,11 @@ function Profile({ p }: { p: PlayerProfile }) {
         </ul>
         {allBadges && <p className="m-0 text-xs text-muted">Only earned badges show on a friend's profile. Your own locked badges and progress stay private.</p>}
       </section>
-      {p.isFriend && <ButtonLink to="/duel">Challenge to a duel</ButtonLink>}
+      {p.isFriend && (
+        <Link to="/duel" className="btn mt-auto">
+          <SwordsIcon /> Challenge to a duel
+        </Link>
+      )}
     </>
   );
 }

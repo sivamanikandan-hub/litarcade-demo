@@ -170,3 +170,6 @@
 @utility bg-season-sky {
   background: linear-gradient(160deg, #d6efff, #9fd3f5);
 }
+@utility bg-burst-grey {
+  background: repeating-conic-gradient(from 0deg at 50% 70%, #f1f4f0 0 9deg, #e6ebe4 9deg 18deg);
+}

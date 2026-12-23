@@ -4,6 +4,8 @@
 @import "@fontsource/poppins/700.css";
 @import "@fontsource/poppins/800.css";
 @import "./tokens.css";
+@import "./design.css";
+@import "./utilities.css";
 
 @layer base {
   html,

@@ -1,0 +1,66 @@
+/*
+ * Named one-off styles from the design that Tailwind's scale can't say: gradients, crops and
+ * positions. Each name says what it is for. Use them like any utility: className="bg-home-hero".
+ */
+
+/* Home: the "today's run" hero (lilac glow top right on a mint gradient). */
+@utility bg-home-hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, var(--color-lilac) 0%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(160deg, var(--color-mint-light) 0%, var(--color-mint) 100%);
+}
+
+/* Small gold sunburst behind the player's own face (Home pin, podium chips). */
+@utility bg-sunburst-mini {
+  background: repeating-conic-gradient(from 0deg at 50% 60%, var(--color-gold-light) 0 10deg, var(--color-amber) 10deg 20deg);
+}
+
+/* Head-and-shoulders crop of a full avatar picture inside a round frame. */
+@utility face-crop {
+  width: 100%;
+  height: 115%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  display: block;
+}
+
+/* The dashed zigzag under the Home run track spans the row minus the end stops. */
+@utility w-run-trail {
+  width: calc(100% - 28px);
+}
+
+/* The little arrow under the Home pin. */
+@utility pin-tail {
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+  border-top-color: var(--color-card);
+  margin-top: -1px;
+}
+
+/* Sparkles on the Home hero start at different times. */
+@utility delay-sparkle-2 {
+  animation-delay: 0.8s;
+}
+@utility delay-sparkle-3 {
+  animation-delay: 1.4s;
+}
+@utility left-sparkle-2 {
+  left: 46%;
+}
+
+/* KYN event cards: one gradient per card colour. */
+@utility bg-event-blue {
+  background: linear-gradient(135deg, var(--color-event-navy), var(--color-event-blue));
+}
+@utility bg-event-brown {
+  background: linear-gradient(135deg, var(--color-event-brown), var(--color-event-tan));
+}
+@utility bg-event-violet {
+  background: linear-gradient(135deg, var(--color-event-violet), var(--color-event-violet-light));
+}
+
+/* Enter and Delete keys are a little wider than letter keys (design S2 keyboard). */
+@utility flex-wide-key {
+  flex: 1.55 1 0;
+}

@@ -1,12 +1,13 @@
 import type { ReactNode } from "react";
+import { ExitButton } from "./ExitButton";
 /**
  * Top bar for a screen opened from a tab (such as Your look from You): a back arrow on the
  * left goes straight back, because nothing is lost by leaving. Games use GameTopBar instead,
  * whose X always asks first (Jan, 10 Dec 2026).
  */
-export function BackTopBar({ title, onBack, actions }: { title: string; onBack: () => void; actions?: ReactNode }) {
+export function BackTopBar({ title, onBack, actions, exit = true }: { title: string; onBack: () => void; actions?: ReactNode; exit?: boolean }) {
   return (
-    <header className="flex items-center gap-2.5 px-4 pt-4 pb-0.5">
+    <header className="top">
       <button
         type="button"
         aria-label="Go back"
@@ -17,8 +18,9 @@ export function BackTopBar({ title, onBack, actions }: { title: string; onBack: 
           <path d="M15 5l-7 7 7 7" />
         </svg>
       </button>
-      <h1 className="m-0 flex-1 text-xl font-extrabold">{title}</h1>
+      <h1 className="h2 flex-1">{title}</h1>
       {actions}
+      {exit && <ExitButton />}
     </header>
   );
 }

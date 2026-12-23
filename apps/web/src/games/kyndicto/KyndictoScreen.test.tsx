@@ -94,7 +94,7 @@ describe("KYNdicto screen", () => {
     const router = openGame();
     await userEvent.click(await screen.findByRole("button", { name: "Leave game" }));
     expect(screen.getByRole("alertdialog", { name: "Leave KYNdicto?" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Stay" }));
+    await userEvent.click(screen.getByRole("button", { name: "Keep playing" }));
     expect(router.state.location.pathname).toBe("/play/kyndicto");
 
     await userEvent.click(screen.getByRole("button", { name: "Leave game" }));

@@ -155,7 +155,7 @@ function isReadyToStart(match: Match): boolean {
 function Frame({ title, onLeave, question, children }: { title: string; onLeave: () => void; question: string; children: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
-      <GameTopBar title={title} onLeave={onLeave} leaveQuestion={question} />
+      <GameTopBar title={title} onLeave={onLeave} leaveQuestion={question} leaveMessage="You leave this match. The others keep playing." />
       <main className="flex flex-1 flex-col gap-2.5 px-4 pt-3 pb-4">{children}</main>
     </div>
   );

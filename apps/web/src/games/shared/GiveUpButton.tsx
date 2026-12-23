@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, ConfirmDialog } from "../../design-system";
+import { ConfirmDialog, LineIcon } from "../../design-system";
 import { usePlaySource } from "./playSource";
 
 /**
@@ -12,9 +12,12 @@ export function GiveUpButton({ timed, onConfirm }: { timed: boolean; onConfirm: 
   const label = timed ? "End game" : "Give up";
   return (
     <>
-      <Button variant="secondary" onClick={() => setAsking(true)}>
+      <button type="button" onClick={() => setAsking(true)} className="btn o sm self-center">
+        <LineIcon size={15}>
+          <path d="M5 21V4M5 4h11l-2 4 2 4H5" />
+        </LineIcon>
         {label}
-      </Button>
+      </button>
       <ConfirmDialog
         open={asking}
         title={timed ? "End the game now?" : inRound ? "Give up this round?" : "Give up today's game?"}

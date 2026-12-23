@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { LineIcon } from "../../design-system";
 import type { KyndictoPlay, LetterState } from "./kyndictoApi";
 
 const ROWS = ["QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
@@ -6,7 +7,7 @@ const KEY_COLOURS: Record<LetterState | "unused", string> = {
   correct: "bg-letter-correct text-card",
   present: "bg-letter-present text-ink",
   absent: "bg-letter-absent text-card",
-  unused: "bg-key text-ink",
+  unused: "bg-card text-ink",
 };
 
 /** Best known result for each letter so far: correct beats present beats absent. */
@@ -44,29 +45,24 @@ export function Keyboard({ play, onLetter, onDelete, onEnter }: KeyboardProps) {
   }, [onLetter, onDelete, onEnter]);
 
   const results = letterResults(play);
-  const keyClass = "grid min-h-12 flex-1 place-items-center rounded-tab font-sans text-sm font-bold";
+  const keyClass = "grid h-12 place-items-center rounded-xl font-sans font-extrabold shadow-icon-button";
   return (
     <div className="flex flex-col gap-1.5" aria-label="Keyboard">
       {ROWS.map((row, rowIndex) => (
-        <div key={row} className="flex gap-1">
+        <div key={row} className={`flex gap-1.5 ${rowIndex === 1 ? "px-4" : ""}`}>
           {rowIndex === 2 && (
-            <button type="button" className={`${keyClass} bg-ink px-2 text-card`} onClick={onEnter}>
-              Enter
+            <button type="button" aria-label="Delete letter" className={`${keyClass} flex-wide-key bg-card text-ink`} onClick={onDelete}>
+              <BackspaceIcon />
             </button>
           )}
           {[...row].map((letter) => (
-            <button
-              type="button"
-              key={letter}
-              className={`${keyClass} ${KEY_COLOURS[results.get(letter) ?? "unused"]}`}
-              onClick={() => onLetter(letter)}
-            >
+            <button type="button" key={letter} className={`${keyClass} min-w-0 flex-1 text-lg ${KEY_COLOURS[results.get(letter) ?? "unused"]}`} onClick={() => onLetter(letter)}>
               {letter}
             </button>
           ))}
           {rowIndex === 2 && (
-            <button type="button" aria-label="Delete letter" className={`${keyClass} bg-key px-2 text-ink`} onClick={onDelete}>
-              ⌫
+            <button type="button" className={`${keyClass} flex-wide-key bg-card text-sm text-ink`} onClick={onEnter}>
+              Enter
             </button>
           )}
         </div>
@@ -74,3 +70,10 @@ export function Keyboard({ play, onLetter, onDelete, onEnter }: KeyboardProps) {
     </div>
   );
 }
+
+const BackspaceIcon = () => (
+  <LineIcon size={20}>
+    <path d="M21 5H9l-6 7 6 7h12a1 1 0 001-1V6a1 1 0 00-1-1z" />
+    <path d="M12 9l6 6M18 9l-6 6" />
+  </LineIcon>
+);

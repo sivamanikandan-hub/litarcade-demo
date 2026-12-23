@@ -16,7 +16,7 @@ export function TopBar({ title, brand = false, badge, actions }: { title: string
   const navigate = useNavigate();
   const [asking, setAsking] = useState(false);
   return (
-    <header className="flex items-center gap-2.5 px-4 pt-4 pb-0.5">
+    <header className="top">
       {brand ? (
         <>
           <IconButton label="How Lit Arcade works" onClick={() => navigate("/help")}>
@@ -30,7 +30,7 @@ export function TopBar({ title, brand = false, badge, actions }: { title: string
           </span>
         </>
       ) : (
-        <h1 className="m-0 flex-1 text-[22px] font-extrabold">{title}</h1>
+        <h1 className="h flex-1">{title}</h1>
       )}
       {actions}
       <IconButton label="Leave Lit Arcade" onClick={() => setAsking(true)}>

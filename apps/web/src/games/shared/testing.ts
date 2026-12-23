@@ -36,6 +36,7 @@ export function fakeGameServer(gameId: string, opened: unknown, onMove: (body: u
 export const samplePodium = {
   scope: "friends",
   top: [{ place: 1, name: "test_asha", avatarId: "f1", poseId: null, streakDays: 4, score: 70, durationMs: 102318.4, isMe: true }],
+  board: [{ place: 1, name: "test_asha", avatarId: "f1", isMe: true }],
   myPlace: 1,
   total: 1,
   today: { playedGameIds: ["kyndicto"], played: 1, streakDays: 4, streakCountedToday: false },

@@ -1,17 +1,20 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { Card, GameTopBar } from "../../design-system";
+import { Card, ClockPill, GameIcon, GameTopBar, LineIcon } from "../../design-system";
 import { useSession } from "../../features/session/SessionProvider";
 import { gameInfo } from "../gameInfo";
+import { ClockSlotProvider } from "./gameChrome";
+import { FriendsToday } from "./FriendsToday";
 import { usePlaySource } from "./playSource";
 import { hasSeenHowToPlay, HowToPlaySheet } from "./HowToPlaySheet";
 
-/** Where X goes after "Leave?" for each kind of play. */
+/** Where back and X go after "Leave?" for each kind of play. */
 const LEAVE_TO = { daily: "/", guest: "/guest/home", season: "/season", round: "/face-off" } as const;
 
 /**
- * Full-screen frame every daily game uses: the top bar with X (asks first, goes Home),
- * How to play before the first game, then the game itself.
+ * Full-screen frame every daily game uses (design S1, S2): How to play before the first game,
+ * then the top bar (back, the game's chip, the clock, X), "Friends today", the one-line rule,
+ * and the game itself.
  */
 export function GameFrame({ gameId, children }: { gameId: string; children: ReactNode }) {
   const navigate = useNavigate();
@@ -19,22 +22,63 @@ export function GameFrame({ gameId, children }: { gameId: string; children: Reac
   const source = usePlaySource();
   const game = gameInfo(gameId);
   const [started, setStarted] = useState(() => hasSeenHowToPlay(gameId));
+  const [clock, setClock] = useState<string | null>(null);
   const title = source?.title ?? game?.name ?? "";
   // In a Face-Off round the match screen draws the frame (its own top bar, timer and lane).
   if (source?.kind === "round") return <div className="flex flex-col gap-3">{children}</div>;
+  const showHowTo = session.status === "signed_in" && !started && game !== undefined;
+  const leave = {
+    onLeave: () => navigate(LEAVE_TO[source?.kind ?? "daily"]),
+    leaveQuestion: `Leave ${title}?`,
+    leaveMessage: "You'll go to Lit Arcade Home. Your game is saved, so you can finish before midnight.",
+  };
   return (
     <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
-      <GameTopBar title={title} onLeave={() => navigate(LEAVE_TO[source?.kind ?? "daily"])} leaveQuestion={`Leave ${title}?`} />
-      <main className="flex flex-1 flex-col gap-3 px-4 pt-3 pb-4">
-        {session.status === "loading" && <p className="text-muted">Loading…</p>}
+      {showHowTo ? (
+        <GameTopBar title={title} pill={<TodayPill />} {...leave} />
+      ) : (
+        <GameTopBar
+          title={title}
+          chip={
+            <span className={`grid h-8.5 w-8.5 flex-none place-items-center rounded-r10 text-ink ${game?.colourClass ?? "bg-card"}`}>
+              <GameIcon gameId={gameId} />
+            </span>
+          }
+          {...(clock === null ? {} : { pill: <ClockPill text={clock} /> })}
+          {...leave}
+        />
+      )}
+      {session.status === "signed_in" && !showHowTo && game !== undefined && source?.kind !== "guest" && <FriendsToday gameId={gameId} colourClass={game.colourClass} />}
+      <main className="bd gap-2 pb-3.5">
+        {session.status === "loading" && <p className="t">Loading…</p>}
         {(session.status === "guest" || session.status === "try_again") && (
           <Card>
             <p className="m-0">Open Lit Arcade from the KYN app to play and save your streak.</p>
           </Card>
         )}
         {session.status === "signed_in" &&
-          (started || game === undefined ? children : <HowToPlaySheet gameId={gameId} colourClass={game.colourClass} initial={title.charAt(0)} onStart={() => setStarted(true)} />)}
+          (showHowTo ? (
+            <HowToPlaySheet gameId={gameId} colourClass={game.colourClass} onStart={() => setStarted(true)} />
+          ) : (
+            <>
+              {game !== undefined && <p className="m-0 text-center text-mini font-bold tracking-t06em text-soft uppercase">{game.caption}</p>}
+              <ClockSlotProvider onClock={setClock}>{children}</ClockSlotProvider>
+            </>
+          ))}
       </main>
     </div>
+  );
+}
+
+/** "2.1K today" on How to play: how many people played this game today (sample number in the demo). */
+function TodayPill() {
+  return (
+    <>
+      <LineIcon size={14}>
+        <circle cx="9" cy="8" r="3.5" />
+        <path d="M2 20a7 7 0 0 1 14 0M16 4.5a3.5 3.5 0 0 1 0 7M18 13.5a7 7 0 0 1 4 6.5" />
+      </LineIcon>
+      2.1K today
+    </>
   );
 }

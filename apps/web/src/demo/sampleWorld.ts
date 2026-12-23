@@ -30,7 +30,7 @@ export const SAMPLE_PLAYERS: readonly SamplePlayer[] = [
 export const SAMPLE_EVENTS = [
   { id: "ev_quiz", title: "Saturday Quiz Night", place: "Indiranagar", daysFromToday: 4, time: "7 PM", note: "Few seats left", tone: "blue" },
   { id: "ev_brunch", title: "Board Game Brunch", place: "Church Street", daysFromToday: 5, time: "11 AM", note: "120 going", tone: "brown" },
-  { id: "ev_scrabble", title: "Scrabble Night", place: "HSR Layout", daysFromToday: 8, time: "8 PM", note: "New", tone: "navy" },
+  { id: "ev_scrabble", title: "Scrabble Night", place: "HSR Layout", daysFromToday: 8, time: "8 PM", note: "New", tone: "violet" },
 ] as const;
 
 /** Chat rooms (Jan, 11 Dec 2026: own chat with preset messages, emojis and stickers). */

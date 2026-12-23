@@ -19,6 +19,8 @@
   /* Supporting colours from the prototype (22 Dec 2026). */
   --color-soft: #6b6f68; /* quiet labels */
   --color-line: #dcded5; /* thin borders, empty bars */
+  --color-off: #d7dbd6; /* disabled buttons */
+  --color-off-ink: #6b7280; /* text on disabled buttons */
   --color-mint-light: #c3efd2; /* hero gradient start */
   --color-mint-pale: #dcf2e3; /* "you" rows, success chips */
   --color-forest: #1f3d2b; /* text on mint */
@@ -45,9 +47,9 @@
   --color-game-acrossdown: #f5a7bc;
 
   /* Word-game letter results. Never colour alone: tiles also get a text label for screen readers. */
-  --color-letter-correct: #58c47f;
+  --color-letter-correct: #1b7f45;
   --color-letter-present: #fdae19;
-  --color-letter-absent: #6b7280;
+  --color-letter-absent: #8f938b;
   --color-key: #e3e7e1;
 
   --font-sans: "Poppins", system-ui, sans-serif;
@@ -93,6 +95,178 @@
   --shadow-card: 0 8px 24px rgb(40 62 46 / 0.1);
   --shadow-tab-bar: 0 14px 34px rgb(40 62 46 / 0.14);
   --shadow-icon-button: 0 2px 10px rgb(40 62 46 / 0.1);
+
+  /* Every other colour the design uses (prototype v2, 23 Dec 2026). */
+  --color-blush: #fde4e0;
+  --color-night-violet: #2b1055;
+  --color-deep-violet: #3a2a7a;
+  --color-tile-ink: #1f2a22;
+  --color-brown-ink: #3d2a00;
+  --color-stone: #8f938b;
+  --color-pebble: #9aa19a;
+  --color-green-dark: #1f7a4a;
+  --color-peach-pale: #fde3d6;
+  --color-lilac-mist: #e8e3ff;
+  --color-wine: #4a1f2c;
+  --color-mint-mist: #d8f3e2;
+  --color-sage-light: #eef1ec;
+  --color-violet-ink: #3b1f78;
+  --color-butter: #ffe7b0;
+  --color-sage-white: #f6f8f5;
+  --color-live-green: #22c55e;
+  --color-gray-soft: #9ca3af;
+  --color-mint-wash: #e3f5e9;
+  --color-steel-light: #d6d9de;
+  --color-clay: #e9a679;
+  --color-ash: #c9cdc6;
+  --color-fog: #dcdcd6;
+  --color-mist: #f4f4f6;
+  --color-ocean: #2d5b8a;
+  --color-charcoal: #2a2a2e;
+  --color-violet: #7b61c9;
+  --color-paper: #f6f5ef;
+  --color-sage-pale: #f2f5f0;
+  --color-rose-pale: #ffe1df;
+  --color-steel-1: #dfe1e6;
+  --color-steel-2: #e6e8ec;
+  --color-steel-3: #e3e5ea;
+  --color-cream-warm: #fff1cc;
+  --color-navy-deep: #16406f;
+  --color-sky: #9fd3f5;
+  --color-sky-pale: #d6efff;
+  --color-ash-2: #c9cec6;
+  --color-lilac-dim: #a996cf;
+  --color-sand-edge: #bdbbab;
+  --color-event-violet: #4b2f91;
+  --color-event-violet-light: #7d5be0;
+  --color-gold-mid: #ffc74d;
+  --color-leaf: #9ad88f;
+  --color-night-blue: #1c2155;
+  --color-blue-bright: #2f95d4;
+  --color-lilac-soft: #e8ddfa;
+
+  /* Font sizes from the design, by pixel size. */
+  --text-size-10-5: 10.5px;
+  --text-size-9-5: 9.5px;
+  --text-size-21: 21px;
+  --text-size-9: 9px;
+  --text-size-15-5: 15.5px;
+  --text-size-11-5: 11.5px;
+  --text-size-13-5: 13.5px;
+  --text-size-34: 34px;
+  --text-size-28: 28px;
+  --text-size-44: 44px;
+  --text-size-8-5: 8.5px;
+  --text-size-64: 64px;
+  --text-size-32: 32px;
+  --text-size-29: 29px;
+  --text-size-50: 50px;
+  --text-size-46: 46px;
+  --text-size-23: 23px;
+  --text-size-19: 19px;
+  --text-size-25: 25px;
+  --text-size-84: 84px;
+  --text-size-18-5: 18.5px;
+  --text-size-16-5: 16.5px;
+  --text-size-14-5: 14.5px;
+  --text-size-20: 20px;
+  --text-size-12: 12px;
+  --text-size-7: 7px;
+
+  /* Corner radii from the design, by pixel size. */
+  --radius-r3: 3px;
+  --radius-r5: 5px;
+  --radius-r7: 7px;
+  --radius-r10: 10px;
+  --radius-r11: 11px;
+  --radius-r13: 13px;
+  --radius-r14: 14px;
+  --radius-r18: 18px;
+  --radius-r26: 26px;
+  --radius-r36: 36px;
+  --radius-r4: 4px;
+  --radius-r6: 6px;
+  --radius-r8: 8px;
+  --radius-r12: 12px;
+  --radius-r15: 15px;
+  --radius-r30: 30px;
+  --radius-r32: 32px;
+
+  /* Line heights and letter spacing from the design. */
+  --leading-x1-05: 1.05;
+  --leading-x1-1: 1.1;
+  --leading-x1-15: 1.15;
+  --leading-x1-2: 1.2;
+  --leading-x1-3: 1.3;
+  --leading-x1-35: 1.35;
+  --leading-x1-45: 1.45;
+  --leading-x-6: .6;
+  --leading-x1-4: 1.4;
+  --tracking-t02em: .02em;
+  --tracking-t04em: .04em;
+  --tracking-t06em: .06em;
+  --tracking-t08em: .08em;
+  --tracking-t12em: .12em;
+  --tracking-t14em: .14em;
+  --tracking-t1px: 1px;
+  --tracking-t5px: .5px;
+  --tracking-t1em: .1em;
+  --tracking-tneg01em: -.01em;
+  --tracking-t05em: .05em;
+  --tracking-tneg02em: -.02em;
+
+  /* Shadows and outlines from the design. */
+  --shadow-hero: 0 10px 26px rgba(40,62,46,.14);
+  --shadow-chip: 0 2px 8px rgba(40,62,46,.10);
+  --shadow-ring-white-thin: 0 0 0 1.5px #fff;
+  --shadow-node: 0 2px 6px rgba(40,62,46,.18);
+  --shadow-pin: 0 0 0 2.5px #fff,0 3px 8px rgba(40,62,46,.3);
+  --shadow-node-current: 0 0 0 3px #fff,0 6px 14px rgba(40,62,46,.25);
+  --shadow-event: 0 8px 20px rgba(40,62,46,.16);
+  --shadow-soft: 0 6px 16px rgba(40,62,46,.10);
+  --shadow-halo: 0 0 0 8px rgba(17,17,17,.08);
+  --shadow-glow-red: 0 14px 34px rgba(229,48,43,.25);
+  --shadow-glow-amber: 0 14px 34px rgba(253,174,25,.30);
+  --shadow-dialog: 0 24px 60px rgba(17,17,17,.28);
+  --shadow-hero-strong: 0 10px 26px rgba(40,62,46,.16);
+  --shadow-drop-4: 0 4px 0 #111;
+  --shadow-drop-3: 0 3px 0 #111;
+  --shadow-arcade-5: 0 0 0 2.5px #111,0 5px 0 #111;
+  --shadow-outline-ink: 0 0 0 2.5px #111;
+  --shadow-arcade-glow: 0 0 0 2.5px #111,0 3px 0 #111,0 0 0 6px rgba(253,174,25,.35);
+  --shadow-outline-ink-thin: 0 0 0 1.5px #111;
+  --shadow-arcade-6: 0 0 0 3px #111,0 6px 0 #111;
+  --shadow-arcade-4: 0 0 0 2.5px #111,0 4px 0 #111;
+  --shadow-halo-amber: 0 0 0 5px rgba(253,174,25,.45);
+  --shadow-float: 0 6px 16px rgba(17,17,17,.18);
+  --shadow-podium-white: 0 0 0 3px #fff,0 6px 0 3px #111;
+  --shadow-podium-pink: 0 0 0 3px #f5a7bc,0 6px 0 3px #111;
+  --shadow-podium-teal: 0 0 0 3px #7fd8c0,0 6px 0 3px #111;
+  --shadow-podium-lilac: 0 0 0 3px #b8a9ff,0 6px 0 3px #111;
+  --shadow-podium-lime: 0 0 0 3px #cfe86f,0 6px 0 3px #111;
+  --shadow-podium-amber: 0 0 0 3px #fdae19,0 6px 0 3px #111;
+  --shadow-inset-top: inset 0 3px 0 rgba(17,17,17,.18);
+  --shadow-podium-pink-big: 0 0 0 5px #f5a7bc,0 8px 0 5px #111;
+  --shadow-fade-sides: inset 18px 0 14px -8px #fff,inset -18px 0 14px -8px #fff;
+  --shadow-drop-5: 0 5px 0 #111;
+  --shadow-ring-hero-big: 0 0 0 4px #111,0 0 0 12px rgba(255,255,255,.5);
+  --shadow-ring-hero: 0 0 0 3px #111,0 0 0 9px rgba(255,255,255,.5);
+  --shadow-chip-strong: 0 2px 8px rgba(40,62,46,.14);
+  --shadow-chip-soft: 0 2px 8px rgba(40,62,46,.08);
+  --shadow-sticker: 0 0 0 2.5px #111,2px 2px 0 2.5px #111;
+  --shadow-row: 0 2px 10px rgba(40,62,46,.08);
+  --shadow-sticker-off: 0 0 0 2.5px #c9cec6,2px 2px 0 2.5px #c9cec6;
+  --shadow-outline-ash: 0 0 0 1.5px #c9cec6;
+  --shadow-inset-line: inset 0 0 0 1px rgba(17,17,17,.25);
+  --shadow-arcade-3: 0 0 0 3px #111,0 4px 0 #111;
+  --shadow-inset-ink: inset 0 0 0 3px rgba(17,17,17,.7);
+  --shadow-drop-lilac: 0 4px 0 #a996cf;
+  --shadow-edge-right: inset -3px 0 0 #bdbbab;
+  --shadow-edge-bottom: inset 0 -3px 0 #bdbbab;
+  --shadow-edge-corner: inset -3px 0 0 #bdbbab,inset 0 -3px 0 #bdbbab;
+  --shadow-lift: 0 14px 34px rgba(40,62,46,.2);
+  --shadow-event-blue: 0 10px 24px rgba(22,64,111,.18);
+  --shadow-halo-amber-wide: 0 0 0 10px rgba(253,174,25,.2);
 }
 
 :root {

@@ -12,6 +12,7 @@ export function ResultCard({ play }: { play: KyndictoPlay }) {
       play={play}
       headline={`${solved ? attempts.length : "X"}/${maxAttempts}`}
       line={`${answer.word} · ${formatDuration(durationMs)}`}
+      revealWord={answer.word}
       details={
         <p className="m-0 rounded-card bg-card px-3.5 py-2.5 text-sm shadow-card">
           <b>{answer.word}</b> <i>{answer.partOfSpeech}</i> {answer.definition}

@@ -1,118 +1,115 @@
-import { assetUrl } from "../../lib/assetUrl";
 import { useState, type ReactNode } from "react";
 import type { PlayView } from "../../api/gamesApi";
-import { ArrowIcon, ButtonLink, FlameIcon, NameWithStreak, PlayerAvatar, Segmented, ShareIcon, Sunburst } from "../../design-system";
-import { formatHeroDate, ordinal } from "../../lib/dates";
+import { Link } from "react-router";
+import { ArrowIcon, CloseIcon, IconButton, IconLink, ShareIcon } from "../../design-system";
 import { formatDuration } from "../../lib/formatDuration";
 import { useLoad } from "../../lib/useLoad";
 import { GAMES_INFO, gameInfo, playPath } from "../gameInfo";
 import { usePlaySource } from "./playSource";
 import { getPodium, type Podium, type PodiumScope } from "./resultApi";
-import { shareText } from "./share";
-
-const SCOPES = [
-  { id: "friends", label: "Friends" },
-  { id: "lit_arcade", label: "Lit Arcade" },
-  { id: "global", label: "Global" },
-] as const satisfies readonly { id: PodiumScope; label: string }[];
+import { ResultHero } from "./result/ResultHero";
+import { ResultPodium } from "./result/ResultPodium";
+import { ShareSheet } from "./result/ShareSheet";
 
 /** Streak rule (Jan, 15 Dec 2026): any 3 games a day. */
 const GAMES_FOR_STREAK = 3;
 
-/**
- * Today's game is over (prototype S4, S4B, S4C, S5): the result on a sunburst, the podium for
- * Friends, Lit Arcade or Global, today's progress, and the next game. `headline` is the
- * game's own big result ("4/6", "9 words"); `line` sits under it (the answer, the time).
- * Celebrate motion (level 3) is used on results only.
- */
-export function GameResult(props: { play: PlayView<unknown>; headline?: string; line?: string; details?: ReactNode }) {
+interface GameResultProps {
+  readonly play: PlayView<unknown>;
+  /** The game's own big result ("4/6", "9 words"). */
+  readonly headline?: string;
+  /** Under it: the answer and time. */
+  readonly line?: string;
+  /** The answer, shown as tiles when the player didn't find it (KYNdicto, S5). */
+  readonly revealWord?: string;
+  readonly details?: ReactNode;
+}
+
+export function GameResult(props: GameResultProps) {
   // In a Face-Off round or a guest's puzzle there are no solo boards: the source decides what shows.
   const source = usePlaySource();
   if (source !== null) return source.renderResult(props.play, props.headline);
   return <SoloResult {...props} />;
 }
 
-function SoloResult({ play, headline, line, details }: { play: PlayView<unknown>; headline?: string | undefined; line?: string | undefined; details?: ReactNode }) {
+/** "Mon, 14 Dec", as on the result card. */
+const resultDate = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" }).replace(" ", ", ");
+
+/**
+ * Today's game is over (design S4, S4B, S4C, S5): a full screen over the finished board, with the
+ * result, the podium for Friends, Lit Arcade or Global, today's progress and the next game.
+ * "View your board" closes it to show the board. Celebrate motion is used on results only.
+ */
+function SoloResult({ play, headline, line, revealWord, details }: GameResultProps) {
   const [scope, setScope] = useState<PodiumScope>("friends");
+  const [open, setOpen] = useState(true);
+  const [sharing, setSharing] = useState(false);
   const podium = useLoad(() => getPodium(play.gameId, scope), `${play.gameId}|${scope}`);
   if (play.result === null) return null;
   const game = gameInfo(play.gameId);
+  const gameName = game?.name ?? "Today's game";
   const { score, solved, durationMs } = play.result;
-  const big = headline ?? String(score);
-  const subline = line ?? `${play.endReason === "gave_up" ? "Gave up" : solved ? "Solved" : "Game over"} · ${formatDuration(durationMs)}`;
-  const played = podium.state.status === "ready" ? podium.state.data.today.playedGameIds : [];
+  const ready = podium.state.status === "ready" ? podium.state.data : null;
+  const played = ready?.today.playedGameIds ?? [];
   const next = GAMES_INFO.find((g) => g.id !== play.gameId && !played.includes(g.id));
+  const big = solved || revealWord === undefined ? (headline ?? String(score)) : "So close";
+  const subline = line ?? `${play.endReason === "gave_up" ? "Gave up" : solved ? "Solved" : "Game over"} · ${formatDuration(durationMs)}`;
+  const streakLine = ready === null ? "" : ` · ${ready.today.streakDays}-day streak`;
 
-  return (
-    <div className="flex flex-col gap-2.5 motion-safe:animate-rise">
-      <Sunburst tone={solved ? "mint" : "lilac"}>
-        <div className="flex items-center justify-between px-3 pt-3">
-          <span className="rounded-full bg-ink px-2.5 py-1 text-mini font-bold tracking-wider text-card">{(game?.name ?? "").toUpperCase()} · TODAY</span>
-          <span className="text-xs font-bold">{formatHeroDate(play.date)}</span>
-        </div>
-        <div className="flex flex-col items-center px-3 pt-3 pb-3">
-          <b className="text-big">{big}</b>
-          <span className="text-sm font-bold">{subline}</span>
-          {podium.state.status === "ready" && (
-            <span className="mt-2 flex gap-1.5">
-              <span className="flex items-center gap-1 rounded-full bg-card px-2.5 py-1 text-xs font-bold ring-2 ring-ink">
-                <span className="text-kyn-red">
-                  <FlameIcon size={13} />
-                </span>
-                {podium.state.data.today.streakDays} days
-              </span>
-              {podium.state.data.myPlace !== null && <span className="rounded-full bg-card px-2.5 py-1 text-xs font-bold ring-2 ring-ink">{ordinal(podium.state.data.myPlace)} today</span>}
-            </span>
-          )}
-        </div>
-      </Sunburst>
-      <Sunburst>
-        <div className="flex items-center justify-between gap-2 px-3 pt-3">
-          <Segmented label="Board" size="small" options={SCOPES} value={scope} onChange={setScope} />
-          {podium.state.status === "ready" && podium.state.data.myPlace !== null && <b className="text-xs whitespace-nowrap">You: {ordinal(podium.state.data.myPlace)}</b>}
-        </div>
-        {podium.state.status === "ready" ? <PodiumFigures podium={podium.state.data} /> : <p className="m-0 px-3 py-10 text-center text-sm">Loading…</p>}
-      </Sunburst>
-      {podium.state.status === "ready" && <TodaySummary podium={podium.state.data} />}
-      {details}
-      <div className="flex gap-2">
-        <button
-          type="button"
-          onClick={() => void shareText(`I ${solved ? "solved" : "played"} ${game?.name ?? "today's game"} in ${formatDuration(durationMs)} on Lit Arcade. Can you beat it?`)}
-          className="flex min-h-13 items-center gap-2 rounded-button bg-card px-4 font-bold shadow-card"
-        >
-          <ShareIcon /> Share
+  if (!open) {
+    return (
+      <div className="flex flex-col gap-2">
+        {details}
+        <button type="button" className="btn" onClick={() => setOpen(true)}>
+          See your result
         </button>
-        {next !== undefined ? (
-          <ButtonLink to={playPath(next.id)}>
-            Next game: {next.name} <ArrowIcon />
-          </ButtonLink>
-        ) : (
-          <ButtonLink to="/">Back to Home</ButtonLink>
-        )}
       </div>
-    </div>
-  );
-}
-
-function PodiumFigures({ podium }: { podium: Podium }) {
-  const [first, second, third] = podium.top;
+    );
+  }
   return (
-    <ol aria-label="Top 3 today" className="m-0 flex list-none items-end justify-center gap-1 px-2 pt-2 pb-3">
-      {[second, first, third].map(
-        (row) =>
-          row !== undefined && (
-            <li key={row.place} className={`flex w-1/3 flex-col items-center ${row.place === 1 ? "" : "pb-2"}`}>
-              {row.poseId !== null ? <img src={assetUrl(`looks/poses/${row.poseId}.webp`)} alt="" className={`object-contain ${row.place === 1 ? "h-32" : "h-24"}`} /> : <PlayerAvatar avatarId={row.avatarId} backgroundId="meadow" label="" />}
-              <span className="mt-1 rounded-full bg-ink px-2 py-0.5 text-mini font-bold text-card">{ordinal(row.place)}</span>
-              <b className="max-w-full truncate text-xs">
-                <NameWithStreak name={row.isMe ? "You" : row.name} streakDays={row.streakDays} />
-              </b>
-              <span className="text-mini font-bold tabular-nums">{formatDuration(row.durationMs)}</span>
-            </li>
-          ),
-      )}
-    </ol>
+    <div className="fixed inset-0 z-40 overflow-y-auto bg-page">
+      <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
+        <header className="top">
+          <IconButton label="Share" onClick={() => setSharing(true)}>
+            <ShareIcon />
+          </IconButton>
+          <span className="flex-1" />
+          <IconLink label="Close result" to="/">
+            <CloseIcon />
+          </IconLink>
+        </header>
+        <main className="bd gap-2.5 pt-0.5">
+          <ResultHero
+            gameName={gameName}
+            dateLabel={resultDate(play.date)}
+            solved={solved}
+            headline={big}
+            line={subline}
+            revealWord={solved ? undefined : revealWord}
+            streakDays={ready?.today.streakDays ?? null}
+            streakKept={ready?.today.streakCountedToday ?? false}
+            placeToday={ready?.myPlace ?? null}
+          />
+          <ResultPodium podium={ready} scope={scope} onScope={setScope} />
+          {ready !== null && <TodaySummary podium={ready} />}
+          {details}
+          {next !== undefined ? (
+            <Link to={playPath(next.id)} className="btn">
+              Next game: {next.name} <ArrowIcon />
+            </Link>
+          ) : (
+            <Link to="/" className="btn">
+              Back to Home
+            </Link>
+          )}
+          <button type="button" className="btn o" onClick={() => setOpen(false)}>
+            View your board
+          </button>
+        </main>
+      </div>
+      <ShareSheet open={sharing} title={`${gameName} · ${resultDate(play.date)}`} line={`${headline ?? score}${streakLine}`} onClose={() => setSharing(false)} />
+    </div>
   );
 }
 

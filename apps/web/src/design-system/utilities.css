@@ -85,3 +85,39 @@
     border-radius: 9999px;
   }
 }
+
+/* Result cards (S4, S5): striped sunbursts drawn with a conic gradient, as in the design. */
+@utility bg-burst-mint {
+  background: repeating-conic-gradient(from 0deg at 50% 46%, #58c47f 0 9deg, #7fd8a0 9deg 18deg);
+}
+@utility bg-burst-lilac {
+  background: repeating-conic-gradient(from 0deg at 50% 46%, #b8a9ff 0 9deg, #cbc0ff 9deg 18deg);
+}
+@utility bg-burst-amber {
+  background: repeating-conic-gradient(from 0deg at 50% 46%, #fdae19 0 9deg, #ffc74d 9deg 18deg);
+}
+
+/* Staggered starts for the result animations (.rpop, .rbit ...): anim-delay-250 = 250 ms. */
+@utility anim-delay-* {
+  animation-delay: calc(--value(integer) * 1ms);
+}
+
+/* The design loops its celebrations so the canvas keeps moving; the app plays them once. */
+@utility anim-once {
+  animation-iteration-count: 1;
+}
+
+/* Podium: the middle (1st place) column is a little wider. */
+@utility grid-cols-podium {
+  grid-template-columns: 1fr 1.15fr 1fr;
+}
+
+/* A thin dark edge under podium figures so they stand out from the rays. */
+@utility drop-shadow-figure {
+  filter: drop-shadow(0 2px 0 rgba(17, 17, 17, 0.35));
+}
+
+/* The app's page background (sage with the doodle pattern), for full-screen layers such as results. */
+@utility bg-page {
+  background: var(--color-sage) url("./doodle.svg") 0 0 / 220px 220px;
+}

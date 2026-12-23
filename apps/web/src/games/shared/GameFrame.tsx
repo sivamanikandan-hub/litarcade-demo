@@ -25,15 +25,16 @@ export function GameFrame({ gameId, children }: { gameId: string; children: Reac
   const [clock, setClock] = useState<string | null>(null);
   const title = source?.title ?? game?.name ?? "";
   // In a Face-Off round the match screen draws the frame (its own top bar, timer and lane).
-  if (source?.kind === "round") return <div className="flex flex-col gap-3">{children}</div>;
+  if (source?.kind === "round") return <div className="flex min-h-0 flex-1 flex-col gap-2">{children}</div>;
   const showHowTo = session.status === "signed_in" && !started && game !== undefined;
   const leave = {
     onLeave: () => navigate(LEAVE_TO[source?.kind ?? "daily"]),
     leaveQuestion: `Leave ${title}?`,
     leaveMessage: "You'll go to Lit Arcade Home. Your game is saved, so you can finish before midnight.",
   };
+  // A fixed height (scrolling if needed) lets the board fill what is left and shrink to fit.
   return (
-    <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
+    <div className="mx-auto flex h-dvh max-w-app flex-col overflow-y-auto pt-(--safe-top) pb-(--safe-bottom)">
       {showHowTo ? (
         <GameTopBar title={title} pill={<TodayPill />} {...leave} />
       ) : (

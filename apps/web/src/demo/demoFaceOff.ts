@@ -108,9 +108,12 @@ function newMatch(kind: MatchKind, settings: MatchSettings, seats: Seat[], nowUs
   };
 }
 
-/** You host: sample friends join the lobby one by one until it is one short of full. */
+/**
+ * You host: sample friends join the lobby one by one until it is one short of full, so you can
+ * try Start game. A 2-player room has no "one short", so its one friend joins and it starts.
+ */
 export function hostRoom(settings: MatchSettings, nowUs: number): Match {
-  const others = SAMPLE_PLAYERS.slice(1, settings.maxPlayers - 1);
+  const others = SAMPLE_PLAYERS.slice(1, Math.max(settings.maxPlayers - 1, 2));
   return newMatch("room", settings, [{ player: null, isHost: true, joinsAtUs: nowUs }, ...others.map((player, i) => ({ player, isHost: false, joinsAtUs: nowUs + JOIN_GAP_US * (i + 1) }))], nowUs);
 }
 
@@ -193,8 +196,15 @@ export function roundStore(match: Match, round: number, today: string): DemoStat
 /** Your progress and the sample players' progress during a round (display only). */
 export function liveLane(match: Match, nowUs: number) {
   const elapsedMs = match.roundStartedAtUs === null ? 0 : (nowUs - match.roundStartedAtUs) / 1000;
+  const roundMs = match.settings.roundSeconds * 1000;
   const opponents = match.opponents.get(match.currentRound) ?? [];
-  return opponents.map((o) => ({ name: o.name, progress: Math.min(1, elapsedMs / Math.min(o.finishMs, match.settings.roundSeconds * 1000)), finished: elapsedMs >= o.finishMs }));
+  const others = opponents.map((o) => ({ name: o.name, isMe: false, progress: Math.min(1, elapsedMs / Math.min(o.finishMs, roundMs)), finished: elapsedMs >= o.finishMs }));
+  // Your own lane: done once your round play has ended. Until then the demo moves you along with
+  // the clock (the real server would use your moves); the lane is display only, never your place.
+  const myPlays = match.roundPlays.get(match.currentRound)?.plays ?? [];
+  const iFinished = myPlays.some((p) => p.status === "ended");
+  const mine = { name: ME, isMe: true, progress: iFinished ? 1 : myPlays.length === 0 ? 0 : Math.min(0.95, elapsedMs / roundMs), finished: iFinished };
+  return [mine, ...others];
 }
 
 /** Ends the round: places everyone, then starts the next round or finishes the match. */

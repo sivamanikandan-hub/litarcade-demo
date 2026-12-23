@@ -28,7 +28,9 @@ export function LetterGrid({ play, typed }: { play: KyndictoPlay; typed: string 
   });
 
   return (
-    <div role="grid" aria-label="Your guesses" className="flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5">
+    // Rows share the free height and tiles stay square, so the board shrinks to fit under the
+    // Face-Off live board instead of running over it (50px tiles at most, as drawn).
+    <div role="grid" aria-label="Your guesses" className="fit-board flex min-h-0 flex-1 flex-col items-center justify-center gap-1.5">
       {rows.map((tiles, rowIndex) => (
         <div role="row" key={rowIndex} className="flex justify-center gap-1.5">
           {tiles.map((tile, column) => (
@@ -36,7 +38,7 @@ export function LetterGrid({ play, typed }: { play: KyndictoPlay; typed: string 
               role="gridcell"
               key={column}
               aria-label={tile.letter === "" ? "empty" : `${tile.letter}${tile.label ? `, ${tile.label}` : ""}`}
-              className={`grid h-12.5 w-12.5 flex-none place-items-center rounded-xl text-heading font-extrabold ${TILE_COLOURS[tile.style]}`}
+              className={`fit-tile grid flex-none place-items-center rounded-xl text-heading font-extrabold ${TILE_COLOURS[tile.style]}`}
             >
               {tile.letter}
             </div>

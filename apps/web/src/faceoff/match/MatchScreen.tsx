@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router";
-import { ButtonLink, GameTopBar } from "../../design-system";
+import { ButtonLink, GameTopBar, LeaveButton } from "../../design-system";
 import { faceOffApi, type Match } from "../faceOffApi";
 import { BetweenRounds, Countdown } from "./RoundBreak";
 import { DuelWaiting, Lobby } from "./Lobby";
@@ -137,12 +137,30 @@ export function MatchScreen() {
         : duel
           ? `Leave the duel? ${opponent} wins the duel.`
           : "Leave the match? It continues without you, and you'll be placed last.";
+  const message =
+    phase.kind === "round" || phase.kind === "countdown" || phase.kind === "break"
+      ? duel
+        ? "Your opponent wins if you leave."
+        : "The match carries on, and you are placed last."
+      : "You'll go back to Face-Off.";
+  const leaveProps = { question, message, onLeave: leave };
+  if (phase.kind === "round") return <LiveRound match={match} msLeft={phase.endsAt - now} onPlayEnded={onPlayEnded} leave={leaveProps} />;
+  if (phase.kind === "countdown" || phase.kind === "break") {
+    // Design M1 and M4: a full screen with only the X, mint behind the countdown.
+    return (
+      <div className={`relative mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom) ${phase.kind === "countdown" ? "bg-mint" : ""}`}>
+        <div className="absolute top-4 right-4 z-40">
+          <LeaveButton {...leaveProps} />
+        </div>
+        <main className="bd">
+          {phase.kind === "countdown" ? <Countdown match={match} msLeft={phase.until - now} /> : <BetweenRounds match={match} msLeft={phase.until - now} />}
+        </main>
+      </div>
+    );
+  }
   return (
     <Frame title={title} onLeave={leave} question={question}>
       {phase.kind === "setup" && (match.status === "waiting" ? <DuelWaiting match={match} msLeft={openedAt + CHALLENGE_EXPIRES_MS - now} onCancel={leave} /> : <Lobby match={match} onStart={() => void start()} />)}
-      {phase.kind === "countdown" && <Countdown match={match} msLeft={phase.until - now} />}
-      {phase.kind === "round" && <LiveRound match={match} msLeft={phase.endsAt - now} onPlayEnded={onPlayEnded} />}
-      {phase.kind === "break" && <BetweenRounds match={match} msLeft={phase.until - now} />}
       {phase.kind === "result" && <MatchResult match={match} />}
     </Frame>
   );

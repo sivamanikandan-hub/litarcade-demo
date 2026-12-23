@@ -126,3 +126,15 @@
 @utility anim-duration-* {
   animation-duration: calc(--value(integer) * 1s);
 }
+
+/*
+ * KYNdicto's board fills the free height and its tiles shrink to fit it (at most 50px, as
+ * drawn), so the board also fits under the Face-Off live board. 6 rows, 5 gaps of 6px.
+ */
+@utility fit-board {
+  container-type: size;
+}
+@utility fit-tile {
+  height: min(50px, calc((100cqh - 30px) / 6));
+  width: min(50px, calc((100cqh - 30px) / 6));
+}

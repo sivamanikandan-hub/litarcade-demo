@@ -26,9 +26,9 @@ progress". Endpoints that change data use the generic errors `{ "error": "..." }
 
 | Endpoint | Input | Output |
 |---|---|---|
-| `GET /api/home` | none | `{ date, playedGameIds, playingNow, activity, rank, events }` |
+| `GET /api/home` | none | `{ date, playedGameIds, playingNow, activity, rank (with `change`, places moved since yesterday), events (tone includes `violet`) }` |
 | `GET /api/rank?period=today\|week&scope=global\|friends` | query | Rows with place, name, streak, points, look; my row. Unit is `RANK_UNIT` (open with Jan: what the weekly board ranks by) |
-| `GET /api/games/{gameId}/podium?scope=friends\|lit_arcade\|global` | query | `{ scope, top: [3 rows with pose], myPlace, total, today: { playedGameIds, played, streakDays, streakCountedToday } }` |
+| `GET /api/games/{gameId}/podium?scope=friends\|lit_arcade\|global` | query | `{ scope, top: [3 rows with pose], myPlace, total, board (the full list, for the podium tabs), today: { playedGameIds, played, streakDays, streakCountedToday } }` |
 | `GET /api/streak/road` | none | `{ currentDays, bestDays, todayDay, countedToday, gamesToday, gamesNeeded, startedOn, nextChest, road: [{ day, amount, chest, status }], earnedThisStreak, bigDays, freeRestoresLeft, rewards }` |
 | `GET /api/chat/rooms`, `GET /api/chat/rooms/{id}` | none | Rooms (spoiler rooms locked until that game is finished); messages |
 | `POST /api/chat/rooms/{id}/messages` | `{ text }` ≤ 40 chars, a preset, emoji or sticker only | The room |
@@ -48,9 +48,11 @@ progress". Endpoints that change data use the generic errors `{ "error": "..." }
 | `POST /api/face-off/rooms/join` | `{ code }` 4 letters | Match view, or 404 |
 | `GET /api/face-off/duels/opponents`, `POST /api/face-off/duels` | `{ gameId, bestOf 1\|3\|5, roundSeconds, opponent \| null (quick match) }` | Friends with records; match view |
 | `GET /api/face-off/matches/{id}`, `POST .../start`, `POST .../leave` | none | `{ id, kind, code, gameId, roundCount, roundSeconds, maxPlayers, status, players (each with `isBot`), currentRound, rounds: [{ round, places }], standings }` |
-| `.../rounds/{n}/{today\|moves\|give-up}`, `GET .../rounds/{n}/live`, `POST .../rounds/{n}/finish` | as daily games | Your play in that round; live lane (display only); the placed round |
+| `.../rounds/{n}/{today\|moves\|give-up}`, `GET .../rounds/{n}/live`, `POST .../rounds/{n}/finish` | as daily games | Your play in that round; live lane (display only, one entry per player, your own first with `isMe: true`); the placed round |
 | `GET /api/seasons/current`, `.../seasons/{id}/games/{seasonGameId}/{today\|moves\|give-up}` | as daily games | The live season with themed games and contests |
 | `GET /api/contests/{id}`, `PUT .../answers`, `POST .../submit`, `GET .../results` | answers: up to 5 strings ≤ 200 chars | Contest, your saved answers, submit once (422 `answer_every_riddle`, 409 `already_submitted`), winners once announced |
 
 In the demo every Face-Off and duel opponent is a bot (`isBot: true`), labelled "Bot" on screen.
 A real Face-Off would be real players only, never bots.
+
+- Tile Match board view also returns `streak` (matches in a row) and `misses`, for the design's "3 in a row · 1 miss" line.

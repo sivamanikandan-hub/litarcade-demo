@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- All screens restyled to the design prototype: Home, How to play, the 8 games, solo results (full-screen card, podium tabs, share sheet, confetti once), Face-Off hub, host, join, find, countdown, live board with quick chat, between rounds and final podium, and the 1 vs 1 arena (waiting, VS, tug of war, between rounds, won and lost podium).
+- Shared word keyboard for KYNdicto, One by One, dictoKYN and AcrossDown. Sudoku has notes, undo and reset.
+- A 2-player private room now gets a bot so it can start.
 - First version of the public demo, built from the design-review build: all 8 daily games, streak road, Lit Coins and store, looks, badges, Rank, Chat, Face-Off rooms and 1 vs 1 duels, seasons and contests, all answered in the browser with sample data.
 - Removed "restore your progress" (and claim with a code) from the first visit: display name goes straight to Home.
 - Removed tribe features: tribe row on Home, tribe rank scopes, tribe members, tribe chat room, tribe rooms filter, tribe line on profiles, tribe boards.

@@ -38,6 +38,7 @@
 .btn.o{background:#fff;color:#111}
 .btn.sm{min-height:44px;font-size:14px;border-radius:14px;width:auto;padding:0 14px}
 .btn.off{background:#d7dbd6;color:#6b7280;box-shadow:none}
+.btn:disabled{background:#d7dbd6;color:#6b7280;box-shadow:none;cursor:default}
 .ib{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;border:0;color:#111;flex:none;text-decoration:none;box-shadow:0 2px 10px rgba(40,62,46,.10)}
 .lr{display:flex;align-items:center;gap:10px;padding:10px 12px;background:#fff;border-radius:16px;font-weight:600;font-size:14px;box-shadow:0 2px 10px rgba(40,62,46,.08)}
 .lr .grow{flex:1;min-width:0}

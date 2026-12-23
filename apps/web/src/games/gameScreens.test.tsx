@@ -65,7 +65,7 @@ describe("One by One", () => {
     const opened = freshPlay("one_by_one", board);
     const sent = fakeGameServer("one_by_one", opened, () => freshPlay("one_by_one", { ...board, boxes: [null, "A", null, null, null], guessed: ["A"] }));
     openAt("/play/one_by_one");
-    const pad = await screen.findByLabelText("Letters");
+    const pad = await screen.findByLabelText("Keyboard");
     await userEvent.click(within(pad).getByRole("button", { name: "A" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "letter", letter: "A" } }]);
     expect(await within(pad).findByRole("button", { name: "A" })).toBeDisabled();
@@ -79,8 +79,9 @@ describe("dictoKYN", () => {
     const opened = freshPlay("dictokyn", board);
     const sent = fakeGameServer("dictokyn", opened, () => Response.json({ error: "not_a_word", view: opened }, { status: 422 }));
     openAt("/play/dictokyn");
-    await userEvent.type(await screen.findByLabelText("Word for row 1"), "cqzzz");
-    await userEvent.click(screen.getByRole("button", { name: "Check word" }));
+    await screen.findByRole("button", { name: /^Row 1/ });
+    await userEvent.keyboard("cqzzz");
+    await userEvent.click(screen.getByRole("button", { name: "Enter" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "row", row: 0, word: "CQZZZ" } }]);
     expect(await screen.findByText("Not in the word list")).toBeInTheDocument();
   });
@@ -98,7 +99,7 @@ describe("Vowel Hunt", () => {
     expect(within(word).getByRole("button", { name: "E, found" })).toBeInTheDocument();
     await userEvent.click(within(word).getByRole("button", { name: "E" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "taps", wordIndex: 0, taps: [2, 3] } }]);
-    expect(await screen.findByText("Score 40")).toBeInTheDocument();
+    expect(await screen.findByText("SCORE 40")).toBeInTheDocument();
   });
 });
 
@@ -113,7 +114,7 @@ describe("StackD", () => {
     const grid = await screen.findByRole("grid", { name: "Letters" });
     for (const letter of ["C", "A", "T"]) await userEvent.click(within(grid).getByRole("gridcell", { name: letter }));
     expect(screen.getByText("CAT")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Send word" }));
+    await userEvent.click(screen.getByRole("button", { name: "Submit word" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "word", tileIds: [0, 1, 2] } }]);
   });
 });

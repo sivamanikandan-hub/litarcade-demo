@@ -64,3 +64,24 @@
 @utility flex-wide-key {
   flex: 1.55 1 0;
 }
+
+/* A filled bar for a <meter> (StackD board fill), so the fill width needs no inline style. */
+@utility meter-amber {
+  appearance: none;
+  background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  &::-webkit-meter-bar {
+    background: transparent;
+    border: 0;
+    height: 100%;
+  }
+  &::-webkit-meter-optimum-value,
+  &::-webkit-meter-suboptimum-value,
+  &::-webkit-meter-even-less-good-value {
+    background: var(--color-amber);
+    border-radius: 9999px;
+  }
+  &::-moz-meter-bar {
+    background: var(--color-amber);
+    border-radius: 9999px;
+  }
+}

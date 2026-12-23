@@ -6,7 +6,7 @@ import { GameLoadState } from "../shared/GameLoadState";
 import { GameResult } from "../shared/GameResult";
 import { GiveUpButton } from "../shared/GiveUpButton";
 import { useDailyGame } from "../shared/useDailyGame";
-import { useGameClock } from "../shared/useGameClock";
+import { useFrameClock } from "../shared/useFrameClock";
 
 /** Vowel Hunt's part of the play view (server/games/vowelHunt/vowelHuntGame.ts `view`). */
 const boardSchema = z.object({
@@ -52,7 +52,7 @@ function VowelHuntGame() {
     if (local !== null) flush(local);
     reload();
   }, [local, flush, reload]);
-  const clock = useGameClock(play, onTimeUp);
+  useFrameClock(play, onTimeUp);
 
   if (play === null) return <GameLoadState failed={loadFailed} onRetry={reload} />;
   const board = play.board;
@@ -86,35 +86,37 @@ function VowelHuntGame() {
 
   return (
     <>
-      <div className="flex justify-between font-semibold" aria-live="polite">
-        <span>{clock.secondsLeft ?? 0} s left</span>
+      <div className="flex flex-none justify-between text-xs font-extrabold tracking-t04em" aria-live="polite">
+        <span>WORDS {board.wordsCleared}</span>
         <span>
-          Strikes {current.strikes}/{board.maxStrikes}
+          STRIKES {current.strikes}/{board.maxStrikes}
         </span>
-        <span>Score {board.score}</span>
+        <span>SCORE {board.score}</span>
       </div>
       {playing ? (
         <>
-          <div aria-label="Word" className="flex justify-center gap-1">
+          {/* Five tiles a row, as drawn; long words (up to 15 letters) wrap to more rows. */}
+          <div aria-label="Word" className="mx-auto mt-3 flex w-76 flex-none flex-wrap justify-center gap-1.5">
             {[...word].map((letter, position) => {
               const tapped = shownTaps.includes(position);
-              const style = !tapped ? "bg-card" : isVowel(letter) ? "bg-letter-correct text-card" : "bg-kyn-red text-card";
+              const style = !tapped ? "bg-card text-ink shadow-icon-button" : isVowel(letter) ? "animate-rise bg-green-deep text-card" : "bg-game-acrossdown text-ink/50";
               return (
                 <button
                   type="button"
                   key={`${current.wordIndex}-${position}`}
                   aria-label={`${letter}${tapped ? (isVowel(letter) ? ", found" : ", wrong") : ""}`}
                   onClick={() => tap(position)}
-                  // One line, however long the word (up to 15 letters): tiles shrink to fit.
-                  className={`grid aspect-square max-w-12 min-w-0 flex-1 place-items-center rounded-tag text-xl font-extrabold shadow-card ${style}`}
+                  className={`grid size-14 flex-none place-items-center rounded-xl text-size-25 font-extrabold ${style}`}
                 >
                   {letter}
                 </button>
               );
             })}
           </div>
+          <div className="flex-1" />
           <GiveUpButton
             timed
+            className="flex h-10 flex-none items-center gap-1.5 self-center rounded-full bg-card px-4 text-chip font-extrabold shadow-icon-button"
             onConfirm={() => {
               if (local !== null) flush(local); // send unsent taps first; calls run in order
               void giveUp();

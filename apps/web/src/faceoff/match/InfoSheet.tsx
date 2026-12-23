@@ -8,7 +8,7 @@ export function InfoSheet({ open, gameId, onClose }: { open: "help" | "rules" | 
   return (
     <div className="fixed inset-0 z-50 mx-auto max-w-app">
       <button type="button" aria-label="Close" className="dim w-full border-0" onClick={onClose} />
-      <div role="dialog" aria-label={open === "help" ? "Help" : "Rules"} className="sheet animate-rise">
+      <div role="dialog" aria-label={open === "help" ? "Help" : "Rules"} className="sheet animate-sheet-up">
         <b className="text-lg">{open === "help" ? "How a round works" : `${gameInfo(gameId)?.name ?? ""} rules`}</b>
         {open === "help" ? (
           <ul className="m-0 flex list-none flex-col gap-2 p-0 text-sm">

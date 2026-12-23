@@ -1,3 +1,4 @@
+import { useStaggerIn } from "../../lib/motion/useStaggerIn";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router";
 import { ButtonLink, GameTopBar, LeaveButton } from "../../design-system";
@@ -102,6 +103,8 @@ export function MatchScreen() {
     }, PHASE_CHECK_MS);
     return () => window.clearInterval(timer);
   }, []);
+
+  useStaggerIn(`${phase.kind}-${match !== null && match !== "gone" ? match.currentRound : 0}`);
 
   const leave = () => {
     void faceOffApi.leave(matchId).catch(() => undefined);

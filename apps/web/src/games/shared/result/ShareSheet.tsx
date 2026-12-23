@@ -35,7 +35,7 @@ export function ShareSheet({ open, title, line, onClose }: ShareSheetProps) {
         <b className="text-heading">{line}</b>
         <span className="text-xs font-bold text-soft">Play on Lit Arcade</span>
       </div>
-      <div role="dialog" aria-label="Share" className="sheet z-46 animate-rise">
+      <div role="dialog" aria-label="Share" className="sheet z-46 animate-sheet-up">
         <b className="text-lg">Share</b>
         <div className="flex gap-2">
           {/* Opens WhatsApp only when the player taps it; the demo itself calls no outside service. */}

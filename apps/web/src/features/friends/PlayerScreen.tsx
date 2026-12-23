@@ -109,7 +109,7 @@ function FriendMenu({ name, onClose }: { name: string; onClose: () => void }) {
   };
   return (
     <div className="fixed inset-0 z-50 flex items-end bg-ink/40" onClick={onClose}>
-      <div role="dialog" aria-label={name} className="mx-auto flex w-full max-w-app flex-col gap-2 rounded-t-sheet bg-card p-4" onClick={(e) => e.stopPropagation()}>
+      <div role="dialog" aria-label={name} className="mx-auto flex w-full max-w-app animate-sheet-up flex-col gap-2 rounded-t-sheet bg-card p-4" onClick={(e) => e.stopPropagation()}>
         <b className="text-title">{name}</b>
         {ACTIONS.map(({ action, label, line }) => (
           <button key={action} type="button" onClick={() => void act(action)} className="flex flex-col rounded-tab px-3 py-2 text-left ring-1 ring-line">

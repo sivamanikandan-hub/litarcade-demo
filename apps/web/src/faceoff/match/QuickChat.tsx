@@ -97,7 +97,7 @@ export function QuickChatSheet({ open, muted, onMute, onSend, onClose }: { open:
   return (
     <div className="fixed inset-0 z-50 mx-auto max-w-app">
       <button type="button" aria-label="Close quick chat" className="dim w-full border-0" onClick={onClose} />
-      <div role="dialog" aria-label="Quick chat" className="sheet animate-rise">
+      <div role="dialog" aria-label="Quick chat" className="sheet animate-sheet-up">
         <div className="flex items-center justify-between">
           <b className="text-lg">Quick chat</b>
           <label className="flex items-center gap-2 text-sm text-muted">

@@ -57,3 +57,4 @@ A real Face-Off would be real players only, never bots.
 
 - Tile Match board view also returns `streak` (matches in a row) and `misses`, for the design's "3 in a row · 1 miss" line.
 - `GET /api/rank` rows also return `change`: places moved today (up is positive).
+- When a daily game ends (`completed`), the server adds one coin ledger line for it: 20 LC if `result.solved`, else 10 LC; `gave_up` adds nothing. The line's request id is the play's puzzle id, so a play is never paid twice. `GET /api/coins/history` labels these "Daily game solved" and "Daily game finished".

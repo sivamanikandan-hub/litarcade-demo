@@ -1,6 +1,7 @@
 import type { AnyGameEngine } from "../../../../shared/games/engine";
 import { unpredictableRandom } from "../../../../shared/games/common/random";
 import { dayBefore } from "../../../../shared/lib/istDate";
+import { payForGame } from "./demoAccount";
 import type { DemoPlay, DemoPuzzle, DemoState } from "./demoState";
 
 /**
@@ -32,10 +33,13 @@ interface Context {
   readonly game: AnyGameEngine;
   readonly today: string;
   readonly nowUs: number;
+  /** Only the player's own daily games pay Lit Coins; Face-Off, season and guest plays don't. */
+  readonly paysCoins: boolean;
 }
 
 /** Opens today's game: creates the puzzle and the play on first open. `firstOpen` tells the caller to count it for the streak. */
-export function openTodaysGame(state: DemoState, { game, today, nowUs }: Context): { state: DemoState; view: PlayView; firstOpen: boolean } {
+export function openTodaysGame(state: DemoState, context: Context): { state: DemoState; view: PlayView; firstOpen: boolean } {
+  const { game, today, nowUs } = context;
   let puzzle = state.puzzles.find((p) => p.gameId === game.id && p.date === today);
   if (puzzle === undefined) {
     const usedPuzzles = state.puzzles.filter((p) => p.gameId === game.id).map((p) => p.answer);
@@ -46,11 +50,11 @@ export function openTodaysGame(state: DemoState, { game, today, nowUs }: Context
   const firstOpen = play === undefined;
   if (play === undefined) {
     play = { puzzleId: puzzle.id, startedAtUs: nowUs, status: "in_progress", endReason: null, state: game.newState(puzzle.answer), score: null, solved: null, durationUs: null };
-    state = savePlay(state, play);
+    state = savePlay(state, play, context.paysCoins);
   }
   if (play.status === "in_progress" && isPastTimeLimit(game, nowUs - play.startedAtUs)) {
     play = endPlay(game, puzzle, play, nowUs, "completed");
-    state = savePlay(state, play);
+    state = savePlay(state, play, context.paysCoins);
   }
   return { state, view: toView(game, puzzle, play, nowUs), firstOpen };
 }
@@ -67,7 +71,7 @@ export function makeMove(state: DemoState, context: Context, puzzleId: string, r
   const elapsedUs = nowUs - play.startedAtUs;
   if (isPastTimeLimit(game, elapsedUs)) {
     const ended = endPlay(game, puzzle, play, nowUs, "completed");
-    return { state: savePlay(state, ended), answer: { ok: false, status: 409, error: "time_up", view: toView(game, puzzle, ended, nowUs) } };
+    return { state: savePlay(state, ended, context.paysCoins), answer: { ok: false, status: 409, error: "time_up", view: toView(game, puzzle, ended, nowUs) } };
   }
   const outcome = game.applyMove(puzzle.answer, play.state, move.data, elapsedUs);
   if (!outcome.accepted) return { state, answer: { ok: false, status: 422, error: outcome.reason, view: toView(game, puzzle, play, nowUs) } };
@@ -75,7 +79,7 @@ export function makeMove(state: DemoState, context: Context, puzzleId: string, r
   let saved: DemoPlay = { ...play, state: outcome.state };
   const timeIsUp = game.timeLimitMs !== null && elapsedUs >= game.timeLimitMs * 1000;
   if (outcome.ended || timeIsUp) saved = endPlay(game, puzzle, saved, nowUs, "completed");
-  return { state: savePlay(state, saved), answer: { ok: true, view: toView(game, puzzle, saved, nowUs) } };
+  return { state: savePlay(state, saved, context.paysCoins), answer: { ok: true, view: toView(game, puzzle, saved, nowUs) } };
 }
 
 export function giveUp(state: DemoState, context: Context, puzzleId: string): { state: DemoState; answer: PlayAnswer } {
@@ -86,7 +90,7 @@ export function giveUp(state: DemoState, context: Context, puzzleId: string): { 
   if (play.status === "ended") return { state, answer: { ok: false, status: 409, error: "already_ended", view: toView(game, puzzle, play, nowUs) } };
   const reason = isPastTimeLimit(game, nowUs - play.startedAtUs) ? "completed" : "gave_up";
   const ended = endPlay(game, puzzle, play, nowUs, reason);
-  return { state: savePlay(state, ended), answer: { ok: true, view: toView(game, puzzle, ended, nowUs) } };
+  return { state: savePlay(state, ended, context.paysCoins), answer: { ok: true, view: toView(game, puzzle, ended, nowUs) } };
 }
 
 
@@ -110,8 +114,11 @@ function endPlay(game: AnyGameEngine, puzzle: DemoPuzzle, play: DemoPlay, nowUs:
   return { ...play, status: "ended", endReason: reason, score: result.score, solved: result.solved, durationUs };
 }
 
-function savePlay(state: DemoState, play: DemoPlay): DemoState {
-  return { ...state, plays: [...state.plays.filter((p) => p.puzzleId !== play.puzzleId), play] };
+/** Saves a play. The moment a play first ends, its game coins are paid (once, by puzzle id). */
+function savePlay(state: DemoState, play: DemoPlay, paysCoins: boolean): DemoState {
+  const saved = { ...state, plays: [...state.plays.filter((p) => p.puzzleId !== play.puzzleId), play] };
+  if (!paysCoins || play.status !== "ended" || play.endReason === null) return saved;
+  return payForGame(saved, play.puzzleId, { endReason: play.endReason, solved: play.solved === true });
 }
 
 function toView(game: AnyGameEngine, puzzle: DemoPuzzle, play: DemoPlay, nowUs: number): PlayView {

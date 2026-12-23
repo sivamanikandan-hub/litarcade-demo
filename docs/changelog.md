@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- New Lit Coin rules (Jan, 23 Dec 2026): each daily game pays 10 LC when it ends unsolved and 20 LC when solved, nothing for giving up, once per game per day. The streak bonus on top is 20 LC a day (40 from day 30, 45 from day 100) and chests are 200 to 2,700 LC. Results show what the game paid; Help and Streak rewards explain it.
 - All screens restyled to the design prototype: Home, How to play, the 8 games, solo results (full-screen card, podium tabs, share sheet, confetti once), Face-Off hub, host, join, find, countdown, live board with quick chat, between rounds and final podium, and the 1 vs 1 arena (waiting, VS, tug of war, between rounds, won and lost podium).
 - Shared word keyboard for KYNdicto, One by One, dictoKYN and AcrossDown. Sudoku has notes, undo and reset.
 - A 2-player private room now gets a bot so it can start.

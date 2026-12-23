@@ -14,14 +14,14 @@ describe("Your streak", () => {
     expect(screen.getByText("Next: 7 days")).toBeInTheDocument();
     expect(screen.getByText("Play 3 more games today to reach day 7. Any game counts, finished or not.")).toBeInTheDocument();
     const road = screen.getByRole("list", { name: "Streak road" });
-    expect(within(road).getByLabelText("Day 7, 400 LC with a chest, today")).toBeInTheDocument();
-    expect(within(road).getByLabelText("Day 6, 100 LC, collected")).toBeInTheDocument();
+    expect(within(road).getByLabelText("Day 7, 220 LC with a chest, today")).toBeInTheDocument();
+    expect(within(road).getByLabelText("Day 6, 20 LC, collected")).toBeInTheDocument();
   });
 
   it("lists every chest of the year with how far the next one is", async () => {
     startFreshDemoServer();
     render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ["/streak/rewards"] })} />);
-    expect(await screen.findByText("1,000 LC chest")).toBeInTheDocument();
+    expect(await screen.findByText("2,700 LC chest")).toBeInTheDocument();
     expect(screen.getByText("1 day to go")).toBeInTheDocument(); // on day 6, so the day-7 chest is next
   });
 });

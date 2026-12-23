@@ -59,7 +59,7 @@ export function createSeasonRoutes() {
     const game = SEASON.games.find((g) => g.id === gameId);
     if (game === undefined) return notFound();
     const store = seasonPlays.get(game.id) ?? newDemoState(today);
-    const context = { game: GAMES[game.ruleGameId], today, nowUs };
+    const context = { game: GAMES[game.ruleGameId], today, nowUs, paysCoins: false };
     const answer = (result: { state: DemoState; answer: PlayAnswer }) => {
       seasonPlays.set(game.id, result.state);
       const a = result.answer;

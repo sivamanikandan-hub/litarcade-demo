@@ -2,6 +2,8 @@
 
 Newest first. Each entry: date, decision, why, who decided.
 
+- **2026-12-23** Every daily game pays Lit Coins when it ends: 10 LC unsolved (out of guesses or time), 20 LC solved, 0 for giving up or closing, once per game per IST day. The streak pays a bonus on top: 20 LC a day on days 1-29, 40 on 30-99, 45 from day 100, plus chests (7: 200, 14 and 21: 300, 30: 500, 50: 1,000, 100 and 150: 1,500, 200/250/300: 2,000, 365: 2,700; after a year 2,000 every 50 days and 2,700 every 365). This replaces the 15 Dec streak road amounts and the rule that games pay nothing. Face-Off, duels, season games and guests still pay no game coins. Decided by Jan ("Pay more for solving"); chest amounts set to keep a perfect year inside 100,000 LC.
+
 - **2026-12-23** Screens follow the design prototype (v2): its own stylesheet (`design-system/design.css`), result podiums, Face-Off live board with quick chat, the 1 vs 1 arena and podium. Jan asked for the demo to look and work like the real game.
 - **2026-12-23** Game rules stay as in the live game where the design's sample differs (Tile Match 12 pairs, One by One one word, StackD 1 minute, Vowel Hunt 30 seconds, AcrossDown live themes). Sudoku gained notes, undo and reset from the design. Proposed by Claude; Jan can switch.
 - **2026-12-23** Page motion is chosen in one place (`lib/motion/pageMotion.ts`) and played by one wrapper around every page (`PageMotion.tsx`), with the Web Animations API, so screens don't each handle motion. Any tapped link at least 120 by 56 px counts as a card that grows into its page. Proposed by Claude.

@@ -12,7 +12,7 @@ function demo() {
     const response = await server.handle(path, body === undefined ? { method } : { method, body: JSON.stringify(body) });
     return { status: response.status, body: (await response.json()) as Record<string, unknown> };
   };
-  return { call, wait: (ms: number) => void (nowUs += ms * 1000) };
+  return { call, wait: (ms: number) => void (nowUs += ms * 1000), saved: () => saved };
 }
 
 describe("demo server (in-browser stand-in for the real server)", () => {
@@ -30,18 +30,43 @@ describe("demo server (in-browser stand-in for the real server)", () => {
     expect((await call("/api/streak")).body).toMatchObject({ currentDays: 6 });
     await call("/api/games/tile_match/today");
     expect((await call("/api/streak")).body).toMatchObject({ currentDays: 7 });
-    expect((await call("/api/coins/claim", "POST")).body).toMatchObject({ paid: 400, balance: 3450, unclaimed: [] });
+    expect((await call("/api/coins/claim", "POST")).body).toMatchObject({ paid: 220, balance: 3270, unclaimed: [] });
   });
 
   it("shows the streak road: day 7 is today's chest, and it waits to be collected once counted", async () => {
     const { call } = demo();
     const before = (await call("/api/streak/road")).body;
-    expect(before).toMatchObject({ currentDays: 6, todayDay: 7, countedToday: false, gamesToday: 0, startedOn: "2026-12-16", nextChest: { day: 7, amount: 300, daysToGo: 1 } });
-    expect(before.road).toContainEqual({ day: 7, amount: 400, chest: true, status: "today" });
+    expect(before).toMatchObject({ currentDays: 6, todayDay: 7, countedToday: false, gamesToday: 0, startedOn: "2026-12-16", nextChest: { day: 7, amount: 200, daysToGo: 1 } });
+    expect(before.road).toContainEqual({ day: 7, amount: 220, chest: true, status: "today" });
     for (const game of ["kyndicto", "sudoku", "stackd"]) await call(`/api/games/${game}/today`);
     const after = (await call("/api/streak/road")).body;
-    expect(after).toMatchObject({ currentDays: 7, todayDay: 7, countedToday: true, nextChest: { day: 14, amount: 500, badge: "Wordsmith" } });
-    expect(after.road).toContainEqual({ day: 7, amount: 400, chest: true, status: "waiting" });
+    expect(after).toMatchObject({ currentDays: 7, todayDay: 7, countedToday: true, nextChest: { day: 14, amount: 300, badge: "Wordsmith" } });
+    expect(after.road).toContainEqual({ day: 7, amount: 220, chest: true, status: "waiting" });
+  });
+
+  it("pays 20 LC for solving a daily game, once, and nothing for giving up", async () => {
+    const { call, saved } = demo();
+    const opened = await call("/api/games/kyndicto/today");
+    const answer = (saved()?.puzzles.find((p) => p.id === opened.body.puzzleId)?.answer as { answer: { word: string } }).answer.word;
+    const moved = await call("/api/games/kyndicto/moves", "POST", { puzzleId: opened.body.puzzleId, move: { type: "guess", word: answer } });
+    expect(moved.body).toMatchObject({ status: "ended", result: { solved: true } });
+    expect((await call("/api/coins")).body).toMatchObject({ balance: 3070 });
+    // Ending again (a second give-up) can't pay the same game twice.
+    await call("/api/games/kyndicto/give-up", "POST", { puzzleId: opened.body.puzzleId });
+    expect((await call("/api/coins")).body).toMatchObject({ balance: 3070 });
+
+    const sudoku = await call("/api/games/sudoku/today");
+    await call("/api/games/sudoku/give-up", "POST", { puzzleId: sudoku.body.puzzleId });
+    expect((await call("/api/coins")).body).toMatchObject({ balance: 3070 });
+  });
+
+  it("pays 10 LC when a timed game runs out of time unsolved", async () => {
+    const { call, wait } = demo();
+    const opened = await call("/api/games/vowel_hunt/today");
+    wait((opened.body.timeLimitMs as number) + 5_000);
+    const ended = await call("/api/games/vowel_hunt/today");
+    expect(ended.body).toMatchObject({ status: "ended", endReason: "completed", result: { solved: false } });
+    expect((await call("/api/coins")).body).toMatchObject({ balance: 3060 });
   });
 
   it("keeps a guest's puzzle off the sample player's account", async () => {

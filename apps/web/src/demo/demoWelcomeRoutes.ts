@@ -45,7 +45,7 @@ export function createWelcomeRoutes() {
       const gameId = parts[2] ?? "";
       if (!isGameId(gameId)) return notFound();
       const store = guest ?? newDemoState(today);
-      const context = { game: GAMES[gameId], today, nowUs };
+      const context = { game: GAMES[gameId], today, nowUs, paysCoins: false };
       const answer = (result: { state: DemoState; answer: PlayAnswer }) => {
         guest = result.state;
         const a = result.answer;

@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react";
 import type { PlayView } from "../../api/gamesApi";
 import { Link } from "react-router";
 import { ArrowIcon, CloseIcon, IconButton, IconLink, ShareIcon } from "../../design-system";
+import { gameReward } from "../../../../../shared/coins/coinRules";
 import { formatDuration } from "../../lib/formatDuration";
 import { useLoad } from "../../lib/useLoad";
 import { GAMES_INFO, gameInfo, playPath } from "../gameInfo";
@@ -43,6 +44,7 @@ const resultDate = (date: string) =>
  */
 function SoloResult({ play, headline, line, revealWord, details }: GameResultProps) {
   const [scope, setScope] = useState<PodiumScope>("friends");
+  const source = usePlaySource();
   const [open, setOpen] = useState(true);
   const [sharing, setSharing] = useState(false);
   const podium = useLoad(() => getPodium(play.gameId, scope), `${play.gameId}|${scope}`);
@@ -92,7 +94,7 @@ function SoloResult({ play, headline, line, revealWord, details }: GameResultPro
             placeToday={ready?.myPlace ?? null}
           />
           <ResultPodium podium={ready} scope={scope} onScope={setScope} />
-          {ready !== null && <TodaySummary podium={ready} />}
+          {ready !== null && <TodaySummary podium={ready} coins={source === null ? coinsLine(play) : null} />}
           {details}
           {next !== undefined ? (
             <Link to={playPath(next.id)} className="btn">
@@ -113,10 +115,27 @@ function SoloResult({ play, headline, line, revealWord, details }: GameResultPro
   );
 }
 
-function TodaySummary({ podium }: { podium: Podium }) {
+/**
+ * What this game paid, from the same rule the server pays by (shared/coins/coinRules.ts).
+ * Only daily games pay; Face-Off, season and guest plays don't show this line.
+ */
+function coinsLine(play: PlayView<unknown>): string {
+  if (play.endReason === null || play.result === null) return "";
+  const coins = gameReward({ endReason: play.endReason, solved: play.result.solved });
+  if (coins === 0) return "None for giving up";
+  return `+${coins} LC for ${play.result.solved ? "solving" : "finishing"}`;
+}
+
+function TodaySummary({ podium, coins }: { podium: Podium; coins: string | null }) {
   const { played, streakDays, streakCountedToday } = podium.today;
   return (
     <div className="flex flex-col gap-1 rounded-card bg-card px-3.5 py-2.5 text-sm shadow-card">
+      {coins !== null && coins !== "" && (
+        <div className="flex justify-between">
+          <span>Lit Coins</span>
+          <b>{coins}</b>
+        </div>
+      )}
       <div className="flex justify-between">
         <span>Games played today</span>
         <b>{played} of 8</b>

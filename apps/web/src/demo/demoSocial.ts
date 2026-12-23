@@ -134,6 +134,8 @@ const LEDGER_LABELS: Record<string, string> = {
   welcome: "Welcome to Lit Arcade",
   demo_sample: "Demo starting coins",
   streak_reward: "Streak road reward",
+  game_finished: "Daily game finished",
+  game_solved: "Daily game solved",
   store_purchase: "Lit Coin store",
   email_added: "Email added",
 };

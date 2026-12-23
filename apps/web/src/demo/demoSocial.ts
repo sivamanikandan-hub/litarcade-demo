@@ -55,7 +55,14 @@ export function rankScopes() {
 }
 
 function rankRows(state: DemoState, today: string, period: RankPeriod, scope: string) {
-  const mine = period === "today" ? pointsToday(state, today) : MY_WEEK_BEFORE_TODAY + pointsToday(state, today);
+  const playedToday = pointsToday(state, today);
+  const before = placesBy(state, today, period, scope, period === "today" ? 0 : MY_WEEK_BEFORE_TODAY);
+  const now = placesBy(state, today, period, scope, (period === "today" ? 0 : MY_WEEK_BEFORE_TODAY) + playedToday);
+  // Places moved because of the games you played today: you climb, the players you passed drop.
+  return now.map((row) => ({ ...row, change: (before.find((b) => b.isMe === row.isMe && b.name === row.name)?.place ?? row.place) - row.place }));
+}
+
+function placesBy(state: DemoState, today: string, period: RankPeriod, scope: string, mine: number) {
   const others = SAMPLE_PLAYERS.filter((p) => (scope === "friends" ? p.friend : true));
   const rows = [
     ...others.map((p) => ({ name: p.name, avatarId: p.avatarId, poseId: p.poseId, streakDays: p.streakDays, points: period === "today" ? p.today : p.week, isMe: false })),

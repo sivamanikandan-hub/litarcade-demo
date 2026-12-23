@@ -1,7 +1,7 @@
 import { assetUrl } from "../../lib/assetUrl";
 import { useState } from "react";
 import { Link } from "react-router";
-import { CrownIcon, NameWithStreak, PlayerAvatar, Segmented, Sunburst, TabScreen, TrophyIcon } from "../../design-system";
+import { ArrowUpIcon, CrownIcon, NameWithStreak, PlayerAvatar, Segmented, Sunburst, TabScreen, TrophyIcon } from "../../design-system";
 import { formatNumber, ordinal } from "../../lib/dates";
 import { useLoad } from "../../lib/useLoad";
 import { getRank, type RankData, type RankPeriod, type RankRow } from "./rankApi";
@@ -124,7 +124,22 @@ function BoardRow({ row }: { row: RankRow }) {
       <span className="flex min-w-0 flex-1 font-semibold">
         <NameWithStreak name={row.isMe ? "You" : row.name} streakDays={row.streakDays} />
       </span>
-      <b>{formatNumber(row.points)}</b>
+      <PlaceChange change={row.change} />
+      <b className="min-w-11.5 text-right tabular-nums">{formatNumber(row.points)}</b>
     </li>
+  );
+}
+
+/** Green up or red down arrow with how many places the row moved today (design R1). */
+function PlaceChange({ change }: { change: number }) {
+  if (change === 0) return <span className="w-7.5" />;
+  const up = change > 0;
+  return (
+    <span className={`flex w-7.5 items-center gap-0.25 text-mini font-extrabold ${up ? "text-green-deep" : "text-kyn-red"}`} aria-label={up ? `Up ${change}` : `Down ${-change}`}>
+      <span className={up ? "inline-flex" : "inline-flex rotate-180"}>
+        <ArrowUpIcon size={11} />
+      </span>
+      {Math.abs(change)}
+    </span>
   );
 }

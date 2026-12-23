@@ -65,10 +65,12 @@
   flex: 1.55 1 0;
 }
 
-/* A filled bar for a <meter> (StackD board fill), so the fill width needs no inline style. */
-@utility meter-amber {
+/* A filled bar for a <meter> (StackD board fill, milestones), so the fill width needs no inline style.
+   Pick the fill colour with meter-fill-<token>, e.g. meter-fill-amber. */
+@utility meter-bar {
   appearance: none;
   background: color-mix(in srgb, var(--color-ink) 10%, transparent);
+  border-radius: 9999px;
   &::-webkit-meter-bar {
     background: transparent;
     border: 0;
@@ -77,13 +79,16 @@
   &::-webkit-meter-optimum-value,
   &::-webkit-meter-suboptimum-value,
   &::-webkit-meter-even-less-good-value {
-    background: var(--color-amber);
+    background: var(--meter-fill, var(--color-amber));
     border-radius: 9999px;
   }
   &::-moz-meter-bar {
-    background: var(--color-amber);
+    background: var(--meter-fill, var(--color-amber));
     border-radius: 9999px;
   }
+}
+@utility meter-fill-* {
+  --meter-fill: --value(--color-*);
 }
 
 /* Result cards (S4, S5): striped sunbursts drawn with a conic gradient, as in the design. */
@@ -159,4 +164,9 @@
 /* The duel loser's figure is a little greyed (design D9, D10). */
 @utility figure-dim {
   filter: saturate(0.55) brightness(0.95) drop-shadow(0 3px 0 rgba(17, 17, 17, 0.35));
+}
+
+/* Season page header (design SG3): a winter sky. */
+@utility bg-season-sky {
+  background: linear-gradient(160deg, #d6efff, #9fd3f5);
 }

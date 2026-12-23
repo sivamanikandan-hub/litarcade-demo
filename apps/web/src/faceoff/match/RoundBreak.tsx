@@ -1,3 +1,4 @@
+import { useCountdownSounds } from "../../lib/feedback/useCountdownSounds";
 import { BotChip } from "../BotChip";
 import { gameInfo } from "../../games/gameInfo";
 import { ordinal } from "../../lib/dates";
@@ -6,6 +7,7 @@ import { clockText } from "./useNow";
 
 /** The 3-2-1 before a round (design M1; D6 for duels draws its own VS intro). */
 export function Countdown({ match, msLeft }: { match: Match; msLeft: number }) {
+  useCountdownSounds(msLeft);
   const duel = match.kind === "duel";
   const opponent = match.players.find((p) => !p.isMe);
   const game = (gameInfo(match.gameId)?.name ?? "").toUpperCase();

@@ -14,6 +14,8 @@ const rowSchema = z.object({
   streakDays: z.number(),
   points: z.number(),
   isMe: z.boolean(),
+  /** Places moved since the start of today's games: up is positive. */
+  change: z.number(),
 });
 const rankSchema = z.object({
   period: z.enum(["today", "week"]),

@@ -56,3 +56,4 @@ In the demo every Face-Off and duel opponent is a bot (`isBot: true`), labelled 
 A real Face-Off would be real players only, never bots.
 
 - Tile Match board view also returns `streak` (matches in a row) and `misses`, for the design's "3 in a row · 1 miss" line.
+- `GET /api/rank` rows also return `change`: places moved today (up is positive).

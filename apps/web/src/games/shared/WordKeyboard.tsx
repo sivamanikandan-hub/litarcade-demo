@@ -1,3 +1,4 @@
+import { feedback } from "../../lib/feedback/feedback";
 import { useEffect } from "react";
 import { LineIcon } from "../../design-system";
 
@@ -36,7 +37,7 @@ export function WordKeyboard({ onLetter, onDelete, onEnter, keyColours, usedLett
 
   const keyClass = "grid h-12 place-items-center rounded-xl font-sans font-extrabold shadow-icon-button";
   return (
-    <div className="flex flex-none flex-col gap-1.5" aria-label="Keyboard">
+    <div className="flex flex-none flex-col gap-1.5" aria-label="Keyboard" data-own-sound onClickCapture={() => feedback("key")}>
       {ROWS.map((row, rowIndex) => (
         <div key={row} className={`flex gap-1.5 ${rowIndex === 1 ? "px-4" : ""}`}>
           {rowIndex === 2 && onDelete !== undefined && (

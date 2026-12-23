@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { CheckIcon, LoadingLine, LockIcon, Segmented, SubScreen, TrophyIcon } from "../../design-system";
+import { CheckIcon, LoadingLine, Segmented, SubScreen } from "../../design-system";
 import { formatPlayerDate } from "../../lib/dates";
 import { useLoad } from "../../lib/useLoad";
+import { BadgeMark } from "./BadgeMark";
 import { badgesApi, TAGLINE_PATH, type Badges } from "./badgesApi";
 
 type Filter = "all" | "earned" | "locked";
@@ -50,16 +51,12 @@ function BadgeList({ badges, filter, setFilter }: { badges: Badges; filter: Filt
       {filter !== "locked" && (
         <section aria-label="Earned badges" className="flex flex-col gap-1.5">
           <h2 className="m-0 text-mini font-bold tracking-widest">EARNED · {badges.earned.length}</h2>
-          <ul className="m-0 grid list-none grid-cols-2 gap-1.5 p-0">
+          <ul className="m-0 grid list-none grid-cols-4 gap-1.5 p-0">
             {badges.earned.map((b) => (
-              <li key={b.id} className="flex items-center gap-2 rounded-tab bg-mint-pale px-2.5 py-2 text-sm">
-                <span className="text-green-deep">
-                  <TrophyIcon />
-                </span>
-                <span className="flex min-w-0 flex-col">
-                  <b className="truncate">{b.name}</b>
-                  <span className="text-mini text-muted">{b.earnedOn === null ? "Earned" : formatPlayerDate(b.earnedOn)}</span>
-                </span>
+              <li key={b.id} className="flex min-w-0 flex-col items-center gap-1.75 rounded-2xl bg-card px-1 pt-3 pb-2 text-center shadow-row">
+                <BadgeMark group={b.group} />
+                <b className="mt-0.5 flex min-h-6.5 max-w-full items-center text-size-11-5 leading-x1-15">{b.name}</b>
+                <span className="text-tiny font-semibold whitespace-nowrap text-soft">{b.earnedOn === null ? "Earned" : formatPlayerDate(b.earnedOn)}</span>
               </li>
             ))}
           </ul>
@@ -72,9 +69,7 @@ function BadgeList({ badges, filter, setFilter }: { badges: Badges; filter: Filt
             {badges.locked.map((b) => (
               <li key={b.id} className="flex flex-col gap-1 rounded-tab bg-card px-3 py-2 text-sm shadow-icon-button">
                 <span className="flex items-center gap-2">
-                  <span className="text-muted">
-                    <LockIcon size={15} />
-                  </span>
+                  <BadgeMark group={b.group} locked />
                   <b className="flex-1">{b.name}</b>
                   <span className="text-xs tabular-nums">
                     {b.progress}/{b.goal}
@@ -132,13 +127,26 @@ function TaglineChoices({ badges, saving, onChoose }: { badges: Badges; saving: 
     <>
       <p className="m-0 text-sm">It shows under your name on your profile, Rank and in Face-Off.</p>
       <ul aria-label="Earned badges" className="m-0 flex list-none flex-col gap-1.5 p-0">
-        {[{ id: null, name: "No tagline" }, ...badges.earned].map((b) => {
+        {[{ id: null, name: "No tagline", group: "", howToUnlock: "Show only your name" }, ...badges.earned].map((b) => {
           const on = b.id === badges.taglineBadgeId;
           return (
             <li key={b.id ?? "none"}>
-              <button type="button" aria-pressed={on} disabled={saving} onClick={() => onChoose(b.id)} className={`flex min-h-12 w-full items-center gap-2 rounded-tab px-3 text-left text-sm font-bold shadow-icon-button ${on ? "bg-ink text-card" : "bg-card"}`}>
-                <span className="flex-1">{b.name}</span>
-                {on && <CheckIcon size={16} />}
+              <button
+                type="button"
+                aria-pressed={on}
+                aria-label={b.name}
+                disabled={saving}
+                onClick={() => onChoose(b.id)}
+                className={`flex min-h-13 w-full items-center gap-2.5 rounded-tab px-3 py-1.5 text-left text-sm shadow-icon-button ${on ? "bg-cream ring-2 ring-ink" : "bg-card"}`}
+              >
+                {b.id !== null ? <BadgeMark group={b.group} /> : <span className="size-9.5 flex-none" />}
+                <span className="flex min-w-0 flex-1 flex-col leading-tight">
+                  <b>{b.name}</b>
+                  <span className="text-xs text-soft">{b.howToUnlock}</span>
+                </span>
+                <span aria-hidden="true" className={`grid size-5 flex-none place-items-center rounded-full ring-2 ring-ink ${on ? "bg-ink text-card" : "bg-card"}`}>
+                  {on && <CheckIcon size={12} />}
+                </span>
               </button>
             </li>
           );

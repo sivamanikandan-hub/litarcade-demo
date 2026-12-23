@@ -1,3 +1,4 @@
+import { useCountdownSounds } from "../../lib/feedback/useCountdownSounds";
 import { gameInfo } from "../../games/gameInfo";
 import { ArenaAvatar } from "../arena/ArenaAvatar";
 import { ArenaTag } from "../arena/ArenaPage";
@@ -34,6 +35,7 @@ export function DuelWaiting({ match, msLeft, onCancel }: { match: Match; msLeft:
 
 /** VS intro and the 3-2-1 before each duel round (design D6). */
 export function DuelCountdown({ match, msLeft }: { match: Match; msLeft: number }) {
+  useCountdownSounds(msLeft);
   const them = opponentOf(match);
   const { mine, theirs } = duelScore(match);
   const record = match.record ?? [0, 0];

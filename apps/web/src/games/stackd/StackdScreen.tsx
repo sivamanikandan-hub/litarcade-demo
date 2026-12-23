@@ -76,7 +76,7 @@ function StackdGame() {
           min={0}
           max={STACKD_CELLS}
           value={placed}
-          className="h-2 flex-1 overflow-hidden rounded-full meter-amber"
+          className="h-2 flex-1 overflow-hidden rounded-full meter-bar meter-fill-amber"
         />
         <span>
           {placed}/{STACKD_CELLS} · {view.words.length} words · {view.score} pts{view.combo > 1 ? ` · x${view.combo}` : ""}

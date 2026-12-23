@@ -1,3 +1,6 @@
+import { useEffect } from "react";
+import { feedback } from "../../../lib/feedback/feedback";
+
 /** Where each paper bit falls from, its colour and tilt, and when it starts (design S4). */
 const BITS = [
   "left-1/14 bg-game-kyndicto -rotate-25 anim-delay-0",
@@ -8,8 +11,16 @@ const BITS = [
   "left-12/13 bg-ink rotate-20 anim-delay-500",
 ];
 
-/** Paper bits that fall once over a result card (Celebrate motion, results only). */
+/** A result screen can show confetti in two places at once; it should cheer only once. */
+let lastCheerAt = 0;
+
+/** Paper bits that fall once over a result card, with the win sound (Celebrate motion, results only). */
 export function Confetti() {
+  useEffect(() => {
+    const now = Date.now();
+    if (now - lastCheerAt > 1500) feedback("win");
+    lastCheerAt = now;
+  }, []);
   return (
     <>
       {BITS.map((bit) => (

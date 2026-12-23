@@ -3,6 +3,7 @@ import { useNavigate } from "react-router";
 import { ArrowIcon, BACK_TO_KYN_PATH, Button, ListRow, LoadingLine, MailIcon, SubScreen } from "../../design-system";
 import { useLoad } from "../../lib/useLoad";
 import { DELETE_DATA_PATH, settingsApi, type SettingKey, type Settings } from "./settingsApi";
+import { setSoundOn } from "../../lib/feedback/feedback";
 
 /** Settings (prototype Y7). Name, username and photo belong to KYN, so they're edited there. */
 export function SettingsScreen() {
@@ -17,7 +18,9 @@ export function SettingsScreen() {
 function SettingsList({ s, onChange }: { s: Settings; onChange: (s: Settings) => void }) {
   const flip = async (key: SettingKey) => {
     const next = await settingsApi.set({ [key]: !s[key] }).catch(() => null);
-    if (next !== null) onChange(next);
+    if (next === null) return;
+    setSoundOn(next.sound);
+    onChange(next);
   };
   return (
     <>

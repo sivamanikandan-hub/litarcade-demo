@@ -3,7 +3,7 @@ import { STREAK_PATH } from "../streak/StreakScreen";
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { litArcadeApi } from "../../api/litArcadeApi";
-import { ArrowIcon, CheckIcon, CoinIcon, FlameIcon, GameIcon, LineIcon, TabScreen } from "../../design-system";
+import { ArrowIcon, ArrowUpIcon, CheckIcon, CoinIcon, FlameIcon, GameIcon, LineIcon, TabScreen } from "../../design-system";
 import { GAMES_INFO, playPath } from "../../games/gameInfo";
 import { formatHeroDate, formatNumber } from "../../lib/dates";
 import { useLoad } from "../../lib/useLoad";
@@ -101,9 +101,7 @@ function RunHero({ home, streakDays, myAvatar, balance }: { home: HomeData; stre
             <b className="text-xl leading-none">{ordinalShort(home.rankToday.place)}</b>
             {home.rankToday.change > 0 && (
               <span className="mt-0.5 flex items-center gap-0.5 text-size-10-5 font-bold text-green-deep">
-                <LineIcon size={10}>
-                  <path d="M12 19V5M6 11l6-6 6 6" />
-                </LineIcon>
+                <ArrowUpIcon size={10} />
                 Up {home.rankToday.change}
               </span>
             )}

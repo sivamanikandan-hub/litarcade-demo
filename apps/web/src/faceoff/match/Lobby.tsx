@@ -2,7 +2,6 @@ import { BotChip } from "../BotChip";
 import { Button, CrownIcon, InitialsAvatar, NameWithStreak, PlusIcon } from "../../design-system";
 import { gameInfo } from "../../games/gameInfo";
 import type { Match } from "../faceOffApi";
-import { clockText } from "./useNow";
 
 /** Lobby (prototype V5): room code, who's in (streak next to every name), Start. */
 export function Lobby({ match, onStart }: { match: Match; onStart: () => void }) {
@@ -52,22 +51,5 @@ export function Lobby({ match, onStart }: { match: Match; onStart: () => void })
         <p className="m-0 text-center text-xs text-muted">Starts automatically when the room is full</p>
       </div>
     </>
-  );
-}
-
-/** Waiting for a friend to accept (D3), or for quick match to find someone (D4). */
-export function DuelWaiting({ match, msLeft, onCancel }: { match: Match; msLeft: number; onCancel: () => void }) {
-  return (
-    <section className="flex flex-1 flex-col items-center justify-center gap-3 text-center">
-      <span className="grid size-24 place-items-center rounded-full bg-amber text-hero font-extrabold ring-3 ring-ink motion-safe:animate-spin-slow">VS</span>
-      <h2 className="m-0 text-heading font-extrabold">{match.quickMatch ? "Finding an opponent" : `Waiting for ${match.waitingFor ?? "your friend"}`}</h2>
-      <p className="m-0 text-sm">
-        {gameInfo(match.gameId)?.name}, best of {match.roundCount}. {match.quickMatch ? "Usually under 30 seconds." : "It expires if not accepted."}
-      </p>
-      {!match.quickMatch && <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-card">EXPIRES IN {clockText(msLeft)}</span>}
-      <Button variant="secondary" onClick={onCancel}>
-        {match.quickMatch ? "Cancel" : "Cancel challenge"}
-      </Button>
-    </section>
   );
 }

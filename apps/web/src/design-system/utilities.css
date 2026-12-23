@@ -138,3 +138,25 @@
   height: min(50px, calc((100cqh - 30px) / 6));
   width: min(50px, calc((100cqh - 30px) / 6));
 }
+
+/* Final standings table (design V7): place, player, one column per round, overall place. */
+@utility grid-cols-standings-1 {
+  grid-template-columns: 28px minmax(0, 1fr) repeat(1, 30px) 44px;
+}
+@utility grid-cols-standings-2 {
+  grid-template-columns: 28px minmax(0, 1fr) repeat(2, 30px) 44px;
+}
+@utility grid-cols-standings-3 {
+  grid-template-columns: 28px minmax(0, 1fr) repeat(3, 30px) 44px;
+}
+@utility grid-cols-standings-4 {
+  grid-template-columns: 28px minmax(0, 1fr) repeat(4, 30px) 44px;
+}
+@utility grid-cols-standings-5 {
+  grid-template-columns: 28px minmax(0, 1fr) repeat(5, 30px) 44px;
+}
+
+/* The duel loser's figure is a little greyed (design D9, D10). */
+@utility figure-dim {
+  filter: saturate(0.55) brightness(0.95) drop-shadow(0 3px 0 rgba(17, 17, 17, 0.35));
+}

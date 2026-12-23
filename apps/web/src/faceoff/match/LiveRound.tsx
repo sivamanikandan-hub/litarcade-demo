@@ -3,6 +3,8 @@ import { LeaveButton } from "../../design-system";
 import { GAME_CATALOG } from "../../games/catalog";
 import { PlaySourceProvider } from "../../games/shared/playSource";
 import { faceOffApi, type LiveLane, type Match } from "../faceOffApi";
+import { ArenaMatchPage } from "../arena/ArenaPage";
+import { DuelBoard } from "../duel/DuelBoard";
 import { LiveBoard } from "./LiveBoard";
 import { ChatBubbles, ChatButton, QuickChatSheet, useQuickChat } from "./QuickChat";
 
@@ -20,6 +22,21 @@ export function LiveRound({ match, msLeft, onPlayEnded, leave }: { match: Match;
   const botNames = useMemo(() => match.players.filter((p) => p.isBot).map((p) => p.name), [match.players]);
   const chat = useQuickChat(botNames);
   const [chatOpen, setChatOpen] = useState(false);
+  const game =
+    Screen === undefined ? null : (
+      <PlaySourceProvider key={match.currentRound} kind="round" basePath={faceOffApi.roundBase(match.id, match.currentRound)} onEnded={onPlayEnded} renderResult={roundDone}>
+        <Screen />
+      </PlaySourceProvider>
+    );
+  if (match.kind === "duel") {
+    // Duels (design D7): the arena, the duel board and the game; no quick chat is drawn here.
+    return (
+      <ArenaMatchPage leave={leave}>
+        <DuelBoard match={match} lane={lane} msLeft={msLeft} />
+        <main className="bd gap-1.75 pt-2.5 pb-3">{game}</main>
+      </ArenaMatchPage>
+    );
+  }
   return (
     <div className="relative mx-auto flex h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
       <header className="top px-4 pt-3.5 pb-2">
@@ -40,13 +57,7 @@ export function LiveRound({ match, msLeft, onPlayEnded, leave }: { match: Match;
       </header>
       <LiveBoard match={match} lane={lane} msLeft={msLeft} />
       <ChatBubbles bubbles={chat.bubbles} />
-      <main className="bd gap-2 pt-2.5 pb-3.5">
-        {Screen !== undefined && (
-          <PlaySourceProvider key={match.currentRound} kind="round" basePath={faceOffApi.roundBase(match.id, match.currentRound)} onEnded={onPlayEnded} renderResult={roundDone}>
-            <Screen />
-          </PlaySourceProvider>
-        )}
-      </main>
+      <main className="bd gap-2 pt-2.5 pb-3.5">{game}</main>
       <QuickChatSheet open={chatOpen} muted={chat.muted} onMute={chat.setMuted} onSend={chat.send} onClose={() => setChatOpen(false)} />
     </div>
   );

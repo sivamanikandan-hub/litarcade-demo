@@ -25,3 +25,4 @@ export { GameIcon } from "./icons/GameIcons";
 export { ExitButton } from "./components/ExitButton";
 export { LeaveButton } from "./components/LeaveButton";
 export { ProgressRing } from "./components/ProgressRing";
+export { TugBar } from "./components/TugBar";

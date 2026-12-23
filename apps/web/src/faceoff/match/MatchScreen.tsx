@@ -3,7 +3,9 @@ import { useNavigate, useParams } from "react-router";
 import { ButtonLink, GameTopBar, LeaveButton } from "../../design-system";
 import { faceOffApi, type Match } from "../faceOffApi";
 import { BetweenRounds, Countdown } from "./RoundBreak";
-import { DuelWaiting, Lobby } from "./Lobby";
+import { Lobby } from "./Lobby";
+import { ArenaMatchPage } from "../arena/ArenaPage";
+import { DuelBreak, DuelCountdown, DuelWaiting } from "../duel/DuelStages";
 import { LiveRound } from "./LiveRound";
 import { MatchResult } from "./MatchResult";
 import { useNow } from "./useNow";
@@ -144,7 +146,22 @@ export function MatchScreen() {
         : "The match carries on, and you are placed last."
       : "You'll go back to Face-Off.";
   const leaveProps = { question, message, onLeave: leave };
+  if (phase.kind === "result") return <MatchResult match={match} leave={leaveProps} />;
   if (phase.kind === "round") return <LiveRound match={match} msLeft={phase.endsAt - now} onPlayEnded={onPlayEnded} leave={leaveProps} />;
+  if (duel && phase.kind !== "setup") {
+    return (
+      <ArenaMatchPage leave={leaveProps}>
+        {phase.kind === "countdown" ? <DuelCountdown match={match} msLeft={phase.until - now} /> : <DuelBreak match={match} msLeft={phase.until - now} />}
+      </ArenaMatchPage>
+    );
+  }
+  if (duel && match.status === "waiting") {
+    return (
+      <ArenaMatchPage leave={leaveProps}>
+        <DuelWaiting match={match} msLeft={openedAt + CHALLENGE_EXPIRES_MS - now} onCancel={leave} />
+      </ArenaMatchPage>
+    );
+  }
   if (phase.kind === "countdown" || phase.kind === "break") {
     // Design M1 and M4: a full screen with only the X, mint behind the countdown.
     return (
@@ -160,8 +177,7 @@ export function MatchScreen() {
   }
   return (
     <Frame title={title} onLeave={leave} question={question}>
-      {phase.kind === "setup" && (match.status === "waiting" ? <DuelWaiting match={match} msLeft={openedAt + CHALLENGE_EXPIRES_MS - now} onCancel={leave} /> : <Lobby match={match} onStart={() => void start()} />)}
-      {phase.kind === "result" && <MatchResult match={match} />}
+      {phase.kind === "setup" && <Lobby match={match} onStart={() => void start()} />}
     </Frame>
   );
 }

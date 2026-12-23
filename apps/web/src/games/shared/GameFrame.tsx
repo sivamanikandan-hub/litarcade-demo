@@ -61,7 +61,7 @@ export function GameFrame({ gameId, children }: { gameId: string; children: Reac
             <HowToPlaySheet gameId={gameId} colourClass={game.colourClass} onStart={() => setStarted(true)} />
           ) : (
             <>
-              {game !== undefined && <p className="m-0 text-center text-mini font-bold tracking-t06em text-soft uppercase">{game.caption}</p>}
+              {game?.caption !== undefined && <p className="m-0 text-center text-mini font-bold tracking-t06em text-soft uppercase">{game.caption}</p>}
               <ClockSlotProvider onClock={setClock}>{children}</ClockSlotProvider>
             </>
           ))}

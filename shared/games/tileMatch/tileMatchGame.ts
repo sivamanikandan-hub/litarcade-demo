@@ -74,5 +74,8 @@ export const tileMatch: GameEngine<TileMatchPuzzle, TileMatchState, TileMatchMov
     faceUp: state.faceUp,
     lastMiss: state.lastMiss,
     moves: state.moves,
+    // Shown in the design's pill: "2 in a row · 1 miss".
+    streak: state.streak,
+    misses: state.misses,
   }),
 };

@@ -40,7 +40,7 @@ function RewardList({ road }: { road: StreakRoad }) {
           );
         })}
       </ul>
-      <p className="m-0 mt-1 text-sm text-muted">Chest days on your streak road. Every streak day also pays 100 LC (150 from day 30, 175 from day 100).</p>
+      <p className="m-0 mt-1 text-sm text-muted">Chest days on your streak road. Every streak day also pays a 20 LC bonus (40 from day 30, 45 from day 100), on top of the coins each daily game pays.</p>
     </>
   );
 }

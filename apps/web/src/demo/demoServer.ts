@@ -67,7 +67,7 @@ export function createDemoServer(storage: DemoStorage = browserStorage, clock: C
 
   function handleGame(state: DemoState, gameId: string, action: string, method: string, init: RequestInit): Response {
     if (!isGameId(gameId)) return notFound();
-    const context = { game: GAMES[gameId], today: today(), nowUs: clock.nowUs() };
+    const context = { game: GAMES[gameId], today: today(), nowUs: clock.nowUs(), paysCoins: true };
     if (action === "today" && method === "GET") {
       const opened = openTodaysGame(state, context);
       const next = opened.firstOpen ? countGameOpened(opened.state, gameId, context.today) : opened.state;

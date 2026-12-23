@@ -40,7 +40,7 @@ export function createFaceOffRoutes({ nowUs, today, me }: Context) {
   function roundPlay(match: Match, round: number, action: string, method: string, body: unknown): Response {
     if (match.status !== "playing" || round !== match.currentRound) return json(409, { error: "round_over" });
     const store = roundStore(match, round, today());
-    const context = { game: GAMES[match.settings.gameId], today: today(), nowUs: nowUs() };
+    const context = { game: GAMES[match.settings.gameId], today: today(), nowUs: nowUs(), paysCoins: false };
     const answer = (result: { state: typeof store; answer: PlayAnswer }) => {
       match.roundPlays.set(round, result.state);
       const a = result.answer;

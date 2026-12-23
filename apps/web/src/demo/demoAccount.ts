@@ -1,4 +1,4 @@
-import { dailyStreakReward, streakChest, YEARLY_EARNING_CAP } from "../../../../shared/coins/coinRules";
+import { dailyStreakReward, gameReward, streakChest, YEARLY_EARNING_CAP, type GameEnding } from "../../../../shared/coins/coinRules";
 import { dayBefore } from "../../../../shared/lib/istDate";
 import { findLook, LOOKS } from "../../../../shared/looks/lookCatalog";
 import type { DemoState, DemoStreakReward } from "./demoState";
@@ -42,13 +42,31 @@ export function coinBalance(state: DemoState): number {
 }
 
 export function coinSummary(state: DemoState) {
-  const earnedThisYear = state.coinLedger.filter((row) => row.amount > 0).reduce((sum, row) => sum + row.amount, 0);
+  const earnedThisYear = earnedSoFar(state);
   return {
     balance: coinBalance(state),
     earnedThisYear,
     yearlyCap: YEARLY_EARNING_CAP,
     unclaimed: state.streakRewards.filter((r) => !r.claimed).map(({ date, streakDay, kind, amount }) => ({ date, streakDay, kind, amount })),
   };
+}
+
+/** Coins earned so far (spending doesn't count), for the yearly cap. */
+function earnedSoFar(state: DemoState): number {
+  return state.coinLedger.filter((row) => row.amount > 0).reduce((sum, row) => sum + row.amount, 0);
+}
+
+/**
+ * Pays a daily game that just ended: 10 LC unsolved, 20 LC solved, nothing for giving up.
+ * The ledger line's id is the play's puzzle id, so one play can never be paid twice, and the
+ * yearly cap trims the last payment instead of going over.
+ */
+export function payForGame(state: DemoState, puzzleId: string, ending: GameEnding): DemoState {
+  const requestId = `game:${puzzleId}`;
+  if (state.coinLedger.some((row) => row.requestId === requestId)) return state;
+  const amount = Math.min(gameReward(ending), Math.max(0, YEARLY_EARNING_CAP - earnedSoFar(state)));
+  if (amount === 0) return state;
+  return { ...state, coinLedger: [...state.coinLedger, { amount, reason: ending.solved ? "game_solved" : "game_finished", requestId }] };
 }
 
 /** Pays every waiting streak road reward once. */

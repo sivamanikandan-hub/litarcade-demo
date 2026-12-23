@@ -1,118 +1,142 @@
 import { assetUrl } from "../../lib/assetUrl";
-import { ButtonLink, CrownIcon, PlayerAvatar, ShareIcon, Sunburst } from "../../design-system";
+import { Link } from "react-router";
+import { CrownIcon, IconButton, InitialsAvatar, LeaveButton, LineIcon, PlayerAvatar, ShareIcon, TrophyIcon } from "../../design-system";
+import { Confetti } from "../../games/shared/result/Confetti";
+import type { LeaveProps } from "./LiveRound";
+import { ArenaMatchPage } from "../arena/ArenaPage";
+import { DuelResult } from "../duel/DuelResult";
 import { gameInfo } from "../../games/gameInfo";
 import { shareText } from "../../games/shared/share";
 import { ordinal } from "../../lib/dates";
 import { BotChip } from "../BotChip";
 import type { Match } from "../faceOffApi";
 
+const STANDINGS_COLUMNS = ["", "grid-cols-standings-1", "grid-cols-standings-2", "grid-cols-standings-3", "grid-cols-standings-4", "grid-cols-standings-5"] as const;
+/** Place badge colours: gold, silver, bronze, then plain. */
+const PLACE_BADGES = ["bg-amber", "bg-steel-light", "bg-clay"] as const;
+
 /**
- * The end of a match: final podium for rooms (prototype M5, V7), won or lost for duels (D9, D10).
- * Places only, never Lit Coins (Jan, 10 Dec 2026).
+ * The end of a match: the final podium and every round's places for rooms (design V7), won or
+ * lost for duels (D9, D10). Places only, never Lit Coins (Jan, 10 Dec 2026).
  */
-export function MatchResult({ match }: { match: Match }) {
+export function MatchResult({ match, leave }: { match: Match; leave: LeaveProps }) {
   const meRow = match.standings.find((s) => match.players.some((p) => p.isMe && p.name === s.name));
-  const roundsWon = match.rounds.filter((r) => r.places.some((p) => p.isMe && p.place === 1)).map((r) => r.round);
   const game = gameInfo(match.gameId)?.name ?? "";
-  if (match.kind === "duel") return <DuelResult match={match} won={meRow?.place === 1} game={game} />;
+  if (match.kind === "duel") {
+    return (
+      <ArenaMatchPage leave={leave}>
+        <DuelResult match={match} game={game} />
+      </ArenaMatchPage>
+    );
+  }
   const top = match.standings.slice(0, 3);
   const player = (name: string) => match.players.find((p) => p.name === name);
+  const placeIn = (round: Match["rounds"][number], name: string) => round.places.find((p) => p.name === name)?.place ?? 0;
+  const title = meRow === undefined ? "Final podium" : `You finished ${ordinal(meRow.place)}`;
+  const share = () => void shareText(`I finished ${meRow === undefined ? "" : ordinal(meRow.place)} in a ${game} Face-Off on Lit Arcade.`);
   return (
-    <>
-      <Sunburst>
-        <div className="flex flex-col items-center px-3 pt-3">
-          <span className="rounded-full bg-ink px-3 py-1 text-xs font-bold text-card">FINAL PODIUM</span>
-          <ol aria-label="Final podium" className="m-0 flex w-full list-none items-end justify-center gap-1.5 p-0 pt-3">
-            {[top[1], top[0], top[2]].map(
-              (row) =>
-                row !== undefined && (
-                  <li key={row.name} className="flex w-1/3 flex-col items-center">
-                    {row.place === 1 && <CrownIcon />}
+    <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
+      <header className="top">
+        <IconButton label="Share result" onClick={share}>
+          <ShareIcon />
+        </IconButton>
+        <h1 className="h2 flex-1 text-center">{title}</h1>
+        <LeaveButton {...leave} />
+      </header>
+      <main className="bd gap-2.5">
+        <section aria-label="Final podium" className="relative flex-none overflow-hidden rounded-r26 bg-burst-amber px-3 pt-3 shadow-hero-strong">
+          <Confetti />
+          <div className="relative z-2 flex items-center justify-between">
+            <span className="rounded-full bg-ink px-3 py-1.25 text-xs font-extrabold tracking-t06em text-card">FINAL PODIUM</span>
+            <b className="text-label">
+              {game} · {match.roundCount} {match.roundCount === 1 ? "round" : "rounds"}
+            </b>
+          </div>
+          <ol className="relative m-0 mt-1 grid list-none grid-cols-podium items-end gap-1 p-0">
+            {[top[1], top[0], top[2]].map((row, column) =>
+              row === undefined ? (
+                <li key={`empty-${column}`} />
+              ) : (
+                <li key={row.name} className={`rpop anim-once flex min-w-0 flex-col items-center ${row.place === 1 ? "anim-delay-0" : "anim-delay-250"}`}>
+                  <span className={`relative z-2 -mb-1.25 ${row.place === 1 ? "mt-7" : ""}`}>
+                    {row.place === 1 && (
+                      <span className="rcrown anim-once absolute -top-6.5 left-1/2 z-3 text-card drop-shadow-figure">
+                        <CrownIcon size={28} />
+                      </span>
+                    )}
                     <Figure poseId={player(row.name)?.poseId ?? null} avatarId={player(row.name)?.avatarId ?? "f1"} tall={row.place === 1} />
-                    <span className={`flex w-full flex-col items-center justify-center rounded-t-tab bg-card font-extrabold ${row.place === 1 ? "h-20 text-heading" : "h-14 text-title"}`}>
-                      {row.place}
-                      <span className="truncate text-mini font-bold">{row.name === meRow?.name ? "You" : row.name}</span>
+                  </span>
+                  <span
+                    className={`rstep anim-once box-border flex w-11/12 flex-col items-center gap-0.25 rounded-t-xl border-2 border-b-0 border-ink pt-1.75 leading-x1-1 ${row.place === 1 ? "h-18.5 bg-card" : "h-15.5 bg-card/82"}`}
+                  >
+                    <b className={row.place === 1 ? "text-title" : "text-sm"}>{ordinal(row.place)}</b>
+                    <b className="flex max-w-full items-center gap-1 truncate text-mini">
+                      {row.name === meRow?.name ? "You" : row.name}
                       {player(row.name)?.isBot === true && <BotChip />}
-                    </span>
-                  </li>
-                ),
+                    </b>
+                  </span>
+                </li>
+              ),
             )}
           </ol>
+          <div className="relative -mx-3 flex justify-center border-t-2 border-ink bg-cream py-2">
+            <span className="flex items-center gap-1.5 rounded-full bg-ink px-3 py-1 text-xs font-extrabold tracking-t06em text-card">
+              <TrophyIcon /> WINNER
+            </span>
+          </div>
+        </section>
+        <div className="card gap-1 px-1.5 py-2.5">
+          <div aria-hidden="true" className={`grid items-center gap-1 px-2.5 text-size-10-5 font-extrabold tracking-t06em text-soft ${STANDINGS_COLUMNS[match.rounds.length] ?? ""}`}>
+            <span>#</span>
+            <span>PLAYER</span>
+            {match.rounds.map((r) => (
+              <span key={r.round} className="text-center">
+                R{r.round}
+              </span>
+            ))}
+            <span className="text-right">PLACE</span>
+          </div>
+          <ol aria-label="Final places" className="m-0 flex list-none flex-col gap-1 p-0">
+            {match.standings.map((row, i) => {
+              const isMe = row.name === meRow?.name;
+              const who = player(row.name);
+              return (
+                <li key={row.name} className={`grid items-center gap-1 rounded-r14 px-2.5 py-1.5 ${STANDINGS_COLUMNS[match.rounds.length] ?? ""} ${row.place === 1 ? "bg-cream" : isMe ? "bg-mint-wash" : "bg-card"}`}>
+                  <span className={`grid h-6 w-6 place-items-center rounded-full text-xs font-extrabold ${PLACE_BADGES[i] ?? "bg-sage"}`}>{row.place}</span>
+                  <span className="flex min-w-0 items-center gap-1.75">
+                    <InitialsAvatar name={row.name} size="small" />
+                    <b className="truncate text-size-13-5">{isMe ? "You" : row.name}</b>
+                    {who?.isBot === true && <BotChip />}
+                  </span>
+                  {match.rounds.map((r) => (
+                    <span key={r.round} className={`grid h-6 place-items-center rounded-lg text-xs font-extrabold ${placeIn(r, row.name) === 1 ? "bg-amber" : "bg-sage"}`}>
+                      {placeIn(r, row.name)}
+                    </span>
+                  ))}
+                  <b className="text-right text-sm">{ordinal(row.place)}</b>
+                </li>
+              );
+            })}
+          </ol>
         </div>
-      </Sunburst>
-      <div className="flex justify-between rounded-card bg-cream px-3.5 py-2.5 text-sm">
-        <span>You finished {meRow === undefined ? "" : ordinal(meRow.place)}</span>
-        <b>{roundsWon.length === 0 ? "" : `Won round ${roundsWon.join(", ")}`}</b>
-      </div>
-      <div className="mt-auto flex flex-col gap-2 pt-3">
-        <ButtonLink to="/face-off/host">Host again</ButtonLink>
-        <button
-          type="button"
-          onClick={() => void shareText(`I finished ${meRow === undefined ? "" : ordinal(meRow.place)} in a ${game} Face-Off on Lit Arcade.`)}
-          className="flex min-h-13 items-center justify-center gap-2 rounded-button bg-card font-bold shadow-card"
-        >
-          <ShareIcon /> Share result
-        </button>
-      </div>
-    </>
-  );
-}
-
-function DuelResult({ match, won, game }: { match: Match; won: boolean; game: string }) {
-  const me = match.players.find((p) => p.isMe);
-  const them = match.players.find((p) => !p.isMe);
-  const myWins = match.rounds.filter((r) => r.places.some((p) => p.isMe && p.place === 1)).length;
-  const theirWins = match.rounds.length - myWins;
-  const record = match.record ?? [0, 0];
-  return (
-    <>
-      <h2 className="m-0 text-center text-hero font-extrabold">{won ? "You won the duel" : `${them?.name ?? ""} won the duel`}</h2>
-      <span className="self-center rounded-full bg-ink px-3 py-1 text-xs font-bold text-card">
-        {myWins} – {theirWins} · {game.toUpperCase()}
-      </span>
-      <div className="flex items-end justify-center gap-4">
-        {[me, them].map(
-          (p) =>
-            p !== undefined && (
-              <figure key={p.name} className="m-0 flex flex-col items-center">
-                <Figure poseId={p.poseId} avatarId={p.avatarId} tall={p.isMe ? won : !won} />
-                {p.isBot && <BotChip />}
-                <figcaption className={`rounded-tab px-4 py-1 font-extrabold ring-2 ring-ink ${(p.isMe ? won : !won) ? "bg-amber" : "bg-card"}`}>{(p.isMe ? won : !won) ? "1st" : "2nd"}</figcaption>
-              </figure>
-            ),
-        )}
-      </div>
-      <ul aria-label="Rounds" className="m-0 flex list-none flex-col gap-1 rounded-card bg-card p-3 text-sm shadow-card">
-        {match.rounds.map((r) => (
-          <li key={r.round} className="flex justify-between">
-            <span>Round {r.round}</span>
-            <b>{r.places.find((p) => p.place === 1)?.isMe === true ? "You" : (them?.name ?? "")}</b>
-          </li>
-        ))}
-      </ul>
-      {!won && them !== undefined && (
-        <p className="m-0 text-center text-sm">
-          Record against {them.name}: {record[0]} wins, {record[1]} losses
-        </p>
-      )}
-      <div className="mt-auto flex flex-col gap-2 pt-3">
-        <div className="flex gap-2">
-          {won && (
-            <button
-              type="button"
-              onClick={() => void shareText(`I won a ${game} duel on Lit Arcade.`)}
-              className="flex min-h-13 flex-1 items-center justify-center gap-2 rounded-button bg-card font-bold ring-2 ring-ink"
-            >
+        <div className="mt-auto flex flex-col gap-2 pt-3">
+          <Link to="/face-off/host" className="btn">
+            <LineIcon size={18}>
+              <path d="M3 12a9 9 0 0 1 15.5-6.2M21 12a9 9 0 0 1-15.5 6.2M18 3v4h-4M6 21v-4h4" />
+            </LineIcon>
+            Rematch
+          </Link>
+          <div className="flex gap-2">
+            <button type="button" className="btn o flex-none px-5 shadow-icon-button" onClick={share}>
               <ShareIcon /> Share
             </button>
-          )}
-          <ButtonLink to="/duel">Rematch</ButtonLink>
+            <Link to="/face-off" className="btn o flex-1 shadow-icon-button">
+              Back to Face-Off
+            </Link>
+          </div>
         </div>
-        <ButtonLink to="/face-off" variant="secondary">
-          Back to Face-Off
-        </ButtonLink>
-      </div>
-    </>
+      </main>
+    </div>
   );
 }
 

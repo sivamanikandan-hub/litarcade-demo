@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button } from "../../design-system";
+import { Button, GameIcon } from "../../design-system";
 import { HOW_TO_PLAY } from "../howToPlay";
 
 const SEEN_KEY = (gameId: string) => `lit-arcade-how-to-play-seen:${gameId}`;
@@ -13,11 +13,14 @@ export function hasSeenHowToPlay(gameId: string): boolean {
   }
 }
 
+/** Marks for KYNdicto's colour rules use the result tiles themselves; other games use their colour. */
+const KYNDICTO_MARKS = ["tile g", "tile y", "tile x"] as const;
+
 /**
- * How to play (prototype S1). The game's clock only starts when the player taps Start,
+ * How to play (design S1). The game's clock only starts when the player taps Start,
  * because the game is opened (and timed) after this screen.
  */
-export function HowToPlaySheet({ gameId, colourClass, initial, onStart }: { gameId: string; colourClass: string; initial: string; onStart: () => void }) {
+export function HowToPlaySheet({ gameId, colourClass, onStart }: { gameId: string; colourClass: string; onStart: () => void }) {
   const howTo = HOW_TO_PLAY[gameId];
   const [dontShow, setDontShow] = useState(false);
   if (howTo === undefined) return null;
@@ -32,25 +35,25 @@ export function HowToPlaySheet({ gameId, colourClass, initial, onStart }: { game
     onStart();
   };
   return (
-    <div className="flex flex-1 flex-col gap-2.5">
-      <div className={`grid h-28 place-items-center rounded-hero ${colourClass}`}>
-        <span className="grid size-16 place-items-center rounded-card bg-card text-heading font-extrabold">{initial}</span>
+    <div className="flex flex-1 flex-col gap-3">
+      <div className={`card items-center p-5 ${colourClass}`}>
+        <div className="grid h-18 w-18 place-items-center rounded-tab-bar bg-card">
+          <GameIcon gameId={gameId} size={36} />
+        </div>
       </div>
-      <h2 className="m-0 mt-1 text-title font-extrabold">How to play</h2>
-      <ul className="m-0 flex list-none flex-col gap-2 p-0">
-        {howTo.steps.map((step) => (
-          <li key={step.text} className="flex min-h-12 items-center gap-3 rounded-tab bg-card px-3 py-2 text-sm font-semibold shadow-icon-button">
-            <span aria-hidden="true" className={`grid size-7 flex-none place-items-center rounded-full text-xs font-bold ${colourClass}`}>
-              {step.mark}
-            </span>
-            {step.text}
-          </li>
-        ))}
-      </ul>
-      <p className="m-0 text-sm text-muted">You get one scored attempt a day. {howTo.note}</p>
-      <div className="mt-auto flex flex-col gap-2 pt-3">
-        <Button onClick={start}>Start</Button>
-        <label className="flex items-center justify-center gap-2 text-xs text-muted">
+      <h2 className="h2">How to play</h2>
+      {howTo.steps.map((step, i) => (
+        <div key={step.text} className="lr">
+          <span className={`h-8 w-8 text-sm ${gameId === "kyndicto" ? (KYNDICTO_MARKS[i] ?? "tile") : `tile ${colourClass}`}`}>{step.mark}</span>
+          <span className="grow font-semibold">{step.text}</span>
+        </div>
+      ))}
+      <p className="s">You get one scored attempt a day. {howTo.note}</p>
+      <div className="mt-auto flex flex-col gap-2">
+        <Button variant="accent" onClick={start}>
+          Start
+        </Button>
+        <label className="s flex items-center justify-center gap-2">
           <input type="checkbox" checked={dontShow} onChange={(e) => setDontShow(e.target.checked)} />
           Don't show this again
         </label>

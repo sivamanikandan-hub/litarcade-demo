@@ -4,8 +4,10 @@ import { Link } from "react-router";
 const VARIANTS = {
   /** Ink button: the main action on a screen. */
   primary: "bg-ink text-card shadow-card",
-  /** White button with an ink outline: a quieter action such as Give up. */
-  secondary: "bg-card text-ink ring-2 ring-ink",
+  /** White button: a quieter action such as "Back to KYN" (design .btn.o). */
+  secondary: "bg-card text-ink shadow-card",
+  /** Amber button: the welcoming main action on guest and invite screens (design .btn.y). */
+  accent: "bg-amber text-ink shadow-card",
 } as const;
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -18,7 +20,7 @@ export function Button({ variant = "primary", ...props }: ButtonProps) {
     <button
       type="button"
       {...props}
-      className={`flex min-h-13 w-full items-center justify-center gap-2 rounded-button px-4.5 font-sans text-base font-bold disabled:opacity-50 ${VARIANTS[variant]}`}
+      className={`flex min-h-13 w-full items-center justify-center gap-2 rounded-button px-4.5 font-sans text-base font-bold disabled:bg-off disabled:text-off-ink disabled:shadow-none ${VARIANTS[variant]}`}
     />
   );
 }

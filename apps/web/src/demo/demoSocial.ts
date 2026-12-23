@@ -30,13 +30,16 @@ function addDays(date: string, days: number): string {
 }
 
 export function homeView(state: DemoState, today: string) {
-  const place = rankRows(state, today, "today", "global").find((r) => r.isMe)?.place ?? 0;
+  const rows = rankRows(state, today, "today", "global");
+  const place = rows.find((r) => r.isMe)?.place ?? 0;
+  // Everyone starts the day on 0 points with you last, so the places you climbed today = last place - now.
+  const climbedToday = place === 0 ? 0 : rows.length - place;
   return {
     date: today,
     playingNow: SAMPLE_PLAYERS.slice(0, 3).map(({ name, avatarId }) => ({ name, avatarId })),
     activity: ["NishaK just played StackD", "One more game moves you up a place", "ArunK kept a 21-day streak"],
     playedGameIds: playedGameIds(state, today),
-    rankToday: { place, scope: "Global" },
+    rankToday: { place, scope: "Global", change: climbedToday },
     events: SAMPLE_EVENTS.map(({ daysFromToday, ...event }) => ({ ...event, date: addDays(today, daysFromToday) })),
   };
 }
@@ -52,7 +55,14 @@ export function rankScopes() {
 }
 
 function rankRows(state: DemoState, today: string, period: RankPeriod, scope: string) {
-  const mine = period === "today" ? pointsToday(state, today) : MY_WEEK_BEFORE_TODAY + pointsToday(state, today);
+  const playedToday = pointsToday(state, today);
+  const before = placesBy(state, today, period, scope, period === "today" ? 0 : MY_WEEK_BEFORE_TODAY);
+  const now = placesBy(state, today, period, scope, (period === "today" ? 0 : MY_WEEK_BEFORE_TODAY) + playedToday);
+  // Places moved because of the games you played today: you climb, the players you passed drop.
+  return now.map((row) => ({ ...row, change: (before.find((b) => b.isMe === row.isMe && b.name === row.name)?.place ?? row.place) - row.place }));
+}
+
+function placesBy(state: DemoState, today: string, period: RankPeriod, scope: string, mine: number) {
   const others = SAMPLE_PLAYERS.filter((p) => (scope === "friends" ? p.friend : true));
   const rows = [
     ...others.map((p) => ({ name: p.name, avatarId: p.avatarId, poseId: p.poseId, streakDays: p.streakDays, points: period === "today" ? p.today : p.week, isMe: false })),
@@ -167,6 +177,8 @@ export function gamePodium(state: DemoState, today: string, gameId: string, scop
   return {
     scope,
     top: ranked.slice(0, 3),
+    // Everyone on this board in order, short form (the "Friends today" strip in a game).
+    board: ranked.slice(0, 10).map(({ place, name, avatarId, isMe }) => ({ place, name, avatarId, isMe })),
     myPlace: me === undefined ? null : me.place + (me.place > 3 ? extraAbove : 0),
     total: ranked.length + extraAbove,
     today: { playedGameIds: playedGameIds(state, today), played: playedGameIds(state, today).length, streakDays: streakView(state, today).currentDays, streakCountedToday: state.streak.lastCountedDate === today },

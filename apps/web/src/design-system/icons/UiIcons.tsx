@@ -68,6 +68,12 @@ export const SearchIcon = () => (
     <path d="M20 20l-3.5-3.5" />
   </LineIcon>
 );
+/** Up arrow; rotate it for down (rank moves). */
+export const ArrowUpIcon = ({ size = 18 }: { size?: number }) => (
+  <LineIcon size={size}>
+    <path d="M12 19V5M6 11l6-6 6 6" />
+  </LineIcon>
+);
 export const CrownIcon = ({ size = 18 }: { size?: number }) => (
   <LineIcon size={size}>
     <path d="M3 7l4 5 5-7 5 7 4-5-2 12H5z" />

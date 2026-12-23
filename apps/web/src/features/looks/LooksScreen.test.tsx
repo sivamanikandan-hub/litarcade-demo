@@ -34,24 +34,26 @@ describe("Your look and the Lit Coin store", () => {
     startFreshDemoServer();
     render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ["/you"] })} />);
     await userEvent.click(await screen.findByRole("link", { name: "Change look" }));
-    expect(await screen.findByRole("heading", { name: "Your look" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Lit Coin store" })).toBeInTheDocument();
     restoreFetchHandler();
   });
 
   it("asks before buying, buys at the server's price, then wears the new background", async () => {
     const calls = fakeServer();
     render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ["/you/looks"] })} />);
-    expect(await screen.findByText("2,000 LC")).toBeInTheDocument();
+    expect(await screen.findByText("2,000")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Avatars" }));
     expect(screen.getByText("Free at a 7-day streak")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("tab", { name: "Backgrounds" }));
 
     await userEvent.click(screen.getByRole("button", { name: "Buy for 1,500 LC" }));
     const dialog = await screen.findByRole("alertdialog");
     expect(within(dialog).getByText(/Purchases are final/)).toBeInTheDocument();
     await userEvent.click(within(dialog).getByRole("button", { name: "Buy" }));
-    expect(await screen.findByText("500 LC")).toBeInTheDocument();
+    expect(await screen.findByText("500")).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole("button", { name: "Use background" }));
-    expect(await screen.findAllByText("In use")).toHaveLength(2);
+    expect(await screen.findByText("In use")).toBeInTheDocument();
     expect(calls).toContain('POST /api/store/buy {"lookId":"ocean"}');
     expect(calls).toContain('PUT /api/looks {"avatarId":"f1","poseId":null,"backgroundId":"ocean"}');
   });
@@ -64,6 +66,7 @@ describe("Your look and the Lit Coin store", () => {
       return Response.json(store(100, false));
     });
     render(<RouterProvider router={createMemoryRouter(appRoutes, { initialEntries: ["/you/looks"] })} />);
+    await userEvent.click(await screen.findByRole("tab", { name: "Backgrounds" }));
     await userEvent.click(await screen.findByRole("button", { name: "Buy for 1,500 LC" }));
     await userEvent.click(within(await screen.findByRole("alertdialog")).getByRole("button", { name: "Buy" }));
     expect(await screen.findByText("Not enough Lit Coins yet")).toBeInTheDocument();

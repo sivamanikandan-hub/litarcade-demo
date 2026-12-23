@@ -2,6 +2,13 @@
 
 Newest first. Each entry: date, decision, why, who decided.
 
+- **2026-12-23** Screens follow the design prototype (v2): its own stylesheet (`design-system/design.css`), result podiums, Face-Off live board with quick chat, the 1 vs 1 arena and podium. Jan asked for the demo to look and work like the real game.
+- **2026-12-23** Game rules stay as in the live game where the design's sample differs (Tile Match 12 pairs, One by One one word, StackD 1 minute, Vowel Hunt 30 seconds, AcrossDown live themes). Sudoku gained notes, undo and reset from the design. Proposed by Claude; Jan can switch.
+- **2026-12-23** Page motion is chosen in one place (`lib/motion/pageMotion.ts`) and played by one wrapper around every page (`PageMotion.tsx`), with the Web Animations API, so screens don't each handle motion. Any tapped link at least 120 by 56 px counts as a card that grows into its page. Proposed by Claude.
+- **2026-12-23** Sounds are made in the browser with Web Audio (no sound files), copied from the design prototype. One listener plays tap, tab and switch sounds for the whole app; game moments call `feedback()` themselves (`lib/feedback/`). Phone buzz uses `navigator.vibrate`, which iPhones don't support. Proposed by Claude.
+- **2026-12-23** "Moved today" on Rank = your place before today's games versus now, so you climb and the players you pass drop. Proposed by Claude.
+- **2026-12-23** Quick chat in Face-Off rooms is presets and emojis only (no typing), bots answer with presets, labelled "Bot". From the design (V6A/V6B).
+
 - **2026-12-22** Hosted on GitHub Pages from a GitHub Actions workflow: free for a public repository, no account or keys to manage, and every merge to `main` updates the demo. Proposed by Claude.
 - **2026-12-22** Face-Off and duel opponents are bots, labelled "Bot" in the lobby, the live lane, between rounds, on the podium and on duel cards, with a note on the Face-Off and 1 vs 1 screens. Jan asked for bots for duels; a real Face-Off is real players only. Decided by Jan; labelling Proposed by Claude.
 - **2026-12-22** No "restore your progress" at the start: first visit is sign-in pause, display name, then Home. Decided by Jan.

@@ -7,6 +7,9 @@ import { youExtrasApi } from "./youExtrasApi";
 
 const ROW = "flex flex-col gap-1 rounded-tab bg-card px-3 py-2.5 text-sm shadow-icon-button";
 
+/** Each milestone bar has its own colour, as in the design (Y5). */
+const MILESTONE_FILLS = ["meter-fill-amber", "meter-fill-green-deep", "meter-fill-ink", "meter-fill-game-acrossdown"];
+
 /** Milestones (prototype Y5): long goals with the next reward. */
 export function MilestonesScreen() {
   const data = useLoad(youExtrasApi.milestones);
@@ -16,7 +19,7 @@ export function MilestonesScreen() {
         <LoadingLine failed={data.state.status === "failed"} what="your milestones" />
       ) : (
         <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-          {data.state.data.rows.map((m) => (
+          {data.state.data.rows.map((m, i) => (
             <li key={m.id} className={ROW}>
               <span className="flex justify-between">
                 <b>{m.label}</b>
@@ -24,6 +27,7 @@ export function MilestonesScreen() {
                   {formatNumber(m.value)} / {formatNumber(m.goal)}
                 </span>
               </span>
+              <meter className={`h-2.5 w-full meter-bar ${MILESTONE_FILLS[i % MILESTONE_FILLS.length]}`} min={0} max={m.goal} value={m.value} aria-label={`${m.label} progress`} />
               <span className="text-xs text-muted">Next reward {m.reward}</span>
             </li>
           ))}

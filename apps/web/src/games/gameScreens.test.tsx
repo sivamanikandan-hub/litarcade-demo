@@ -25,7 +25,7 @@ describe("Home", () => {
 });
 
 describe("Tile Match", () => {
-  const board = { tileCount: 4, tiles: [null, null, null, null], matched: [], faceUp: null, lastMiss: null, moves: 0 };
+  const board = { tileCount: 4, tiles: [null, null, null, null], matched: [], faceUp: null, lastMiss: null, moves: 0, streak: 0, misses: 0 };
   it("sends each flip and shows the result with the podium", async () => {
     const opened = freshPlay("tile_match", board);
     const sent = fakeGameServer("tile_match", opened, () =>
@@ -57,6 +57,24 @@ describe("Sudoku", () => {
     await userEvent.click(screen.getByRole("button", { name: "Use a hint (2)" }));
     expect(await screen.findByText("No hints left")).toBeInTheDocument();
   });
+
+  it("keeps notes on the phone only, and Undo sends a move that puts the cell back", async () => {
+    const givens = Array.from({ length: 36 }, (_, i) => (i === 0 ? 0 : 1));
+    const board = { givens, values: givens, hinted: [], wrongCells: [], mistakes: 0, hintsLeft: 2, solution: null };
+    const opened = freshPlay("sudoku", board);
+    const filled = freshPlay("sudoku", { ...board, values: [4, ...givens.slice(1)] });
+    const sent = fakeGameServer("sudoku", opened, (body) => ((body as { move: { type: string } }).move.type === "enter" ? filled : opened));
+    openAt("/play/sudoku");
+    await userEvent.click(await screen.findByRole("gridcell", { name: "Row 1 column 1, empty" }));
+    await userEvent.click(screen.getByRole("button", { name: "Notes off" }));
+    await userEvent.click(within(screen.getByLabelText("Numbers")).getByRole("button", { name: "2" }));
+    expect(sent).toEqual([]);
+    await userEvent.click(screen.getByRole("button", { name: "Notes on" }));
+    await userEvent.click(within(screen.getByLabelText("Numbers")).getByRole("button", { name: "4" }));
+    await screen.findByRole("gridcell", { name: "Row 1 column 1, 4" });
+    await userEvent.click(screen.getByRole("button", { name: "Undo" }));
+    expect(sent.at(-1)).toEqual({ puzzleId: "p1", move: { type: "erase", cell: 0 } });
+  });
 });
 
 describe("One by One", () => {
@@ -65,7 +83,7 @@ describe("One by One", () => {
     const opened = freshPlay("one_by_one", board);
     const sent = fakeGameServer("one_by_one", opened, () => freshPlay("one_by_one", { ...board, boxes: [null, "A", null, null, null], guessed: ["A"] }));
     openAt("/play/one_by_one");
-    const pad = await screen.findByLabelText("Letters");
+    const pad = await screen.findByLabelText("Keyboard");
     await userEvent.click(within(pad).getByRole("button", { name: "A" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "letter", letter: "A" } }]);
     expect(await within(pad).findByRole("button", { name: "A" })).toBeDisabled();
@@ -79,8 +97,9 @@ describe("dictoKYN", () => {
     const opened = freshPlay("dictokyn", board);
     const sent = fakeGameServer("dictokyn", opened, () => Response.json({ error: "not_a_word", view: opened }, { status: 422 }));
     openAt("/play/dictokyn");
-    await userEvent.type(await screen.findByLabelText("Word for row 1"), "cqzzz");
-    await userEvent.click(screen.getByRole("button", { name: "Check word" }));
+    await screen.findByRole("button", { name: /^Row 1/ });
+    await userEvent.keyboard("cqzzz");
+    await userEvent.click(screen.getByRole("button", { name: "Enter" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "row", row: 0, word: "CQZZZ" } }]);
     expect(await screen.findByText("Not in the word list")).toBeInTheDocument();
   });
@@ -98,7 +117,7 @@ describe("Vowel Hunt", () => {
     expect(within(word).getByRole("button", { name: "E, found" })).toBeInTheDocument();
     await userEvent.click(within(word).getByRole("button", { name: "E" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "taps", wordIndex: 0, taps: [2, 3] } }]);
-    expect(await screen.findByText("Score 40")).toBeInTheDocument();
+    expect(await screen.findByText("SCORE 40")).toBeInTheDocument();
   });
 });
 
@@ -113,7 +132,7 @@ describe("StackD", () => {
     const grid = await screen.findByRole("grid", { name: "Letters" });
     for (const letter of ["C", "A", "T"]) await userEvent.click(within(grid).getByRole("gridcell", { name: letter }));
     expect(screen.getByText("CAT")).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Send word" }));
+    await userEvent.click(screen.getByRole("button", { name: "Submit word" }));
     expect(sent).toEqual([{ puzzleId: "p1", move: { type: "word", tileIds: [0, 1, 2] } }]);
   });
 });
@@ -125,9 +144,9 @@ describe("AcrossDown", () => {
     const opened = freshPlay("across_down", board);
     const sent = fakeGameServer("across_down", opened, () => freshPlay("across_down", { ...board, wrongChecks: 1 }));
     openAt("/play/across_down");
-    await userEvent.click(await screen.findByRole("gridcell", { name: "Row 1 column 1, empty" }));
-    expect(screen.getByText("1 across: A pet")).toBeInTheDocument();
-    const pad = screen.getByLabelText("Letters");
+    // The first open clue is ready before any tap, as in the design.
+    expect(await screen.findByText("1 across: A pet")).toBeInTheDocument();
+    const pad = screen.getByLabelText("Keyboard");
     for (const letter of ["D", "O"]) await userEvent.click(within(pad).getByRole("button", { name: letter }));
     expect(sent).toEqual([]);
     await userEvent.click(within(pad).getByRole("button", { name: "G" }));

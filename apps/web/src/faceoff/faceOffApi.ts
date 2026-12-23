@@ -38,7 +38,7 @@ const opponentsSchema = z.object({
 });
 export type DuelFriend = z.infer<typeof opponentsSchema>["friends"][number];
 
-const laneSchema = z.object({ round: z.number(), lane: z.array(z.object({ name: z.string(), progress: z.number(), finished: z.boolean() })) });
+const laneSchema = z.object({ round: z.number(), lane: z.array(z.object({ name: z.string(), isMe: z.boolean(), progress: z.number(), finished: z.boolean() })) });
 export type LiveLane = z.infer<typeof laneSchema>["lane"];
 
 export type RoundSeconds = 60 | 180 | 300;

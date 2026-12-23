@@ -1,7 +1,11 @@
 import type { ReactNode } from "react";
 import { Link, useParams, useSearchParams } from "react-router";
 import type { PlayView } from "../../api/gamesApi";
-import { ArrowIcon, Button, ButtonLink, CheckIcon, LockIcon, ShareIcon } from "../../design-system";
+import { ArrowIcon, Button, ButtonLink, CheckIcon, ExitButton, FlameIcon, GameIcon, GiftIcon, LockIcon, LookBackground, PlayerAvatar, ShareIcon } from "../../design-system";
+import { assetUrl } from "../../lib/assetUrl";
+import { useLoad } from "../../lib/useLoad";
+import { friendsApi } from "../friends/friendsApi";
+import { useSession } from "../session/SessionProvider";
 import { KyndictoScreen } from "../../games/kyndicto/KyndictoScreen";
 import { GAMES_INFO } from "../../games/gameInfo";
 import { PlaySourceProvider } from "../../games/shared/playSource";
@@ -31,60 +35,68 @@ function Brand({ guest = false }: { guest?: boolean }) {
   );
 }
 
-/** G1: guest welcome. */
+/** G1: guest welcome, on the design's mint page. */
 export function GuestWelcomeScreen() {
   return (
-    <Page>
-      <Brand />
-      <div className="flex flex-1 flex-col justify-center gap-3">
-        <h1 className="m-0 text-hero font-extrabold">New word puzzles every day</h1>
-        <p className="m-0 text-sm">Build a streak, earn Lit Coins and climb the leaderboard with your friends.</p>
-      </div>
-      <ButtonLink to={`/guest/play`}>Play today's puzzle</ButtonLink>
-      <ButtonLink to={GET_KYN_PATH} variant="secondary">
+    <main className="bd mx-auto min-h-dvh max-w-app justify-end gap-4 bg-mint pb-7 text-ink">
+      <span className="flex items-center gap-2">
+        <span className="-rotate-3 rounded-xl bg-kyn-red px-3 py-1 text-hero font-extrabold text-card">KYN</span>
+        <b className="text-heading">LIT-ARCADE</b>
+      </span>
+      <h1 className="h m-0 text-3xl">New word puzzles every day</h1>
+      <p className="t m-0 text-forest">Build a streak, earn Lit Coins and climb the leaderboard with your friends.</p>
+      <Link to="/guest/play" className="btn y">
+        Play today's puzzle
+      </Link>
+      <Link to={GET_KYN_PATH} className="btn o text-ink">
         Open in the KYN app
-      </ButtonLink>
+      </Link>
       <Link to="/guest/home" className="text-center text-sm font-bold text-ink">
         Look around first
       </Link>
-    </Page>
+    </main>
   );
 }
 
 /** G2: guest Home. One puzzle is open; everything else is in the KYN app. */
 export function GuestHomeScreen() {
+  const guestGame = GAMES_INFO.find((g) => g.id === GUEST_GAME);
   return (
-    <Page>
-      <Brand guest />
-      <Link to={GET_KYN_PATH} className="rounded-card bg-amber px-3 py-2 text-sm font-bold text-ink no-underline shadow-card">
-        Get the KYN app to keep your streak <ArrowIcon size={14} />
-      </Link>
-      <h2 className="m-0 text-title font-extrabold">Today's puzzle</h2>
-      <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
-        {GAMES_INFO.map((g) => (
-          <li key={g.id}>
-            {g.id === GUEST_GAME ? (
-              <Link to="/guest/play" className="flex items-center gap-2.5 rounded-card bg-card px-3 py-3 text-ink no-underline shadow-card ring-2 ring-ink">
-                <span className={`grid size-9 place-items-center rounded-tab font-extrabold ${g.colourClass}`}>{g.name[0]}</span>
-                <span className="flex flex-1 flex-col">
-                  <b>{g.name}</b>
-                  <span className="text-xs">{g.line}</span>
-                </span>
-                <ArrowIcon />
-              </Link>
-            ) : (
-              <div className="flex items-center gap-2.5 rounded-tab bg-card px-3 py-2 text-muted shadow-icon-button">
-                <span className={`grid size-7 place-items-center rounded-tag text-xs font-extrabold text-ink opacity-60 ${g.colourClass}`}>{g.name[0]}</span>
-                <span className="flex-1 text-sm">{g.name}</span>
-                <span className="flex items-center gap-1 text-xs">
-                  <LockIcon size={13} /> In the KYN app
-                </span>
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
-    </Page>
+    <div className="mx-auto flex min-h-dvh max-w-app flex-col">
+      <div className="top">
+        <span className="pill k">Guest</span>
+        <Link to={GET_KYN_PATH} className="btn y sm">
+          Get the KYN app
+        </Link>
+      </div>
+      <main className="bd gap-2.5">
+        <h1 className="h2 m-0">Today's puzzle</h1>
+        {guestGame !== undefined && (
+          <Link to="/guest/play" className={`gt min-h-24 flex-row items-center gap-3 text-ink no-underline ${guestGame.colourClass}`}>
+            <span className="grid size-15 place-items-center rounded-r18 bg-card">
+              <GameIcon gameId={guestGame.id} size={28} />
+            </span>
+            <span className="flex flex-1 flex-col">
+              <b className="text-title font-extrabold">{guestGame.name}</b>
+              <span className="s">{guestGame.line}</span>
+            </span>
+            <ArrowIcon />
+          </Link>
+        )}
+        <h2 className="h2 m-0 mt-1.5">In the KYN app</h2>
+        <ul aria-label="In the KYN app" className="m-0 grid list-none grid-cols-2 gap-2.5 p-0">
+          {[...GAMES_INFO.filter((g) => g.id !== GUEST_GAME).map((g) => ({ id: g.id, name: g.name, line: g.line })), { id: "face_off", name: "Face-Off", line: "Play live with friends" }].map((g) => (
+            <li key={g.id} className="gt bg-key">
+              <span className="text-soft">
+                <LockIcon size={16} />
+              </span>
+              <b>{g.name}</b>
+              <span className="s">{g.line}</span>
+            </li>
+          ))}
+        </ul>
+      </main>
+    </div>
   );
 }
 
@@ -196,47 +208,94 @@ export function GuestClaimScreen() {
   );
 }
 
-/** I1: a friend's invite link opens in a browser. */
+/** I1: a friend's invite link opens in a browser: their avatar on the ocean, then the challenge. */
 export function InviteLandingScreen() {
   const { name = "A friend" } = useParams();
+  const inviter = useLoad(() => friendsApi.profile(name), name);
+  const avatarId = inviter.state.status === "ready" ? inviter.state.data.avatarId : null;
   return (
-    <Page>
-      <Brand />
-      <div className="flex flex-1 flex-col justify-center gap-3">
-        <span className="w-fit rounded-full bg-ink px-2.5 py-1 text-mini font-bold text-card">{name.toUpperCase()} INVITED YOU</span>
-        <h1 className="m-0 text-hero font-extrabold">Can you beat {name} at today's KYNdicto?</h1>
-        <p className="m-0 rounded-card bg-card px-3 py-2.5 text-sm shadow-card">
-          {name} solved it in 3 of 6 tries. Guess the 5-letter word in 6 tries, about 2 min.
-        </p>
+    <main className="relative mx-auto flex min-h-dvh max-w-app flex-col">
+      <div className="absolute inset-x-0 top-0 h-82.5 overflow-hidden rounded-b-r30">
+        <LookBackground id="ocean" />
+        {avatarId !== null && <img src={assetUrl(`looks/avatars/${avatarId}.webp`)} alt="" className="absolute bottom-0 left-1/2 size-55 -translate-x-1/2 object-cover object-bottom" />}
       </div>
-      <ButtonLink to={`/guest/play?from=${encodeURIComponent(name)}`}>Play KYNdicto</ButtonLink>
-      <p className="m-0 text-center text-xs text-muted">No sign-up needed to play.</p>
-    </Page>
+      <span className="relative z-2 flex items-center gap-2 px-4.5 pt-4.5">
+        <span className="-rotate-3 rounded-r10 bg-kyn-red px-2.5 py-0.75 text-lg font-extrabold text-card">KYN</span>
+        <b className="text-base text-card">LIT-ARCADE</b>
+      </span>
+      <div className="bd relative z-2 mt-60 gap-3">
+        <div className="card items-center gap-1 p-3.5 text-center">
+          <span className="s">{name} invited you</span>
+          <h1 className="m-0 text-heading leading-x1-2 font-extrabold">Can you beat {name} at today's KYNdicto?</h1>
+          <span className="mt-1 flex items-center gap-1.5 rounded-full bg-cream px-3 py-1 text-chip font-bold">{name} solved it in 3 of 6 tries</span>
+        </div>
+        <div className="lr px-3 py-2.5">
+          <span className="grid size-10 flex-none place-items-center rounded-xl bg-game-kyndicto">
+            <GameIcon gameId="kyndicto" size={20} />
+          </span>
+          <span className="grow">
+            <b className="block">KYNdicto</b>
+            <span className="s">Guess the 5-letter word in 6 tries</span>
+          </span>
+          <span className="s">About 2 min</span>
+        </div>
+        <Link to={`/guest/play?from=${encodeURIComponent(name)}`} className="btn y mt-auto">
+          Play KYNdicto
+        </Link>
+        <p className="s m-0 text-center">No sign-up needed to play.</p>
+      </div>
+    </main>
   );
 }
 
 /** I4: joined through a friend's link: friends now, day 1, welcome coins. */
 export function InviteJoinedScreen() {
   const { name = "your friend" } = useParams();
+  const friend = useLoad(() => friendsApi.profile(name), name);
+  const friendAvatar = friend.state.status === "ready" ? friend.state.data.avatarId : null;
+  const { session } = useSession();
+  const myLook = session.status === "signed_in" ? session.profile.look : null;
   return (
-    <Page>
-      <Brand />
-      <div className="flex flex-1 flex-col justify-center gap-3 motion-safe:animate-rise">
-        <h1 className="m-0 text-hero font-extrabold">You're in</h1>
-        <p className="m-0 text-sm">You and {name} are now friends on Lit Arcade.</p>
-        <ul className="m-0 flex list-none flex-col gap-1.5 p-0 text-sm">
-          <li className="rounded-tab bg-card px-3 py-2 shadow-icon-button">
-            <b>Streak</b> · Day 1
-          </li>
-          <li className="rounded-tab bg-card px-3 py-2 shadow-icon-button">
-            <b>Welcome bonus</b> · +50 LC
-          </li>
-        </ul>
+    <div className="mx-auto flex min-h-dvh max-w-app flex-col">
+      <div className="top">
+        <span className="brand">
+          <span className="kt">KYN</span>
+          <b>LIT-ARCADE</b>
+        </span>
+        <ExitButton />
       </div>
-      <ButtonLink to="/you/looks">Choose your avatar</ButtonLink>
-      <ButtonLink to="/" variant="secondary">
-        Go to Home
-      </ButtonLink>
-    </Page>
+      <main className="bd items-center gap-2.5 pt-2 pb-7.5 text-center motion-safe:animate-rise">
+        <span className="flex items-center">
+          {myLook !== null && <PlayerAvatar avatarId={myLook.avatarId} backgroundId={myLook.backgroundId} label="You" />}
+          {friendAvatar !== null && (
+            <span className="-ml-4.5">
+              <PlayerAvatar avatarId={friendAvatar} backgroundId="ocean" label={name} />
+            </span>
+          )}
+        </span>
+        <h1 className="h m-0">You're in</h1>
+        <p className="t m-0 max-w-70">You and {name} are now friends on Lit Arcade.</p>
+        <ul className="card m-0 box-border w-full list-none gap-2.5 text-left">
+          <JoinedRow tint="bg-peach-pale" icon={<FlameIcon size={16} />} label="Streak" value="Day 1" />
+          <JoinedRow tint="bg-cream" icon={<GiftIcon />} label="Welcome bonus" value="+50 LC" />
+        </ul>
+        <Link to="/you/looks" className="btn mt-auto w-full">
+          Choose your avatar
+        </Link>
+        <Link to="/" className="font-bold text-ink underline">
+          Go to Home
+        </Link>
+      </main>
+    </div>
+  );
+}
+
+function JoinedRow({ tint, icon, label, value }: { tint: string; icon: ReactNode; label: string; value: string }) {
+  return (
+    <li className="flex items-center gap-2.5">
+      <span className={`grid size-7.5 flex-none place-items-center rounded-r10 ${tint}`}>{icon}</span>
+      <span className="flex-1">{label}</span>
+      <b>{value}</b>
+    </li>
   );
 }

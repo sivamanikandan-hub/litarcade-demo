@@ -1,9 +1,12 @@
+import { useStaggerIn } from "../../lib/motion/useStaggerIn";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router";
-import { ButtonLink, GameTopBar } from "../../design-system";
+import { ButtonLink, GameTopBar, LeaveButton } from "../../design-system";
 import { faceOffApi, type Match } from "../faceOffApi";
 import { BetweenRounds, Countdown } from "./RoundBreak";
-import { DuelWaiting, Lobby } from "./Lobby";
+import { Lobby } from "./Lobby";
+import { ArenaMatchPage } from "../arena/ArenaPage";
+import { DuelBreak, DuelCountdown, DuelWaiting } from "../duel/DuelStages";
 import { LiveRound } from "./LiveRound";
 import { MatchResult } from "./MatchResult";
 import { useNow } from "./useNow";
@@ -101,6 +104,8 @@ export function MatchScreen() {
     return () => window.clearInterval(timer);
   }, []);
 
+  useStaggerIn(`${phase.kind}-${match !== null && match !== "gone" ? match.currentRound : 0}`);
+
   const leave = () => {
     void faceOffApi.leave(matchId).catch(() => undefined);
     navigate("/face-off", { replace: true });
@@ -137,13 +142,45 @@ export function MatchScreen() {
         : duel
           ? `Leave the duel? ${opponent} wins the duel.`
           : "Leave the match? It continues without you, and you'll be placed last.";
+  const message =
+    phase.kind === "round" || phase.kind === "countdown" || phase.kind === "break"
+      ? duel
+        ? "Your opponent wins if you leave."
+        : "The match carries on, and you are placed last."
+      : "You'll go back to Face-Off.";
+  const leaveProps = { question, message, onLeave: leave };
+  if (phase.kind === "result") return <MatchResult match={match} leave={leaveProps} />;
+  if (phase.kind === "round") return <LiveRound match={match} msLeft={phase.endsAt - now} onPlayEnded={onPlayEnded} leave={leaveProps} />;
+  if (duel && phase.kind !== "setup") {
+    return (
+      <ArenaMatchPage leave={leaveProps}>
+        {phase.kind === "countdown" ? <DuelCountdown match={match} msLeft={phase.until - now} /> : <DuelBreak match={match} msLeft={phase.until - now} />}
+      </ArenaMatchPage>
+    );
+  }
+  if (duel && match.status === "waiting") {
+    return (
+      <ArenaMatchPage leave={leaveProps}>
+        <DuelWaiting match={match} msLeft={openedAt + CHALLENGE_EXPIRES_MS - now} onCancel={leave} />
+      </ArenaMatchPage>
+    );
+  }
+  if (phase.kind === "countdown" || phase.kind === "break") {
+    // Design M1 and M4: a full screen with only the X, mint behind the countdown.
+    return (
+      <div className={`relative mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom) ${phase.kind === "countdown" ? "bg-mint" : ""}`}>
+        <div className="absolute top-4 right-4 z-40">
+          <LeaveButton {...leaveProps} />
+        </div>
+        <main className="bd">
+          {phase.kind === "countdown" ? <Countdown match={match} msLeft={phase.until - now} /> : <BetweenRounds match={match} msLeft={phase.until - now} />}
+        </main>
+      </div>
+    );
+  }
   return (
     <Frame title={title} onLeave={leave} question={question}>
-      {phase.kind === "setup" && (match.status === "waiting" ? <DuelWaiting match={match} msLeft={openedAt + CHALLENGE_EXPIRES_MS - now} onCancel={leave} /> : <Lobby match={match} onStart={() => void start()} />)}
-      {phase.kind === "countdown" && <Countdown match={match} msLeft={phase.until - now} />}
-      {phase.kind === "round" && <LiveRound match={match} msLeft={phase.endsAt - now} onPlayEnded={onPlayEnded} />}
-      {phase.kind === "break" && <BetweenRounds match={match} msLeft={phase.until - now} />}
-      {phase.kind === "result" && <MatchResult match={match} />}
+      {phase.kind === "setup" && <Lobby match={match} onStart={() => void start()} />}
     </Frame>
   );
 }
@@ -155,7 +192,7 @@ function isReadyToStart(match: Match): boolean {
 function Frame({ title, onLeave, question, children }: { title: string; onLeave: () => void; question: string; children: ReactNode }) {
   return (
     <div className="mx-auto flex min-h-dvh max-w-app flex-col pt-(--safe-top) pb-(--safe-bottom)">
-      <GameTopBar title={title} onLeave={onLeave} leaveQuestion={question} />
+      <GameTopBar title={title} onLeave={onLeave} leaveQuestion={question} leaveMessage="You leave this match. The others keep playing." />
       <main className="flex flex-1 flex-col gap-2.5 px-4 pt-3 pb-4">{children}</main>
     </div>
   );

@@ -1,12 +1,19 @@
+import { GameIcon } from "../design-system";
 import { gameInfo } from "../games/gameInfo";
 
-/** A game's coloured square with its first letter (Face-Off lists, settings, lobby). */
-export function GameBadge({ gameId, size = "medium" }: { gameId: string; size?: "small" | "medium" }) {
+const SIZES = {
+  small: { box: "h-6 w-6 rounded-md", icon: 12 },
+  medium: { box: "h-8.5 w-8.5 rounded-r10", icon: 17 },
+  large: { box: "h-11 w-11 rounded-r13", icon: 22 },
+} as const;
+
+/** A game's icon on its colour (design: Face-Off lists, room settings, lobby). */
+export function GameBadge({ gameId, size = "medium", onWhite = false }: { gameId: string; size?: keyof typeof SIZES; onWhite?: boolean }) {
   const game = gameInfo(gameId);
-  const box = size === "small" ? "size-6 text-xs rounded-tag" : "size-10 text-base rounded-tab";
+  const { box, icon } = SIZES[size];
   return (
-    <span aria-hidden="true" className={`grid flex-none place-items-center font-extrabold ring-2 ring-ink ${box} ${game?.colourClass ?? "bg-card"}`}>
-      {game?.name.charAt(0) ?? "?"}
+    <span aria-hidden="true" className={`grid flex-none place-items-center text-ink ${box} ${onWhite ? "bg-card" : (game?.colourClass ?? "bg-card")}`}>
+      <GameIcon gameId={gameId} size={icon} />
     </span>
   );
 }

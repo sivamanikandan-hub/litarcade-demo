@@ -1,5 +1,6 @@
 /** Round avatar with a player's initials, for players without a chosen look in a list. */
-const TINTS = ["bg-game-acrossdown", "bg-game-one-by-one", "bg-game-sudoku", "bg-game-vowel-hunt", "bg-game-tile-match", "bg-amber", "bg-mint"] as const;
+/** The design's .av tints: pink (plain), teal, green, yellow, violet. Picked from the name so a player keeps one colour. */
+const TINTS = ["", "b", "g", "y", "v"] as const;
 
 export function initialsOf(name: string): string {
   const capitals = name.match(/[A-Z]/g) ?? [];
@@ -8,9 +9,9 @@ export function initialsOf(name: string): string {
 
 export function InitialsAvatar({ name, size = "medium" }: { name: string; size?: "small" | "medium" }) {
   const tint = TINTS[[...name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % TINTS.length];
-  const box = size === "small" ? "size-8 text-xs" : "size-9 text-sm";
+  const box = size === "small" ? "size-8 text-xs" : "";
   return (
-    <span aria-hidden="true" className={`grid flex-none place-items-center rounded-full font-bold text-ink ring-2 ring-ink ring-inset ${box} ${tint}`}>
+    <span aria-hidden="true" className={`av ${tint} ${box}`}>
       {initialsOf(name)}
     </span>
   );

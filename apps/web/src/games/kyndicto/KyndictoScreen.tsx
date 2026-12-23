@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Button, Card, ConfirmDialog } from "../../design-system";
 import { GameFrame } from "../shared/GameFrame";
+import { useFrameClock } from "../shared/useFrameClock";
 import { Keyboard } from "./Keyboard";
 import { LetterGrid } from "./LetterGrid";
 import { ResultCard } from "./ResultCard";
@@ -24,6 +25,7 @@ export function KyndictoScreen() {
 function KyndictoGame() {
   const { play, typed, message, loadFailed, reload, typeLetter, deleteLetter, submit, giveUp } = useKyndicto();
   const [confirmGiveUp, setConfirmGiveUp] = useState(false);
+  useFrameClock(play);
 
   if (loadFailed) {
     return (
@@ -38,16 +40,16 @@ function KyndictoGame() {
   return (
     <>
       <LetterGrid play={play} typed={typed} />
-      <p role="status" aria-live="polite" className="m-0 min-h-6 text-center font-semibold">
+      <p role="status" aria-live="polite" className="m-0 min-h-5 text-center text-sm font-semibold">
         {message === null ? "" : MESSAGES[message]}
       </p>
       {play.status === "in_progress" ? (
         <>
           <Keyboard play={play} onLetter={typeLetter} onDelete={deleteLetter} onEnter={() => void submit()} />
           {/* Giving up still counts as a game played for the streak (Jan, 15 Dec 2026). */}
-          <Button variant="secondary" onClick={() => setConfirmGiveUp(true)}>
+          <button type="button" onClick={() => setConfirmGiveUp(true)} className="btn o sm self-center">
             Give up
-          </Button>
+          </button>
           <ConfirmDialog
             open={confirmGiveUp}
             title="Give up today's word?"

@@ -94,7 +94,7 @@ describe("KYNdicto screen", () => {
     const router = openGame();
     await userEvent.click(await screen.findByRole("button", { name: "Leave game" }));
     expect(screen.getByRole("alertdialog", { name: "Leave KYNdicto?" })).toBeInTheDocument();
-    await userEvent.click(screen.getByRole("button", { name: "Stay" }));
+    await userEvent.click(screen.getByRole("button", { name: "Keep playing" }));
     expect(router.state.location.pathname).toBe("/play/kyndicto");
 
     await userEvent.click(screen.getByRole("button", { name: "Leave game" }));
@@ -108,8 +108,10 @@ describe("KYNdicto screen", () => {
     await userEvent.click(await screen.findByRole("button", { name: "Give up" }));
     const dialog = screen.getByRole("alertdialog", { name: "Give up today's word?" });
     await userEvent.click(within(dialog).getByRole("button", { name: "Give up" }));
-    expect(await screen.findByText("X/6")).toBeInTheDocument();
-    expect(screen.getByText(/^CRANE ·/)).toBeInTheDocument();
+    // Not solved: the design's "So close" card shows the word as tiles (S5).
+    expect(await screen.findByText("So close")).toBeInTheDocument();
+    expect(screen.getByText("NOT SOLVED")).toBeInTheDocument();
+    expect(screen.getByLabelText("CRANE")).toBeInTheDocument();
     expect(sent).toEqual([{ puzzleId: "p1" }]);
   });
 });

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePlaySource } from "./playSource";
+import { feedback } from "../../lib/feedback/feedback";
 import { MoveRefusedError, type gamesApi, type MoveRefusal, type PlayView } from "../../api/gamesApi";
 
 type GameApi<Board> = ReturnType<typeof gamesApi<Board>>;
@@ -40,6 +41,7 @@ export function useDailyGame<Board>(dailyApi: GameApi<Board>) {
           setProblem(null);
           return true;
         } catch (error) {
+          feedback("nope");
           if (error instanceof MoveRefusedError) {
             if (error.view !== null) setPlay(error.view as PlayView<Board>);
             if (error.reason !== "already_ended" && error.reason !== "time_up") setProblem(error.reason);

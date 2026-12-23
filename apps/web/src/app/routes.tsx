@@ -7,6 +7,8 @@ import { CoinsScreen } from "../features/you/CoinsScreen";
 import { STREAK_PATH, STREAK_REWARDS_PATH, StreakScreen } from "../features/streak/StreakScreen";
 import { StreakRewardsScreen } from "../features/streak/StreakRewardsScreen";
 import { SessionProvider } from "../features/session/SessionProvider";
+import { TapFeedback } from "../lib/feedback/TapFeedback";
+import { PageMotion } from "../lib/motion/PageMotion";
 import { GAME_CATALOG, playPath } from "../games/catalog";
 import { DuelScreen } from "../faceoff/DuelScreen";
 import { FindScreen } from "../faceoff/FindScreen";
@@ -40,7 +42,10 @@ export const appRoutes: RouteObject[] = [
   {
     element: (
       <SessionProvider>
-        <Outlet />
+        <TapFeedback />
+        <PageMotion>
+          <Outlet />
+        </PageMotion>
       </SessionProvider>
     ),
     children: [

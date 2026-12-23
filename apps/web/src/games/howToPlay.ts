@@ -10,11 +10,11 @@ export interface HowToPlay {
 export const HOW_TO_PLAY: Readonly<Record<string, HowToPlay>> = {
   kyndicto: {
     steps: [
-      { mark: "A", text: "Green: right letter, right spot" },
-      { mark: "T", text: "Amber: in the word, wrong spot" },
-      { mark: "S", text: "Grey: not in the word" },
+      { mark: "A", text: "Right letter, right spot" },
+      { mark: "T", text: "In the word, wrong spot" },
+      { mark: "S", text: "Not in the word" },
     ],
-    note: "Guess today's 5-letter word in 6 tries. Fewer guesses and a faster time move you up the board.",
+    note: "Fewer guesses and a faster time move you up the board.",
   },
   stackd: {
     steps: [

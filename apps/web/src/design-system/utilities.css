@@ -121,3 +121,8 @@
 @utility bg-page {
   background: var(--color-sage) url("./doodle.svg") 0 0 / 220px 220px;
 }
+
+/* Animation length in seconds, for loops that run faster than the design's default (.marq). */
+@utility anim-duration-* {
+  animation-duration: calc(--value(integer) * 1s);
+}

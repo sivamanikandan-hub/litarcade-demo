@@ -6,7 +6,10 @@ export function BotChip() {
   return <span className="rounded-full bg-ink px-2 py-0.5 text-mini font-bold text-card">Bot</span>;
 }
 
-/** One line at the top of Face-Off screens saying every opponent in the demo is a bot. */
+/**
+ * One quiet line on Face-Off screens saying every opponent in the demo is a bot. It sits at the
+ * foot of the screen so the screen otherwise matches the design.
+ */
 export function BotNotice() {
-  return <p className="m-0 rounded-card bg-cream px-3 py-2 text-center text-xs font-semibold">Demo: every opponent here is a bot that plays on a timer.</p>;
+  return <p className="s m-0 text-center">Demo: every opponent here is a bot that plays on a timer.</p>;
 }

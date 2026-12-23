@@ -18,7 +18,7 @@ export function BackTopBar({ title, onBack, actions, exit = true }: { title: str
           <path d="M15 5l-7 7 7 7" />
         </svg>
       </button>
-      <h1 className="h2 flex-1">{title}</h1>
+      <h1 className="h2 ml-1 flex-1 text-xl">{title}</h1>
       {actions}
       {exit && <ExitButton />}
     </header>

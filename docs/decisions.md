@@ -2,6 +2,8 @@
 
 Newest first. Each entry: date, decision, why, who decided.
 
+- **2026-12-26** A one-file build of the demo, for sharing as a single HTML file (Jan asked for a working HTML file). It uses `vite-plugin-singlefile`, a hash router (a file has no server to answer `/rank`), and packs `public/looks/` into the page as data URLs (`lib/assetUrl.singleFile.ts`, swapped in by the build). The hosted demo is unchanged. Proposed by Claude.
+
 - **2026-12-23** Every daily game pays Lit Coins when it ends: 10 LC unsolved (out of guesses or time), 20 LC solved, 0 for giving up or closing, once per game per IST day. The streak pays a bonus on top: 20 LC a day on days 1-29, 40 on 30-99, 45 from day 100, plus chests (7: 200, 14 and 21: 300, 30: 500, 50: 1,000, 100 and 150: 1,500, 200/250/300: 2,000, 365: 2,700; after a year 2,000 every 50 days and 2,700 every 365). This replaces the 15 Dec streak road amounts and the rule that games pay nothing. Face-Off, duels, season games and guests still pay no game coins. Decided by Jan ("Pay more for solving"); chest amounts set to keep a perfect year inside 100,000 LC.
 
 - **2026-12-23** Screens follow the design prototype (v2): its own stylesheet (`design-system/design.css`), result podiums, Face-Off live board with quick chat, the 1 vs 1 arena and podium. Jan asked for the demo to look and work like the real game.

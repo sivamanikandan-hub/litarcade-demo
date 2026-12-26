@@ -38,3 +38,7 @@ npm run check    # type check, lint, tests and build, the same as CI
 
 This repository is public. It needs no keys, and none may ever be committed. CI runs a secret scan
 on every pull request.
+
+## One HTML file
+
+`npm run build:single` writes `dist/single/index.html`: the whole demo in one file (about 3 MB) that opens by double-clicking, with no server and no internet needed. Progress is saved in that browser.
